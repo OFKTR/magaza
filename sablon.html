@@ -37,6 +37,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12
 .logo span{display:inline-block;background:var(--kraft);padding:2px 10px;border-radius:3px;letter-spacing:.06em}
 nav a.l{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
 nav a.l:hover{text-decoration:underline}
+nav a.ig{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:18px;padding:5px 12px!important;flex:none}nav a.ig[hidden]{display:none}
 @media(max-width:760px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:18px;padding:8px 16px;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}nav a.l{white-space:nowrap;flex:none;padding:8px 0}nav .logo{flex:none}}
 .demo{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;padding:8px 16px}
 .top{background:var(--kraft2)}
@@ -146,12 +147,12 @@ footer p{margin:6px 0 0;opacity:.8}
 <div class="demo" id="demo" hidden>Bu örnek katalogdur. Gerçek XML bağlanınca tüm ürünler, fotoğraflar ve stoklar otomatik gelir.</div>
 <nav><div class="wrap">
 <a class="logo" href="#urunler" id="logo"><span>NOVER</span></a>
+<a class="l ig" id="igNav" target="_blank" rel="noopener" hidden aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a>
 <a class="l" href="#urunler">Ürünler</a>
 <a class="l" href="#nasil">Nasıl sipariş verilir</a>
 <a class="l" href="yeni-sezon.html">Yeni sezon</a>
 <a class="l" href="iade-ve-teslimat.html">Teslimat ve iade</a>
 <a class="l" href="#iletisim">İletişim</a>
-<a class="l" id="igNav" target="_blank" rel="noopener" hidden>Instagram</a>
 </div></nav>
 
 <header class="band top"><div class="wrap">
