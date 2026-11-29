@@ -209,12 +209,12 @@ const gorselTek=async u=>{
   c.fillStyle='#5d544b';c.font='600 30px Arial, sans-serif';c.fillText('Ücretsiz kargo · Kapıda ödeme · noverayakkabi.com',60,1292);
   goster(cv,'nover-'+u.id)};
 const kolaj=async()=>{
-  const l=liste().filter(u=>!PAY[u.id]&&(u.yerel||u.resim||[]).length).slice(0,4);
+  const gor=new Set();const l=liste().filter(u=>{if(PAY[u.id]||!(u.yerel||u.resim||[]).length)return false;const k=norm(baslik(u)).replace(norm(u.renk||''),'').replace(/[^A-Z0-9]/g,'');if(gor.has(k))return false;gor.add(k);return true}).slice(0,4);
   if(l.length<2){alert('Kolaj için ekrandaki listede en az 2 paylaşılmamış ürün olmalı.');return}
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   c.fillStyle='#141210';c.fillRect(0,0,W,H);
   c.fillStyle='#d6b48a';c.font='700 28px Arial, sans-serif';c.textAlign='left';c.textBaseline='alphabetic';c.fillText('NOVER · '+sezon().toLocaleUpperCase('tr-TR'),60,96);
-  c.fillStyle='#f3ede5';c.font='900 96px Arial, sans-serif';c.fillText(cinsF?cinsF.toLocaleUpperCase('tr-TR')+' · YENİ SEZON':'YENİ SEZON',60,196);
+  c.fillStyle='#f3ede5';const bas=cinsF?cinsF.toLocaleUpperCase('tr-TR')+' · YENİ SEZON':'YENİ SEZON';let fs=96;do{c.font=`900 ${fs}px Arial, sans-serif`;fs-=4}while(c.measureText(bas).width>W-120&&fs>40);c.fillText(bas,60,196);
   const g=24,tw=(W-120-g)/2,th=(H-300-g-70)/2;
   for(let k=0;k<l.length;k++){const u=l[k],x=60+(k%2)*(tw+g),y=240+Math.floor(k/2)*(th+g);
     kutu(c,x,y,tw,th,18,'#ffffff');
