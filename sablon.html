@@ -59,7 +59,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .card{font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;padding:0;cursor:pointer}
 .shelf{background:var(--kraft);position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
-.shelf img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.shelf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .4s ease}
 .shelf svg{width:86%;height:auto;transition:transform .4s ease}
 .card:hover .shelf img{transform:scale(1.04)}
 .card:hover .shelf svg{transform:translateY(-4px) rotate(-2deg)}
@@ -92,9 +92,9 @@ footer p{margin:6px 0 0;opacity:.8}
 .sh-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .x{flex:none;font:700 22px Archivo,sans-serif;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .det{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;background:var(--kraft);aspect-ratio:1/1}
-.gal>*{flex:0 0 100%;scroll-snap-align:start;display:grid;place-items:center}
-.gal img{width:100%;height:100%;object-fit:cover}
+.gal{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;border-radius:12px;background:var(--kraft);aspect-ratio:1/1}
+.gal>*{flex:0 0 100%;scroll-snap-align:start;display:grid;place-items:center;position:relative;min-height:0}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .gal svg{width:86%}
 .gnav{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;color:var(--soft)}
 .gnav button{font:700 18px Archivo,sans-serif;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
