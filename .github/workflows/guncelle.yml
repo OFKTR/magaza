@@ -63,6 +63,12 @@ jobs:
           IYZICO_API_KEY: ${{ secrets.IYZICO_API_KEY }}
           IYZICO_SECRET_KEY: ${{ secrets.IYZICO_SECRET_KEY }}
         run: python guncelle.py
+      - name: Reels slayt videolarini uret (site/reels)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          command -v ffmpeg || pip install --quiet imageio-ffmpeg
+          python reels.py
       - name: Kucultulmus resim onbellegini kaydet
         if: always()
         uses: actions/cache/save@v4

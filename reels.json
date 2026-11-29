@@ -1,0 +1,10 @@
+{
+  "_aciklama": "Instagram Reels slayt videoları. Her satır bir video. 'ara': ürün adında geçmesi gereken kelimeler (hepsi). 'baslik': videonun üstündeki yazı. Videolar her güncellemede yeniden üretilir: noverayakkabi.com/reels/",
+  "videolar": [
+    {"dosya": "1-fiora-kadin-bot", "ara": ["fiora", "bot"], "baslik": "Bu kış hangi renk?"},
+    {"dosya": "2-nadia-kadin-bot", "ara": ["nadia", "bot"], "baslik": "6 renk, tek favori seç"},
+    {"dosya": "3-findik-topuklu", "ara": ["kısa", "fındık topuklu"], "baslik": "Ofis için 4 cm konfor"},
+    {"dosya": "4-harmany-erkek-bot", "ara": ["harmany", "erkek bot"], "baslik": "Kışın her kombine uyar"},
+    {"dosya": "5-ghost-line-erkek-bot", "ara": ["ghost line", "erkek bot"], "baslik": "Sokak stili kış botu"}
+  ]
+}
