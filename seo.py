@@ -15,6 +15,8 @@ import shutil
 from datetime import datetime, timezone, timedelta
 from urllib.parse import quote
 
+IG = ""
+
 TR_HARF = str.maketrans("çğıöşüÇĞİÖŞÜâîû", "cgiosuCGIOSUaiu")
 
 
@@ -68,6 +70,8 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var
 
 def iskelet(baslik, aciklama, yol, govde, site, mag, kat_linkleri, ek_head="", gorsel=""):
     url = site + yol
+    ig_link = (f'<p>Instagram: <a href="https://instagram.com/{e(IG)}" rel="noopener">@{e(IG)}</a> · '
+               f'<a href="/iade-ve-teslimat.html">Teslimat ve iade</a></p>') if IG else ""
     og_resim = f'<meta property="og:image" content="{e(gorsel)}">' if gorsel else ""
     menu = '<a href="/yeni-sezon.html"><b>Yeni sezon</b></a>' + "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri[:5])
     alt = "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri)
@@ -85,7 +89,7 @@ def iskelet(baslik, aciklama, yol, govde, site, mag, kat_linkleri, ek_head="", g
 </head><body>
 <header><div class="wrap"><a class="logo" href="/">{e(mag)}</a><nav>{menu}</nav></div></header>
 <main class="wrap">{govde}</main>
-<footer><div class="wrap"><p>{e(mag)} — kadın ve erkek ayakkabı, bot, babet ve terlik. Türkiye'nin her yerine kargo, kapıda ödeme.</p><p>{alt}</p></div></footer>
+<footer><div class="wrap"><p>{e(mag)} — kadın ve erkek ayakkabı, bot, babet ve terlik. Türkiye'nin her yerine kargo, kapıda ödeme.</p><p>{alt}</p>{ig_link}</div></footer>
 </body></html>"""
 
 
@@ -101,6 +105,8 @@ def uret(cikti, ayar, site_klasoru):
     site = (ayar.get("site_adresi") or "https://noverayakkabi.com").rstrip("/")
     mag = ayar.get("magaza_adi", "NOVER")
     meta = cikti.get("meta", {})
+    global IG
+    IG = (ayar.get("instagram") or "").strip().lstrip("@")
     urunler = [u for u in cikti.get("urunler", []) if u.get("stok", 0) > 0]
     wa = meta.get("wa") or ayar.get("whatsapp", "")
     bugun = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d")
@@ -297,6 +303,8 @@ def uret(cikti, ayar, site_klasoru):
     }
     if resim1:
         magaza_ld["image"] = resim1
+    if IG:
+        magaza_ld["sameAs"] = [f"https://www.instagram.com/{IG}/"]
     magaza_ld = {k: v for k, v in magaza_ld.items() if v}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": mag, "url": site + "/"}
     dogrulama = (ayar.get("google_dogrulama") or "").strip()
