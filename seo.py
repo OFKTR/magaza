@@ -60,6 +60,7 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:22px 0 10px}.yol{font-s
 ul.ozellik{padding-left:18px;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 40px}
 .kart{text-decoration:none;display:block}.kart img,.kart .bos{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--kraft);border-radius:10px;display:block}
+.kart{position:relative}.kart .yn{position:absolute;top:8px;left:8px;background:var(--wa);color:#fff;font:800 11px/1 system-ui;letter-spacing:.06em;padding:5px 7px;border-radius:4px}
 .kart b{display:block;font-size:15px;margin-top:6px;font-weight:600}.kart i{font-style:normal;font-weight:800}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var(--soft);font-size:14px}footer a{margin-right:12px}
 @media(max-width:760px){.urun{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}"""
@@ -68,7 +69,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var
 def iskelet(baslik, aciklama, yol, govde, site, mag, kat_linkleri, ek_head="", gorsel=""):
     url = site + yol
     og_resim = f'<meta property="og:image" content="{e(gorsel)}">' if gorsel else ""
-    menu = "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri[:6])
+    menu = '<a href="/yeni-sezon.html"><b>Yeni sezon</b></a>' + "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri[:5])
     alt = "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri)
     return f"""<!doctype html>
 <html lang="tr"><head>
@@ -147,7 +148,8 @@ def uret(cikti, ayar, site_klasoru):
     def kart(u):
         r = u.get("kucuk") or (u.get("resim") or [""])[0]
         img = f'<img src="{e(r)}" alt="{e(u["_ad"])}" loading="lazy" decoding="async" width="480" height="600">' if r else '<span class="bos"></span>'
-        return f'<a class="kart" href="/urun/{u["_slug"]}.html">{img}<b>{e(u["_ad"])}</b><i>{fiyat_yaz(u["fiyat"])}</i></a>'
+        yeni_ = '<em class="yn">YENİ SEZON</em>' if u.get("yeni") else ""
+        return f'<a class="kart" href="/urun/{u["_slug"]}.html">{img}{yeni_}<b>{e(u["_ad"])}</b><i>{fiyat_yaz(u["fiyat"])}</i></a>'
 
     sitemap = [(site + "/", bugun, "1.0")]
 
@@ -220,6 +222,50 @@ def uret(cikti, ayar, site_klasoru):
         with open(os.path.join(site_klasoru, kat_slug[k] + ".html"), "w", encoding="utf-8") as f:
             f.write(sayfa)
         sitemap.append((f"{site}/{kat_slug[k]}.html", bugun, "0.8"))
+
+    # --- Yeni sezon kataloğu (lookbook) ---
+    yeniler = sorted([u for u in urunler if u.get("yeni")], key=lambda u: u["yeni"])
+    if yeniler:
+        ay = datetime.now(timezone(timedelta(hours=3)))
+        sezon = (f"Sonbahar–Kış {ay.year if ay.month >= 9 else ay.year - 1}" if ay.month >= 9 or ay.month <= 2
+                 else f"İlkbahar–Yaz {ay.year}")
+
+        def bolum(baslik_, lst):
+            if not lst:
+                return ""
+            ilk_, kalan = lst[0], lst[1:24]
+            r0 = ilk_.get("resim") or [""]
+            vitrin = (f'<a class="vitrin" href="/urun/{ilk_["_slug"]}.html"><img src="{e(r0[0])}" alt="{e(ilk_["_ad"])}">'
+                      f'<span><small>Sezonun yenisi</small><b>{e(ilk_["_ad"])}</b><i>{fiyat_yaz(ilk_["fiyat"])}</i></span></a>')
+            return (f'<section class="sezon"><h2>{e(baslik_)}</h2>{vitrin}'
+                    f'<div class="grid lb">{"".join(kart(x) for x in kalan)}</div></section>')
+
+        kadin = [u for u in yeniler if u.get("cins") == "Kadın"]
+        erkek = [u for u in yeniler if u.get("cins") == "Erkek"]
+        diger = [u for u in yeniler if u.get("cins") not in ("Kadın", "Erkek")]
+        ek_css = """<style>.hero{background:#141210;color:#f3ede5;border-radius:14px;padding:clamp(28px,6vw,64px) clamp(20px,5vw,56px);margin:18px 0 30px}
+.hero small{letter-spacing:.3em;text-transform:uppercase;color:#d6b48a;font-weight:700}.hero h1{font-size:clamp(38px,8vw,84px);margin:10px 0 8px;letter-spacing:-.03em}
+.hero p{max-width:56ch;color:#bdb2a5;margin:0}.hero .btn{margin-top:20px}
+.sezon h2{font-size:clamp(26px,4vw,40px);margin:34px 0 14px;letter-spacing:-.02em}
+.vitrin{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;background:#efe0cb;border-radius:14px;overflow:hidden;text-decoration:none;color:#141210}
+.vitrin img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff;display:block}.vitrin span{padding:clamp(18px,4vw,44px);display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.vitrin small{letter-spacing:.25em;text-transform:uppercase;font-weight:700;color:#6b5338}.vitrin b{font-size:clamp(22px,3.4vw,36px);line-height:1.1}.vitrin i{font-style:normal;font-size:22px;font-weight:800}
+.lb{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.vitrin{grid-template-columns:1fr}.lb{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>"""
+        govde = (f'<div class="hero"><small>NOVER · {e(sezon)}</small><h1>Yeni Sezon</h1>'
+                 f'<p>Bu sezon gelen kadın ve erkek modelleri. {len(yeniler)} yeni model; ücretsiz kargo ve kapıda ödeme ile.</p>'
+                 f'<a class="btn" href="https://wa.me/{e(wa)}?text={quote("Merhaba, yeni sezon modelleri hakkında bilgi almak istiyorum.")}" rel="nofollow">WhatsApp\'tan sor</a></div>'
+                 + bolum("Kadın · Yeni Sezon", kadin) + bolum("Erkek · Yeni Sezon", erkek) + bolum("Yeni gelenler", diger))
+        liste_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": f"Yeni Sezon {sezon}",
+                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{site}/urun/{x['_slug']}.html"}
+                                        for i, x in enumerate(yeniler[:100])]}
+        sayfa = iskelet(f"Yeni Sezon Ayakkabı Modelleri {sezon} | {mag}",
+                        f"{mag} yeni sezon kadın ve erkek ayakkabı, bot ve babet modelleri ({sezon}). Ücretsiz kargo, kapıda ödeme.",
+                        "/yeni-sezon.html", govde, site, mag, kat_linkleri, ek_css + jsonld(liste_ld),
+                        tam(site, (yeniler[0].get("resim") or [""])[0]))
+        with open(os.path.join(site_klasoru, "yeni-sezon.html"), "w", encoding="utf-8") as f:
+            f.write(sayfa)
+        sitemap.append((f"{site}/yeni-sezon.html", bugun, "0.9"))
+        print(f"Yeni sezon sayfası: {len(yeniler)} ürün ({len(kadin)} kadın, {len(erkek)} erkek)")
 
     # --- Google Merchant Center ürün listesi ---
     try:

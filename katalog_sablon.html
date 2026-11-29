@@ -49,6 +49,20 @@ details pre{white-space:pre-wrap;font:14px/1.45 inherit;font-family:inherit;colo
 .guide{background:var(--kraft2);border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:15px}
 .guide b{display:block;margin-bottom:4px}
 .guide ol{margin:6px 0 0;padding-left:20px}
+.ph{position:relative}
+.ynb{position:absolute;top:8px;left:8px;background:var(--wa);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 7px;border-radius:4px}
+.card.pay{opacity:.55}.card.pay:hover{opacity:1}
+.btns button.pb{border-color:var(--ink)}.btns button.pb.on{background:var(--ink);color:var(--bg)}
+.btns button.gv{border-color:#d6b48a;background:#efe0cb;color:#141210}
+.top2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.top2 button{font:700 15px inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#141210;color:#f3ede5;cursor:pointer}
+.top2 span{color:var(--soft);font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:20;display:grid;place-items:center;padding:16px}
+.ov .box{background:var(--bg);border-radius:14px;max-width:440px;width:100%;max-height:94vh;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ov img{width:100%;border-radius:8px;display:block}
+.ov a,.ov button{font:700 15px inherit;font-family:inherit;min-height:46px;border-radius:10px;display:grid;place-items:center;text-decoration:none;border:0;cursor:pointer}
+.ov a{background:var(--wa);color:#fff}.ov button{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ov p{margin:0;font-size:14px;color:var(--soft)}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.card{grid-template-columns:minmax(0,1fr)}.ph img,.ph .none{aspect-ratio:4/3}}
 </style>
@@ -62,7 +76,8 @@ details pre{white-space:pre-wrap;font:14px/1.45 inherit;font-family:inherit;colo
 <input class="f" id="q" type="search" placeholder="Model, kod veya renk ara" aria-label="Ara">
 <select class="f" id="cins" aria-label="Kadın / Erkek"><option value="">Kadın + Erkek</option><option>Kadın</option><option>Erkek</option></select>
 <select class="f" id="cat" aria-label="Kategori"><option value="">Tüm kategoriler</option></select>
-<select class="f" id="sort" aria-label="Sırala"><option value="stok">En çok stoklu</option><option value="ucuz">Fiyat: artan</option><option value="pahali">Fiyat: azalan</option><option value="ind">İndirimdekiler önce</option></select>
+<select class="f" id="durum" aria-label="Durum"><option value="">Hepsi</option><option value="yeni">Yeni sezon</option><option value="pay0">Paylaşmadıklarım</option><option value="pay1">Paylaştıklarım</option></select>
+<select class="f" id="sort" aria-label="Sırala"><option value="yeni">En yeniler önce</option><option value="stok">En çok stoklu</option><option value="ucuz">Fiyat: artan</option><option value="pahali">Fiyat: azalan</option><option value="ind">İndirimdekiler önce</option></select>
 </div>
 <div class="wrap">
 <div class="guide">
@@ -70,9 +85,11 @@ details pre{white-space:pre-wrap;font:14px/1.45 inherit;font-family:inherit;colo
 <ol>
 <li><b>Fotoğraf:</b> "Fotoğrafı aç"a dokun, açılan fotoğrafa basılı tut, "Fotoğrafı kaydet" de.</li>
 <li><b>WhatsApp kataloğu:</b> WhatsApp Business &gt; Araçlar &gt; Katalog &gt; Yeni ürün. Fotoğrafı seç; "Ad", "Açıklama" ve "Link" butonlarıyla kopyalayıp ilgili kutulara yapıştır. Fiyata sayfadaki fiyatı yaz.</li>
-<li><b>Instagram:</b> Fotoğrafı paylaş, "Instagram metni"ni kopyalayıp açıklamaya yapıştır.</li>
+<li><b>Instagram:</b> "Gönderi görseli"ne dokun, hazır görseli kaydet ve paylaş. "Instagram metni"ni kopyalayıp açıklamaya yapıştır.</li>
+<li><b>Tekrar paylaşmamak için:</b> Paylaştıktan sonra "Paylaştım" butonuna bas. Ürün soluklaşır ve tarihi yazılır. "Paylaşmadıklarım" filtresiyle sadece paylaşılmayanları görürsün. (İşaretler bu telefonda saklanır.)</li>
 </ol>
 </div>
+<div class="top2"><button type="button" id="kolaj">Yeni sezon kolajı oluştur</button><span id="kolajnot">Ekrandaki listenin paylaşılmamış ilk 4 ürünüyle</span></div>
 <p class="count" id="count">Yükleniyor…</p>
 <div class="grid" id="grid"></div>
 <button class="more" id="more" type="button" hidden>Daha fazla göster</button>
@@ -87,7 +104,12 @@ const norm=s=>String(s||'').toLocaleUpperCase('tr-TR').replace(/İ/g,'I').replac
 const baslik=u=>String(u.ad).replace(/^\S+\s+-\s+/,'');
 const ind=u=>u.psf>u.fiyat?Math.round((1-u.fiyat/u.psf)*100):0;
 const tag=s=>'#'+String(s).toLocaleLowerCase('tr-TR').replace(/[^a-zçğıöşü0-9]/g,'');
-let cinsF='';let U=[],M={},q='',cat='',sort='stok',limit=30;
+let cinsF='';let U=[],M={},q='',cat='',sort='yeni',durum='',limit=30;
+const PK='nover_paylasim_v1';
+let PAY={};try{PAY=JSON.parse(localStorage.getItem(PK)||'{}')||{}}catch(e){PAY={}}
+const payKaydet=()=>{try{localStorage.setItem(PK,JSON.stringify(PAY))}catch(e){}};
+const trTarih=t=>{const d=new Date(t);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})};
+const sezon=()=>{const d=new Date(),m=d.getMonth()+1,y=d.getFullYear();return m>=9?`Sonbahar–Kış ${y}`:m<=2?`Sonbahar–Kış ${y-1}`:`İlkbahar–Yaz ${y}`};
 const site=()=>location.origin+location.pathname.replace(/katalog\.html$/,'');
 const link=u=>site()+'#u-'+u.id;
 const numaralar=u=>u.beden.filter(b=>b.s>0).map(b=>b.b).filter(b=>b!=='Standart');
@@ -118,7 +140,9 @@ const instagram=u=>{
   ].filter((x,k,a)=>x!==''||(a[k-1]!=='')).join('\n');
 };
 const liste=()=>{
-  let l=U.filter(u=>(!cinsF||u.cins===cinsF)&&(!cat||u.kat===cat)&&(!q||norm(u.id+' '+u.ad+' '+u.renk).includes(q)));
+  let l=U.filter(u=>(!cinsF||u.cins===cinsF)&&(!cat||u.kat===cat)&&(!q||norm(u.id+' '+u.ad+' '+u.renk).includes(q))
+    &&(durum!=='yeni'||u.yeni)&&(durum!=='pay0'||!PAY[u.id])&&(durum!=='pay1'||PAY[u.id]));
+  if(sort==='yeni')l=[...l].sort((a,b)=>(a.yeni||1e6)-(b.yeni||1e6)||String(b.ilk||'').localeCompare(String(a.ilk||''))||b.stok-a.stok);
   if(sort==='stok')l=[...l].sort((a,b)=>b.stok-a.stok);
   if(sort==='ucuz')l=[...l].sort((a,b)=>a.fiyat-b.fiyat);
   if(sort==='pahali')l=[...l].sort((a,b)=>b.fiyat-a.fiyat);
@@ -128,12 +152,12 @@ const liste=()=>{
 const ciz=()=>{
   const l=liste();
   $('count').textContent=l.length+' ürün';
-  $('grid').innerHTML=l.slice(0,limit).map(u=>{const n=numaralar(u);const r=(u.resim||[])[0];return `<article class="card">
-<div class="ph">${r?`<img src="${esc(r)}" alt="${esc(baslik(u))}" loading="lazy"><a href="${esc(r)}" target="_blank" rel="noopener">Fotoğrafı aç</a>`:'<div class="none">Fotoğraf yok</div>'}${(u.resim||[]).length>1?`<a href="${esc(site()+'#u-'+u.id)}" target="_blank" rel="noopener">Tüm fotoğraflar (${u.resim.length})</a>`:''}</div>
+  $('grid').innerHTML=l.slice(0,limit).map(u=>{const n=numaralar(u);const r=(u.resim||[])[0];const p=PAY[u.id];return `<article class="card${p?' pay':''}">
+<div class="ph">${u.yeni?'<span class="ynb">YENİ SEZON</span>':''}${r?`<img src="${esc(r)}" alt="${esc(baslik(u))}" loading="lazy"><a href="${esc(r)}" target="_blank" rel="noopener">Fotoğrafı aç</a>`:'<div class="none">Fotoğraf yok</div>'}${(u.resim||[]).length>1?`<a href="${esc(site()+'#u-'+u.id)}" target="_blank" rel="noopener">Tüm fotoğraflar (${u.resim.length})</a>`:''}</div>
 <div class="body"><span class="code">${esc(u.id)} · ${esc(u.kat)}</span><h2>${esc(baslik(u))}</h2>
 <div class="pr"><span class="price">${tl(u.fiyat)}</span>${u.psf?`<span class="old">${tl(u.psf)}</span>`:''}${havale(u)?`<span class="alt">Havale ${tl(havale(u))}</span>`:''}</div>
 ${n.length?`<span class="sz">Numaralar: ${esc(n.join(', '))}</span>`:''}
-<div class="btns"><button type="button" data-c="ad" data-u="${esc(u.id)}">Ad</button><button type="button" data-c="ac" data-u="${esc(u.id)}">Açıklama</button><button type="button" data-c="fi" data-u="${esc(u.id)}">Fiyat</button><button type="button" data-c="li" data-u="${esc(u.id)}">Link</button><button type="button" data-c="ig" data-u="${esc(u.id)}">Instagram metni</button></div>
+<div class="btns"><button type="button" data-c="ad" data-u="${esc(u.id)}">Ad</button><button type="button" data-c="ac" data-u="${esc(u.id)}">Açıklama</button><button type="button" data-c="fi" data-u="${esc(u.id)}">Fiyat</button><button type="button" data-c="li" data-u="${esc(u.id)}">Link</button><button type="button" data-c="ig" data-u="${esc(u.id)}">Instagram metni</button><button type="button" class="gv" data-g="1" data-u="${esc(u.id)}">Gönderi görseli</button><button type="button" class="pb${p?' on':''}" data-p="1" data-u="${esc(u.id)}">${p?'✓ Paylaşıldı '+esc(trTarih(p)):'Paylaştım'}</button></div>
 <details><summary>Instagram metnini gör</summary><pre>${esc(instagram(u))}</pre></details>
 </div></article>`}).join('')||'<p>Eşleşen ürün yok.</p>';
   $('more').hidden=l.length<=limit;
@@ -145,6 +169,10 @@ const kopyala=async(t,btn)=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='more'){limit+=30;ciz();return}
+  if(b.id==='kolaj'){kolaj();return}
+  if(b.dataset.kapat){document.querySelector('.ov')?.remove();return}
+  if(b.dataset.p){const id=b.dataset.u;if(PAY[id])delete PAY[id];else PAY[id]=new Date().toISOString();payKaydet();ciz();return}
+  if(b.dataset.g){const u=U.find(x=>x.id===b.dataset.u);if(u)gorselTek(u);return}
   const u=U.find(x=>x.id===b.dataset.u);if(!u)return;
   const t={ad:baslik(u).slice(0,60),ac:aciklama(u),fi:String(u.fiyat),li:link(u),ig:instagram(u)}[b.dataset.c];
   if(t!==undefined)kopyala(t,b);
@@ -153,6 +181,48 @@ $('q').addEventListener('input',e=>{q=norm(e.target.value.trim());limit=30;ciz()
 $('cat').addEventListener('change',e=>{cat=e.target.value;limit=30;ciz()});
 $('cins').addEventListener('change',e=>{cinsF=e.target.value;limit=30;ciz()});
 $('sort').addEventListener('change',e=>{sort=e.target.value;ciz()});
+$('durum').addEventListener('change',e=>{durum=e.target.value;limit=30;ciz()});
+
+// ---- Instagram gönderi görseli (1080x1350) ----
+const resimYukle=src=>new Promise((ok,no)=>{const i=new Image();if(!/^\//.test(src))i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const yerel=u=>(u.yerel||[]).find(x=>/^\//.test(x))||(u.yerel||u.resim||[])[0];
+const sigdir=(c,img,x,y,w,h)=>{const o=Math.min(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*o,ih=img.naturalHeight*o;c.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih)};
+const kutu=(c,x,y,w,h,r,renk)=>{c.fillStyle=renk;c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fill()};
+const satirla=(c,t,max)=>{const k=t.split(' ');const s=[];let a='';k.forEach(w=>{const d=a?a+' '+w:w;if(c.measureText(d).width>max&&a){s.push(a);a=w}else a=d});if(a)s.push(a);return s};
+const ust=(c,W,alt)=>{c.fillStyle='#141210';c.fillRect(0,0,W,120);c.fillStyle='#f3ede5';c.font='900 46px Arial, sans-serif';c.textBaseline='middle';c.textAlign='left';c.fillText('N O V E R',60,62);
+  c.fillStyle='#d6b48a';c.font='700 26px Arial, sans-serif';c.textAlign='right';c.fillText(alt,W-60,62)};
+const goster=(cv,ad)=>{try{cv.toBlob(bl=>{if(!bl){alert('Görsel oluşturulamadı');return}const url=URL.createObjectURL(bl);document.querySelector('.ov')?.remove();
+  const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="box"><img src="${url}" alt="Gönderi görseli"><p>Telefonda görsele basılı tutup "Fotoğraflara kaydet"e dokun ya da İndir'e bas.</p><a href="${url}" download="${esc(ad)}.jpg">İndir</a><button type="button" data-kapat="1">Kapat</button></div>`;
+  o.addEventListener('click',e=>{if(e.target===o)o.remove()});document.body.appendChild(o)},'image/jpeg',.92)}catch(e){hata()}};
+const hata=()=>alert('Bu ürünün fotoğrafı görsele eklenemedi (fotoğraf bayi sunucusunda). Birkaç saat sonra tekrar dene.');
+const gorselTek=async u=>{
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  let img;try{img=await resimYukle(yerel(u))}catch(e){hata();return}
+  c.fillStyle='#f3ede5';c.fillRect(0,0,W,H);ust(c,W,u.yeni?'YENİ SEZON · '+sezon().toLocaleUpperCase('tr-TR'):'KADIN & ERKEK AYAKKABI');
+  kutu(c,60,160,W-120,820,22,'#ffffff');sigdir(c,img,90,190,W-180,760);
+  if(u.yeni){kutu(c,84,184,230,52,8,'#1a9e4b');c.fillStyle='#fff';c.font='800 26px Arial, sans-serif';c.textAlign='left';c.fillText('YENİ SEZON',104,211)}
+  const i=ind(u);if(i){kutu(c,W-284,184,200,52,8,'#d3122a');c.fillStyle='#fff';c.font='800 26px Arial, sans-serif';c.textAlign='center';c.fillText('%'+i+' İNDİRİM',W-184,211)}
+  c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#141210';c.font='800 50px Arial, sans-serif';
+  satirla(c,baslik(u),W-120).slice(0,2).forEach((t,k)=>c.fillText(t,60,1062+k*58));
+  c.font='900 70px Arial, sans-serif';c.fillText(tl(u.fiyat),60,1222);
+  if(u.psf){const w=c.measureText(tl(u.fiyat)).width;c.font='700 38px Arial, sans-serif';c.fillStyle='#d3122a';const t=tl(u.psf);c.fillText(t,80+w,1220);const w2=c.measureText(t).width;c.fillRect(80+w,1206,w2,4)}
+  c.fillStyle='#5d544b';c.font='600 30px Arial, sans-serif';c.fillText('Ücretsiz kargo · Kapıda ödeme · noverayakkabi.com',60,1292);
+  goster(cv,'nover-'+u.id)};
+const kolaj=async()=>{
+  const l=liste().filter(u=>!PAY[u.id]&&(u.yerel||u.resim||[]).length).slice(0,4);
+  if(l.length<2){alert('Kolaj için ekrandaki listede en az 2 paylaşılmamış ürün olmalı.');return}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  c.fillStyle='#141210';c.fillRect(0,0,W,H);
+  c.fillStyle='#d6b48a';c.font='700 28px Arial, sans-serif';c.textAlign='left';c.textBaseline='alphabetic';c.fillText('NOVER · '+sezon().toLocaleUpperCase('tr-TR'),60,96);
+  c.fillStyle='#f3ede5';c.font='900 96px Arial, sans-serif';c.fillText(cinsF?cinsF.toLocaleUpperCase('tr-TR')+' · YENİ SEZON':'YENİ SEZON',60,196);
+  const g=24,tw=(W-120-g)/2,th=(H-300-g-70)/2;
+  for(let k=0;k<l.length;k++){const u=l[k],x=60+(k%2)*(tw+g),y=240+Math.floor(k/2)*(th+g);
+    kutu(c,x,y,tw,th,18,'#ffffff');
+    try{sigdir(c,await resimYukle(yerel(u)),x+16,y+16,tw-32,th-110)}catch(e){}
+    c.fillStyle='#141210';c.font='700 26px Arial, sans-serif';c.fillText(satirla(c,baslik(u),tw-40)[0]||'',x+20,y+th-56);
+    c.font='900 36px Arial, sans-serif';c.fillText(tl(u.fiyat),x+20,y+th-18)}
+  c.fillStyle='#bdb2a5';c.font='600 30px Arial, sans-serif';c.fillText('Ücretsiz kargo · Kapıda ödeme · noverayakkabi.com',60,H-40);
+  try{goster(cv,'nover-yeni-sezon')}catch(e){hata()}};
 const d=window.__VERI||{urunler:[],meta:{}};
 U=d.urunler||[];M=d.meta||{};
 const say={};U.forEach(u=>say[u.kat]=(say[u.kat]||0)+1);

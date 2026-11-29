@@ -70,6 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .card:hover .shelf svg{transform:translateY(-4px) rotate(-2deg)}
 .tag{position:absolute;top:10px;left:10px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:700;padding:3px 9px;border-radius:4px}
 .off{position:absolute;top:10px;right:10px;background:#d3122a;color:#fff;font-size:13px;font-weight:800;padding:3px 9px;border-radius:4px}
+.yeni{position:absolute;bottom:10px;right:10px;background:var(--wa);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:4px}
 .low{position:absolute;bottom:10px;left:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:3px 9px;border-radius:4px}
 .old{color:#d3122a!important}
 .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -136,6 +137,7 @@ footer p{margin:6px 0 0;opacity:.8}
 <a class="logo" href="#urunler" id="logo"><span>NOVER</span></a>
 <a class="l" href="#urunler">Ürünler</a>
 <a class="l" href="#nasil">Nasıl sipariş verilir</a>
+<a class="l" href="yeni-sezon.html">Yeni sezon</a>
 <a class="l" href="iade-ve-teslimat.html">Teslimat ve iade</a>
 <a class="l" href="#iletisim">İletişim</a>
 </div></nav>
@@ -160,7 +162,7 @@ footer p{margin:6px 0 0;opacity:.8}
 <div id="cats" role="group" aria-label="Kategori"></div>
 <div class="ctl">
 <input class="f" id="q" type="search" placeholder="Model, renk ya da kod ara" aria-label="Model ara">
-<select class="f" id="sort" aria-label="Sırala"><option value="on">Önerilen</option><option value="ucuz">Fiyat: artan</option><option value="pahali">Fiyat: azalan</option><option value="stok">En çok stoklu</option></select>
+<select class="f" id="sort" aria-label="Sırala"><option value="on">Önerilen</option><option value="yeni">Yeni sezon</option><option value="ucuz">Fiyat: artan</option><option value="pahali">Fiyat: azalan</option><option value="stok">En çok stoklu</option></select>
 </div>
 </div>
 <p class="count" id="count">Ürünler yükleniyor…</p>
@@ -217,6 +219,8 @@ document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.d
 
 const liste=()=>{
   let l=U.filter(u=>(!cins||u.cins===cins)&&(cat==='Tümü'||genel(u.kat)===cat)&&(!q||norm(u.skod+' '+u.model+' '+u.ad+' '+u.renk+' '+u.marka).includes(q)));
+  if(sort==='yeni')l=l.filter(u=>u.yeni).sort((a,b)=>a.yeni-b.yeni);
+  if(sort==='on')l=[...l].sort((a,b)=>(a.yeni&&a.yeni<=12?a.yeni:999)-(b.yeni&&b.yeni<=12?b.yeni:999));
   if(sort==='ucuz')l=[...l].sort((a,b)=>a.fiyat-b.fiyat);
   if(sort==='pahali')l=[...l].sort((a,b)=>b.fiyat-a.fiyat);
   if(sort==='stok')l=[...l].sort((a,b)=>b.stok-a.stok);
@@ -235,7 +239,7 @@ const drawGrid=()=>{
   const l=liste();
   $('count').textContent=l.length+' model listeleniyor';
   $('grid').innerHTML=l.length?l.slice(0,limit).map(u=>{const st=u.beden.filter(b=>b.s>0).map(b=>b.b);return `<button class="card" type="button" data-u="${esc(u.id)}">
-<div class="shelf">${gorsel(u,0,1)}<span class="tag">${esc(u.kat)}</span>${ind(u)?`<span class="off">%${ind(u)} indirim</span>`:''}${u.stok>0&&u.stok<=3?`<span class="low">Son ${u.stok} adet</span>`:''}</div>
+<div class="shelf">${gorsel(u,0,1)}<span class="tag">${esc(u.kat)}</span>${ind(u)?`<span class="off">%${ind(u)} indirim</span>`:''}${u.stok>0&&u.stok<=3?`<span class="low">Son ${u.stok} adet</span>`:''}${u.yeni?'<span class="yeni">YENİ SEZON</span>':''}</div>
 <div class="body"><span class="code">${esc(u.marka?u.marka+' · ':'')}${esc(u.model||u.skod)}</span><h3>${esc(baslik(u))}</h3>
 ${st.length&&!tekBeden(u)?`<span class="sz-mini">Numara: ${esc(st.join(', '))}</span>`:''}
 <div class="pr"><span class="price">${tl(u.fiyat)}</span>${u.psf?`<span class="old">${tl(u.psf)}</span>`:''}</div></div></button>`}).join(''):'<div class="empty">Bu aramayla eşleşen model yok.</div>';

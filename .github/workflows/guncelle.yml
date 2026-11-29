@@ -32,7 +32,7 @@ jobs:
         run: |
           ESKI="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
           YENI="https://noverayakkabi.com"
-          for F in fiyat_gecmisi.json urunler.json; do
+          for F in fiyat_gecmisi.json urunler.json ilk_gorulme.json bayi_yeni.json; do
             curl -fsSL "$YENI/$F" -o "onceki_$F" || curl -fsSL "$ESKI/$F" -o "onceki_$F" || curl -fsSL "http://noverayakkabi.com/$F" -o "onceki_$F" || rm -f "onceki_$F"
           done
       - name: Tek seferlik eski fiyat kaydi
