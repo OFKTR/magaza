@@ -30,9 +30,11 @@ jobs:
           python-version: "3.12"
       - name: Onceki yayinin fiyat gecmisini al
         run: |
-          SITE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
-          curl -fsSL "$SITE/fiyat_gecmisi.json" -o onceki_fiyat_gecmisi.json || rm -f onceki_fiyat_gecmisi.json
-          curl -fsSL "$SITE/urunler.json" -o onceki_urunler.json || rm -f onceki_urunler.json
+          ESKI="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          YENI="https://noverayakkabi.com"
+          for F in fiyat_gecmisi.json urunler.json; do
+            curl -fsSL "$YENI/$F" -o "onceki_$F" || curl -fsSL "$ESKI/$F" -o "onceki_$F" || curl -fsSL "http://noverayakkabi.com/$F" -o "onceki_$F" || rm -f "onceki_$F"
+          done
       - name: Tek seferlik eski fiyat kaydi
         if: hashFiles('eski_fiyat_kaynagi.txt') != ''
         env:
