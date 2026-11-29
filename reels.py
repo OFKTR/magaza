@@ -60,10 +60,30 @@ def renk_adi(u):
     return ""
 
 
+_INDIRILEN = {}
+
+
 def yerel_resim(yol):
+    """Sitedeki küçültülmüş fotoğraf; yoksa (henüz indirilmemiş yeni ürün) orijinal adresten indirir."""
     if yol.startswith("/"):
         p = os.path.join(SITE, yol.lstrip("/"))
         return p if os.path.exists(p) else None
+    if yol.startswith("http"):
+        if yol in _INDIRILEN:
+            return _INDIRILEN[yol]
+        p = None
+        try:
+            import urllib.request
+            req = urllib.request.Request(yol, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as yanit:
+                veri = yanit.read()
+            p = os.path.join(tempfile.gettempdir(), "reels_" + str(abs(hash(yol))) + ".img")
+            open(p, "wb").write(veri)
+            Image.open(p).verify()
+        except Exception:
+            p = None
+        _INDIRILEN[yol] = p
+        return p
     return None
 
 
@@ -203,12 +223,14 @@ def main():
         slaytlar, gorulen = [], set()
         for u in bulunan:
             r = renk_adi(u)
-            if r and kucuk(r) in gorulen:
+            anahtar = (u.get("model", ""), kucuk(r)) if r else None
+            if anahtar and anahtar in gorulen:
                 continue
             foto = next((p for p in map(yerel_resim, u.get("resim") or []) if p), None)
             if not foto:
                 continue
-            gorulen.add(kucuk(r))
+            if anahtar:
+                gorulen.add(anahtar)
             slaytlar.append((foto, r, u))
             if len(slaytlar) >= EN_FAZLA_SLAYT:
                 break
@@ -218,9 +240,9 @@ def main():
                 if p:
                     slaytlar.append((p, slaytlar[0][1], u))
         if not slaytlar:
-            print(f"reels: '{v.get('dosya')}' için ürün bulunamadı ({', '.join(v.get('ara', []))})")
+            print(f"reels: '{v.get('dosya')}' için ürün/fotoğraf bulunamadı ({', '.join(v.get('ara', []))}; {len(bulunan)} ürün eşleşti)")
             continue
-        fiyatlar = [s[2].get("fiyat", 0) for s in slaytlar]
+        fiyatlar = [u.get("fiyat", 0) for u in bulunan if u.get("fiyat")] or [s[2].get("fiyat", 0) for s in slaytlar]
         ortak_fiyat = min(fiyatlar)
         with tempfile.TemporaryDirectory() as tmp:
             kareler = []
