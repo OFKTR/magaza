@@ -496,6 +496,9 @@ def main():
     if indirim_say:
         print(f"Gerçek indirim etiketi alan ürün: {indirim_say} (son 10 günün en düşük fiyatına göre)")
 
+    # Katalog sayfası (Instagram için) orijinal büyük fotoğrafları kullanmaya devam etsin
+    asil_resimler = {u["id"]: ["https://" + r[7:] if r.startswith("http://") else r for r in u.get("resim") or []]
+                     for u in urunler}
     try:
         import resim
         resim.hizlandir(urunler, KOK, os.path.join(KOK, "site"))
@@ -550,7 +553,9 @@ def main():
     print("site/index.html üretildi")
     ks = os.path.join(KOK, "katalog_sablon.html")
     if os.path.exists(ks):
-        k = open(ks, encoding="utf-8").read().replace("<!--VERI-->", f"<script>window.__VERI={gomulu};</script>")
+        k_veri = {"meta": cikti["meta"], "urunler": [dict(u, resim=asil_resimler.get(u["id"], u.get("resim"))) for u in cikti["urunler"]]}
+        k_gomulu = json.dumps(k_veri, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        k = open(ks, encoding="utf-8").read().replace("<!--VERI-->", f"<script>window.__VERI={k_gomulu};</script>")
         with open(os.path.join(KOK, "site", "katalog.html"), "w", encoding="utf-8") as f:
             f.write(k)
         print("site/katalog.html üretildi")
