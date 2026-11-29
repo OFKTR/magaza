@@ -21,7 +21,7 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(KOK, "site")
 W, H = 1080, 1920
 SLAYT_SN, GECIS_SN, SON_SN, FPS = 1.7, 0.35, 2.2, 30
-EN_FAZLA_SLAYT = 7
+EN_FAZLA_SLAYT = 8
 KOYU, KREM, VURGU = (20, 18, 16), (243, 237, 229), (214, 180, 138)
 
 
@@ -198,7 +198,8 @@ def main():
     yapilan = []
     for v in ayar.get("videolar", []):
         ara = [kucuk(a) for a in v.get("ara", [])]
-        bulunan = [u for u in urunler if all(a in kucuk(u.get("ad", "")) for a in ara)]
+        kat = kucuk(v.get("kat", ""))
+        bulunan = [u for u in urunler if all(a in kucuk(u.get("ad", "")) for a in ara) and (not kat or kat in kucuk(u.get("kat", "")))]
         slaytlar, gorulen = [], set()
         for u in bulunan:
             r = renk_adi(u)
@@ -238,22 +239,50 @@ def main():
                 continue
             kapak = os.path.join(hedef, v["dosya"] + ".jpg")
             Image.open(kareler[0]).convert("RGB").resize((540, 960)).save(kapak, quality=80)
-        ad0 = slaytlar[0][2].get("ad", "")
-        yapilan.append((v, len(slaytlar), ortak_fiyat, ad0))
+        fy = tl(ortak_fiyat) if len(set(fiyatlar)) == 1 else tl(ortak_fiyat) + "'den başlayan fiyatlarla"
+        aciklama = v.get("aciklama", "").replace("{fiyat}", fy).replace("{wa}", wa)
+        yapilan.append((v, len(slaytlar), ortak_fiyat, aciklama))
         print(f"reels: {v['dosya']}.mp4 hazır ({len(slaytlar)} renk/foto)")
     kartlar = "".join(
-        f'<div class="k"><video src="{html.escape(v["dosya"])}.mp4" poster="{html.escape(v["dosya"])}.jpg" controls playsinline preload="none"></video>'
-        f'<b>{html.escape(v.get("baslik", ""))}</b><span>{n} slayt · {tl(f)}{" ve üzeri" if n > 1 else ""}</span>'
-        f'<a href="{html.escape(v["dosya"])}.mp4" download>İndir</a></div>'
-        for v, n, f, _ in yapilan)
+        f'<div class="k" data-d="{html.escape(v["dosya"])}"><div class="ust"><b>{html.escape(v.get("baslik", ""))}</b><span class="tar"></span></div>'
+        f'<video src="{html.escape(v["dosya"])}.mp4" poster="{html.escape(v["dosya"])}.jpg" controls playsinline preload="none"></video>'
+        f'<span class="alt">{n} slayt · {tl(f)}</span>'
+        f'<textarea readonly rows="4">{html.escape(a)}</textarea>'
+        f'<div class="b"><a class="ind" href="{html.escape(v["dosya"])}.mp4" download>İndir</a>'
+        f'<button type="button" class="kop">Açıklamayı kopyala</button>'
+        f'<button type="button" class="pay">Paylaştım</button></div></div>'
+        for v, n, f, a in yapilan)
     sayfa = f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>NOVER Reels videoları</title>
-<style>body{{font-family:system-ui,sans-serif;background:#141210;color:#f3ede5;margin:0;padding:20px}}h1{{font-size:22px}}p{{color:#bdb2a5;font-size:15px}}
-.g{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}}.k{{background:#211e1b;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}}
-video{{width:100%;aspect-ratio:9/16;border-radius:8px;background:#000}}span{{color:#bdb2a5;font-size:13px}}
-a{{background:#d6b48a;color:#141210;text-align:center;font-weight:700;padding:12px;border-radius:8px;text-decoration:none}}</style></head><body>
-<h1>Reels videoları</h1><p>Videoyu aç, sonra paylaş / kaydet ile telefonuna indir. Instagram'da Reels oluştururken müziği uygulamadan ekle.</p>
-<div class="g">{kartlar or '<p>Henüz video yok.</p>'}</div></body></html>"""
+<style>body{{font-family:system-ui,sans-serif;background:#141210;color:#f3ede5;margin:0;padding:16px;max-width:1100px;margin-inline:auto}}h1{{font-size:22px;margin:4px 0}}
+p,li{{color:#bdb2a5;font-size:15px}}ol{{padding-left:20px;margin:6px 0 12px}}
+.f{{display:flex;gap:8px;margin:10px 0 16px;flex-wrap:wrap}}.f button{{font:600 15px system-ui;min-height:42px;padding:0 16px;border-radius:21px;border:1.5px solid #f3ede5;background:none;color:#f3ede5}}
+.f button[aria-pressed=true]{{background:#f3ede5;color:#141210}}
+.g{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}}.k{{background:#211e1b;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}}
+.k[hidden]{{display:none}}.k.ok{{opacity:.5}}.ust{{display:flex;justify-content:space-between;gap:8px;align-items:center}}.tar{{font-size:13px;color:#7fd39a;font-weight:700;white-space:nowrap}}
+video{{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000}}.alt{{color:#bdb2a5;font-size:14px}}
+textarea{{width:100%;box-sizing:border-box;background:#141210;color:#f3ede5;border:1px solid #3a342e;border-radius:8px;padding:8px;font:14px system-ui;resize:vertical}}
+.b{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}.b a,.b button{{font:700 15px system-ui;min-height:46px;border-radius:10px;border:0;display:grid;place-items:center;text-decoration:none;cursor:pointer}}
+.ind{{background:#d6b48a;color:#141210}}.kop{{background:#3a342e;color:#f3ede5}}.pay{{grid-column:1/-1;background:#1a9e4b;color:#fff}}.k.ok .pay{{background:#3a342e}}</style></head><body>
+<h1>Reels videoları</h1>
+<ol><li><b>İndir</b> ile videoyu telefonuna kaydet.</li><li>Instagram'da + → Reels → videoyu seç, müziği uygulamadan ekle.</li>
+<li><b>Açıklamayı kopyala</b>, açıklama kısmına yapıştır ve paylaş.</li><li>Sonra <b>Paylaştım</b>'a bas: video soluklaşır, tarihi yazılır. (İşaretler bu telefonda saklanır.)</li></ol>
+<div class="f" role="group" aria-label="Filtre"><button type="button" data-f="0" aria-pressed="true">Paylaşmadıklarım</button><button type="button" data-f="1" aria-pressed="false">Paylaştıklarım</button><button type="button" data-f="" aria-pressed="false">Hepsi</button></div>
+<div class="g" id="g">{kartlar or '<p>Henüz video yok.</p>'}</div><p id="bos" hidden>Bu listede video yok.</p>
+<script>
+const PK='nover_reels_v1';let P={{}};try{{P=JSON.parse(localStorage.getItem(PK)||'{{}}')||{{}}}}catch(e){{}}
+const kaydet=()=>{{try{{localStorage.setItem(PK,JSON.stringify(P))}}catch(e){{}}}};let F='0';
+const ciz=()=>{{let gor=0;document.querySelectorAll('.k').forEach(k=>{{const d=P[k.dataset.d];k.classList.toggle('ok',!!d);
+k.querySelector('.tar').textContent=d?'✓ '+new Date(d).toLocaleDateString('tr-TR'):'';k.querySelector('.pay').textContent=d?'Paylaşılmadı olarak işaretle':'Paylaştım';
+const g=F===''||(F==='1')===!!d;k.hidden=!g;if(g)gor++}});document.getElementById('bos').hidden=gor>0;
+document.querySelectorAll('.f button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===F))}};
+document.addEventListener('click',e=>{{const t=e.target.closest('button');if(!t)return;const k=t.closest('.k');
+if(t.dataset.f!==undefined){{F=t.dataset.f;ciz();return}}
+if(t.classList.contains('pay')){{const d=k.dataset.d;if(P[d])delete P[d];else P[d]=Date.now();kaydet();ciz();return}}
+if(t.classList.contains('kop')){{const ta=k.querySelector('textarea');const ok=()=>{{t.textContent='Kopyalandı ✓';setTimeout(()=>t.textContent='Açıklamayı kopyala',1500)}};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(ok,()=>{{ta.select();document.execCommand('copy');ok()}});else{{ta.select();document.execCommand('copy');ok()}}}}}});
+ciz();
+</script></body></html>"""
     open(os.path.join(hedef, "index.html"), "w", encoding="utf-8").write(sayfa)
 
 
