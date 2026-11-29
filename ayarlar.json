@@ -48,7 +48,10 @@
   "ozel_fiyatlar": { "ORNEKKOD123": 1999 },
 
   "satis_acik": false,
-  "arama_motorundan_gizle": true,
+  "arama_motorundan_gizle": false,
+  "site_adresi": "https://noverayakkabi.com",
+  "seo_baslik": "NOVER Ayakkabı | Kadın ve Erkek Ayakkabı, Bot, Babet",
+  "google_dogrulama": "",
   "taksit": false,
   "iyzico_tur_basina_en_fazla_yeni": 300,
 

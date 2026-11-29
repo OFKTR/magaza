@@ -526,8 +526,17 @@ def main():
     sablon = open(os.path.join(KOK, "sablon.html"), encoding="utf-8").read()
     gomulu = json.dumps(cikti, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     sayfa = sablon.replace("<!--VERI-->", f"<script>window.__VERI={gomulu};</script>")
-    if AYAR.get("arama_motorundan_gizle", True):
+    seo_head, seo_linkler = "", ""
+    try:
+        import seo
+        seo_head, seo_linkler = seo.uret(cikti, AYAR, os.path.join(KOK, "site"))
+    except Exception as e:
+        print("UYARI: SEO dosyaları üretilemedi:", e)
+    if AYAR.get("arama_motorundan_gizle", False):
         sayfa = sayfa.replace("<!--ROBOTS-->", '<meta name="robots" content="noindex, nofollow">')
+    else:
+        sayfa = sayfa.replace("<!--ROBOTS-->", '<meta name="robots" content="index, follow, max-image-preview:large">\n' + seo_head)
+    sayfa = sayfa.replace("<!--SEO_LINKLER-->", seo_linkler)
     with open(os.path.join(KOK, "site", "index.html"), "w", encoding="utf-8") as f:
         f.write(sayfa)
     print("site/index.html üretildi")

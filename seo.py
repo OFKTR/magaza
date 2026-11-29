@@ -1,0 +1,257 @@
+"""NOVER - arama motoru (Google) dosyaları.
+
+guncelle.py her çalıştığında bunu çağırır ve site/ klasörüne şunları yazar:
+  - urun/<ad>.html     : her ürün için ayrı, Google'ın okuyabileceği sayfa (Product verisiyle)
+  - <kategori>.html    : kategori sayfaları (kadin-ayakkabi.html, erkek-bot.html ...)
+  - sitemap.xml        : tüm sayfaların listesi (Search Console'a bu gönderilir)
+  - robots.txt         : Google'a site haritasının yerini söyler
+Ana sayfaya da başlık/açıklama/canonical/sosyal medya etiketleri ve mağaza bilgisi ekler.
+"""
+import html
+import json
+import os
+import re
+import shutil
+from datetime import datetime, timezone, timedelta
+from urllib.parse import quote
+
+TR_HARF = str.maketrans("çğıöşüÇĞİÖŞÜâîû", "cgiosuCGIOSUaiu")
+
+
+def slug(s):
+    s = (s or "").translate(TR_HARF).lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s[:80].strip("-") or "urun"
+
+
+def e(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def tr_buyuk_kucuk(s):
+    """'SIYAH' -> 'Siyah' (Türkçe i/ı'ya dikkat ederek)."""
+    def kelime(w):
+        if len(w) <= 1:
+            return w
+        bas = w[0]
+        geri = w[1:].replace("I", "ı").replace("İ", "i").lower()
+        return bas + geri
+    return " ".join(kelime(w) if w.isupper() else w for w in s.split(" "))
+
+
+def temiz_ad(ad):
+    """'MN002 - CST Loafer Pelle Erkek Ayakkabı SIYAH' -> 'CST Loafer Pelle Erkek Ayakkabı Siyah'"""
+    ad = re.sub(r"^\s*[A-Z0-9]{3,}[A-Z0-9\-]*\s*-\s*", "", ad or "")
+    return tr_buyuk_kucuk(ad.strip())
+
+
+CSS = """:root{color-scheme:light dark;--bg:light-dark(#fff,#141210);--ink:light-dark(#141210,#f3ede5);--soft:light-dark(#5d544b,#bdb2a5);--kraft:light-dark(#efe0cb,#2a221a);--line:light-dark(#e6dccd,#3a3027);--wa:#1a9e4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;gap:18px;align-items:center;height:60px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;letter-spacing:.06em;text-decoration:none}header nav a{color:var(--soft);text-decoration:none;font-size:15px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:22px 0 10px}.yol{font-size:14px;color:var(--soft);margin-top:16px}
+.urun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin:10px 0 40px}
+.foto img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--kraft);border-radius:10px}
+.foto .k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.foto .k img{aspect-ratio:1}
+.fiyat{font-size:30px;font-weight:800;margin:6px 0}.bedenler{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bedenler span{border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.btn{display:inline-block;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px;margin:8px 8px 0 0}
+.btn.ikinci{background:transparent;color:var(--ink);border:1px solid var(--line)}
+ul.ozellik{padding-left:18px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 40px}
+.kart{text-decoration:none;display:block}.kart img,.kart .bos{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--kraft);border-radius:10px;display:block}
+.kart b{display:block;font-size:15px;margin-top:6px;font-weight:600}.kart i{font-style:normal;font-weight:800}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var(--soft);font-size:14px}footer a{margin-right:12px}
+@media(max-width:760px){.urun{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}"""
+
+
+def iskelet(baslik, aciklama, yol, govde, site, mag, kat_linkleri, ek_head="", gorsel=""):
+    url = site + yol
+    og_resim = f'<meta property="og:image" content="{e(gorsel)}">' if gorsel else ""
+    menu = "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri[:6])
+    alt = "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri)
+    return f"""<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(baslik)}</title>
+<meta name="description" content="{e(aciklama)}">
+<link rel="canonical" href="{e(url)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{e(mag)}">
+<meta property="og:title" content="{e(baslik)}"><meta property="og:description" content="{e(aciklama)}">
+<meta property="og:url" content="{e(url)}"><meta property="og:locale" content="tr_TR">{og_resim}
+{ek_head}
+<style>{CSS}</style>
+</head><body>
+<header><div class="wrap"><a class="logo" href="/">{e(mag)}</a><nav>{menu}</nav></div></header>
+<main class="wrap">{govde}</main>
+<footer><div class="wrap"><p>{e(mag)} — kadın ve erkek ayakkabı, bot, babet ve terlik. Türkiye'nin her yerine kargo, kapıda ödeme.</p><p>{alt}</p></div></footer>
+</body></html>"""
+
+
+def jsonld(veri):
+    return '<script type="application/ld+json">' + json.dumps(veri, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def uret(cikti, ayar, site_klasoru):
+    site = (ayar.get("site_adresi") or "https://noverayakkabi.com").rstrip("/")
+    mag = ayar.get("magaza_adi", "NOVER")
+    meta = cikti.get("meta", {})
+    urunler = [u for u in cikti.get("urunler", []) if u.get("stok", 0) > 0]
+    wa = meta.get("wa") or ayar.get("whatsapp", "")
+    bugun = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d")
+
+    # Eski üretilmiş dosyaları temizle (stoktan kalkan ürünlerin sayfası kalmasın)
+    ud = os.path.join(site_klasoru, "urun")
+    shutil.rmtree(ud, ignore_errors=True)
+    os.makedirs(ud, exist_ok=True)
+    kat_kayit = os.path.join(site_klasoru, "_kategoriler.json")
+    if os.path.exists(kat_kayit):
+        for s in json.load(open(kat_kayit, encoding="utf-8")):
+            p = os.path.join(site_klasoru, s + ".html")
+            if os.path.exists(p):
+                os.remove(p)
+
+    # Ürün adresleri (aynı adlı iki ürün çakışmasın)
+    kullanilan = set()
+    for u in urunler:
+        s = slug(temiz_ad(u["ad"]))
+        if s in kullanilan:
+            s = f"{s}-{slug(u['id'])[-8:]}"
+        kullanilan.add(s)
+        u["_slug"] = s
+        u["_ad"] = temiz_ad(u["ad"])
+
+    # Kategoriler: ürünün kendi kategorisi + Kadın/Erkek genel sayfası
+    kategoriler = {}
+    for u in urunler:
+        kat = (u.get("kat") or "").strip()
+        if kat:
+            kategoriler.setdefault(kat, []).append(u)
+        cins = u.get("cins")
+        if cins:
+            kategoriler.setdefault(f"{cins} Ayakkabı ve Bot", []).append(u)
+    # Tek başına "Kadın Ayakkabı" gibi bir kategori zaten varsa genel sayfayla çakışmasın
+    kat_slug = {k: slug(k) for k in kategoriler}
+    sirali = sorted(kategoriler, key=lambda k: (-("Ayakkabı ve Bot" in k), -len(kategoriler[k]), k))
+    kat_linkleri = [(k, kat_slug[k]) for k in sirali]
+    with open(kat_kayit, "w", encoding="utf-8") as f:
+        json.dump([kat_slug[k] for k in sirali], f)
+
+    def fiyat_yaz(x):
+        return f"{x:,.0f}".replace(",", ".") + " TL"
+
+    def kart(u):
+        r = (u.get("resim") or [""])[0]
+        img = f'<img src="{e(r)}" alt="{e(u["_ad"])}" loading="lazy">' if r else '<span class="bos"></span>'
+        return f'<a class="kart" href="/urun/{u["_slug"]}.html">{img}<b>{e(u["_ad"])}</b><i>{fiyat_yaz(u["fiyat"])}</i></a>'
+
+    sitemap = [(site + "/", bugun, "1.0")]
+
+    # --- Ürün sayfaları ---
+    for u in urunler:
+        ad_ = u["_ad"]
+        resimler = u.get("resim") or []
+        bedenler = [b["b"] for b in u.get("beden", []) if b.get("s", 0) > 0]
+        kat = u.get("kat", "")
+        aciklama_satir = [l.strip() for l in (u.get("acik") or "").split("\n") if l.strip()]
+        aciklama_satir = [l for l in aciklama_satir if temiz_ad(l) != ad_]
+        desc = (f"{ad_} — {fiyat_yaz(u['fiyat'])}. "
+                + (f"Numaralar: {', '.join(bedenler)}. " if bedenler else "")
+                + "Kapıda ödeme, ücretsiz kargo, WhatsApp'tan kolay sipariş.")[:300]
+        yol = f"/urun/{u['_slug']}.html"
+        mesaj = quote(f"Merhaba, {ad_} ({u.get('skod') or u['id']}) için sipariş vermek istiyorum. Numaram: ")
+        foto = (f'<img src="{e(resimler[0])}" alt="{e(ad_)}">' if resimler else '<img alt="">')
+        if len(resimler) > 1:
+            foto += '<div class="k">' + "".join(f'<img src="{e(r)}" alt="{e(ad_)} - {i+2}" loading="lazy">' for i, r in enumerate(resimler[1:5])) + "</div>"
+        kat_link = f'<a href="/{kat_slug[kat]}.html">{e(kat)}</a> › ' if kat in kat_slug else ""
+        benzer = [x for x in kategoriler.get(kat, []) if x is not u][:4]
+        govde = f"""<p class="yol"><a href="/">Ana sayfa</a> › {kat_link}{e(ad_)}</p>
+<div class="urun"><div class="foto">{foto}</div><div>
+<h1>{e(ad_)}</h1>
+<p class="fiyat">{fiyat_yaz(u['fiyat'])}</p>
+{('<p>Stoktaki numaralar:</p><div class="bedenler">' + ''.join(f'<span>{e(b)}</span>' for b in bedenler) + '</div>') if bedenler else ''}
+<a class="btn" href="https://wa.me/{e(wa)}?text={mesaj}" rel="nofollow">WhatsApp'tan sipariş ver</a>
+<a class="btn ikinci" href="/#u-{e(u['id'])}">Mağazada gör</a>
+<ul class="ozellik">{''.join(f'<li>{e(l)}</li>' for l in aciklama_satir[:8])}
+<li>Renk: {e(tr_buyuk_kucuk(u.get('renk', '')))}</li><li>Kapıda ödeme seçeneği</li><li>Türkiye'nin her yerine kargo</li></ul>
+</div></div>
+{('<h2>Benzer ürünler</h2><div class="grid">' + ''.join(kart(x) for x in benzer) + '</div>') if benzer else ''}"""
+        urun_ld = {
+            "@context": "https://schema.org", "@type": "Product",
+            "name": ad_, "sku": u.get("skod") or u["id"], "brand": {"@type": "Brand", "name": u.get("marka") or mag},
+            "description": " ".join(aciklama_satir)[:500] or ad_,
+            "category": kat, "color": tr_buyuk_kucuk(u.get("renk", "")),
+            "offers": {"@type": "Offer", "url": site + yol, "priceCurrency": "TRY", "price": str(u["fiyat"]),
+                       "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
+                       "seller": {"@type": "Organization", "name": mag}},
+        }
+        if resimler:
+            urun_ld["image"] = resimler[:5]
+        yol_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": site + "/"}]
+            + ([{"@type": "ListItem", "position": 2, "name": kat, "item": f"{site}/{kat_slug[kat]}.html"}] if kat in kat_slug else [])}
+        sayfa = iskelet(f"{ad_} | {mag}", desc, yol, govde, site, mag, kat_linkleri,
+                        jsonld(urun_ld) + jsonld(yol_ld), resimler[0] if resimler else "")
+        with open(os.path.join(ud, u["_slug"] + ".html"), "w", encoding="utf-8") as f:
+            f.write(sayfa)
+        sitemap.append((site + yol, bugun, "0.6"))
+
+    # --- Kategori sayfaları ---
+    for k in sirali:
+        lst = kategoriler[k]
+        en_ucuz = min(x["fiyat"] for x in lst)
+        baslik = f"{k} Modelleri ve Fiyatları | {mag}"
+        desc = (f"{k}: {len(lst)} model, {fiyat_yaz(en_ucuz)}'den başlayan fiyatlarla. "
+                "Kapıda ödeme, ücretsiz kargo, WhatsApp'tan kolay sipariş.")
+        govde = (f'<p class="yol"><a href="/">Ana sayfa</a> › {e(k)}</p><h1>{e(k)}</h1>'
+                 f'<p>{len(lst)} model stokta. Fiyatlar {fiyat_yaz(en_ucuz)}\'den başlıyor. '
+                 f'Beğendiğin modeli açıp numaranı seç, WhatsApp\'tan yaz; kapıda ödeme ile gönderelim.</p>'
+                 f'<div class="grid">{"".join(kart(x) for x in lst)}</div>')
+        liste_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": k,
+                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{site}/urun/{x['_slug']}.html"}
+                                        for i, x in enumerate(lst[:100])]}
+        sayfa = iskelet(baslik, desc, f"/{kat_slug[k]}.html", govde, site, mag, kat_linkleri,
+                        jsonld(liste_ld), ((lst[0].get("resim") or [""])[0]))
+        with open(os.path.join(site_klasoru, kat_slug[k] + ".html"), "w", encoding="utf-8") as f:
+            f.write(sayfa)
+        sitemap.append((f"{site}/{kat_slug[k]}.html", bugun, "0.8"))
+
+    # --- sitemap.xml & robots.txt ---
+    with open(os.path.join(site_klasoru, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for loc, tarih, onc in sitemap:
+            f.write(f"<url><loc>{e(loc)}</loc><lastmod>{tarih}</lastmod><priority>{onc}</priority></url>\n")
+        f.write("</urlset>\n")
+    gizle = ayar.get("arama_motorundan_gizle", False)
+    with open(os.path.join(site_klasoru, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *\n" + ("Disallow: /\n" if gizle else "Allow: /\nDisallow: /katalog.html\n")
+                + f"\nSitemap: {site}/sitemap.xml\n")
+
+    # --- Ana sayfa için <head> etiketleri ve tarayıcısız da okunabilen kategori linkleri ---
+    resim1 = next(((x.get("resim") or [""])[0] for x in urunler if x.get("resim")), "")
+    magaza_ld = {
+        "@context": "https://schema.org", "@type": "ShoeStore", "name": mag, "url": site + "/",
+        "description": "Kadın ve erkek ayakkabı, bot, babet ve terlik. Kapıda ödeme, ücretsiz kargo.",
+        "telephone": "+" + wa if wa else None,
+        "address": {"@type": "PostalAddress", "addressLocality": ayar.get("sehir", ""), "addressCountry": "TR"},
+        "areaServed": "TR", "currenciesAccepted": "TRY", "paymentAccepted": "Kapıda ödeme, Havale/EFT",
+    }
+    if resim1:
+        magaza_ld["image"] = resim1
+    magaza_ld = {k: v for k, v in magaza_ld.items() if v}
+    site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": mag, "url": site + "/"}
+    dogrulama = (ayar.get("google_dogrulama") or "").strip()
+    head = "\n".join(filter(None, [
+        f'<link rel="canonical" href="{site}/">',
+        f'<meta name="google-site-verification" content="{e(dogrulama)}">' if dogrulama else "",
+        f'<meta property="og:type" content="website"><meta property="og:site_name" content="{e(mag)}">',
+        f'<meta property="og:title" content="{e(ayar.get("seo_baslik", mag))}">',
+        f'<meta property="og:url" content="{site}/"><meta property="og:locale" content="tr_TR">',
+        f'<meta property="og:image" content="{e(resim1)}">' if resim1 else "",
+        jsonld(magaza_ld), jsonld(site_ld),
+    ]))
+    linkler = ('<nav class="wrap seo-linkler" aria-label="Kategoriler" style="padding:18px;font-size:14px;line-height:2">'
+               + " · ".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri) + "</nav>")
+    print(f"SEO: {len(urunler)} ürün sayfası, {len(sirali)} kategori sayfası, sitemap.xml ({len(sitemap)} adres)")
+    return head, linkler
