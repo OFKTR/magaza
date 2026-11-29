@@ -81,6 +81,7 @@ def _sade(s):
 
 
 KAYNAK = {}  # o an okunan tedarikçinin ayarları
+XML_KAT = {}  # XML'deki ham kategori sayıları (teşhis için)
 
 
 def kampanya_aktif():
@@ -264,6 +265,10 @@ def kaynak_oku(kok, urunler, atlanan, ornek_kar, tum_kodlar, kural_ref, gorulen_
             continue
         tum_kodlar.add(kod)
         kat = KAYNAK.get("kategori") or kategori_duzelt(bul(el, ET_["kategori"], derin=True))
+        XML_KAT[kat] = XML_KAT.get(kat, 0) + 1
+        if "CANTA" in _sade(isim + " " + kat):
+            st_ = bul(el, ET_["stok"])
+            print(f"  [çanta] {isim} | kat={kat} | alış={bul(el, ET_['alis'])} | stok={st_}")
         marka = bul(el, ET_["marka"], derin=True) or KAYNAK.get("marka", "")
         if (kod in gizli_kod or kat.lower() in gizli_kat
                 or (markalar and KAYNAK.get("marka_filtresi", True) and mnorm(marka) not in markalar)):
@@ -320,6 +325,7 @@ def kaynak_oku(kok, urunler, atlanan, ornek_kar, tum_kodlar, kural_ref, gorulen_
             "acik": marka_temizle(temiz_aciklama(bul(el, ET_["aciklama"], derin=True)), marka),
         })
     print(f"{KAYNAK.get('ad', 'Tedarikçi')}: {len(urunler) - once} ürün eklendi")
+    print("  XML kategorileri: " + ", ".join(f"{k} ({v})" for k, v in sorted(XML_KAT.items(), key=lambda x: -x[1])))
 
 
 def _onceki_veriyi_oku():
