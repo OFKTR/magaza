@@ -9,6 +9,9 @@
   "whatsapp": "905050374719",
   "havale_indirimi_tl": 150,
   "eposta": "",
+  "instagram": "",
+  "_satici_aciklama": "Faturayı kesen satıcının bilgileri. Hepsi dolunca ön bilgilendirme, mesafeli satış ve KVKK sayfaları yayına girer.",
+  "satici": { "unvan": "", "adres": "", "telefon": "", "eposta": "", "vergi_no_veya_mersis": "" },
   "sehir": "Çorum",
 
   "net_kar_tl": 500,

@@ -179,6 +179,7 @@ def uret(cikti, ayar, site_klasoru):
 {('<p>Stoktaki numaralar:</p><div class="bedenler">' + ''.join(f'<span>{e(b)}</span>' for b in bedenler) + '</div>') if bedenler else ''}
 <a class="btn" href="https://wa.me/{e(wa)}?text={mesaj}" rel="nofollow">WhatsApp'tan sipariş ver</a>
 <a class="btn ikinci" href="/#u-{e(u['id'])}">Mağazada gör</a>
+{('<a class="btn ikinci" href="https://wa.me/' + e(wa) + '?text=' + quote(f"Merhaba, {ad_} ({u.get('skod') or u['id']}) için numara konusunda yardım istiyorum. Genelde giydiğim numara: ") + '" rel="nofollow">Numaranı birlikte seçelim</a>') if bedenler else ''}
 <ul class="ozellik">{''.join(f'<li>{e(l)}</li>' for l in aciklama_satir[:8])}
 <li>Renk: {e(tr_buyuk_kucuk(u.get('renk', '')))}</li><li>Kapıda ödeme seçeneği</li><li>Türkiye'nin her yerine kargo</li></ul>
 </div></div>

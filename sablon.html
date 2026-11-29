@@ -37,9 +37,18 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12
 .logo span{display:inline-block;background:var(--kraft);padding:2px 10px;border-radius:3px;letter-spacing:.06em}
 nav a.l{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
 nav a.l:hover{text-decoration:underline}
+@media(max-width:760px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:18px;padding:8px 16px;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}nav a.l{white-space:nowrap;flex:none;padding:8px 0}nav .logo{flex:none}}
 .demo{background:var(--ink);color:var(--bg);text-align:center;font-size:14px;padding:8px 16px}
 .top{background:var(--kraft2)}
 .top .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+.vit{grid-column:1/-1;margin-bottom:4px}
+.vit-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-decoration:none;font-weight:800;font-size:clamp(20px,3vw,26px);margin-bottom:10px}
+.vit-h span{font-size:15px;font-weight:700;color:var(--wa);white-space:nowrap}
+.vit-r{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.vit-r a{flex:none;width:min(36vw,170px);scroll-snap-align:start;text-decoration:none;color:inherit}
+.vit-r img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#fff;display:block}
+.vit-r b{display:block;font-size:13px;line-height:1.25;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vit-r i{font-style:normal;font-weight:800;font-size:14px}
 .top p{font-size:17px;color:var(--soft);margin:14px 0 0;max-width:56ch}
 .prom{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .prom li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600}
@@ -111,6 +120,7 @@ footer p{margin:6px 0 0;opacity:.8}
 .sz:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
 .hint{font-size:14px;color:var(--warn);min-height:20px;margin:0}
 .big{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;font:800 16px Archivo,sans-serif;min-height:54px;border-radius:27px;border:0;background:var(--wa);color:#fff;cursor:pointer;margin-top:8px}
+.big.alt3{background:transparent;color:var(--ink);border:2px solid var(--line);font-weight:700}
 .big.alt2{background:var(--card);color:var(--ink);border:2px solid var(--wa)}
 .big[aria-disabled=true]{background:var(--line);color:var(--soft);pointer-events:none}
 .secure{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--soft);margin:10px 0 0}
@@ -141,9 +151,11 @@ footer p{margin:6px 0 0;opacity:.8}
 <a class="l" href="yeni-sezon.html">Yeni sezon</a>
 <a class="l" href="iade-ve-teslimat.html">Teslimat ve iade</a>
 <a class="l" href="#iletisim">İletişim</a>
+<a class="l" id="igNav" target="_blank" rel="noopener" hidden>Instagram</a>
 </div></nav>
 
 <header class="band top"><div class="wrap">
+<div class="vit" id="vit" hidden><a class="vit-h" href="yeni-sezon.html">Yeni sezon geldi <span>Tümünü gör →</span></a><div class="vit-r" id="vitr"></div></div>
 <div>
 <h1>Kadın ve erkek ayakkabı, ücretsiz kargoyla kapında</h1>
 <p>Modelini ve numaranı seç, siparişini WhatsApp'tan tek mesajla ver. Ödemeyi kapıda ya da havale/EFT ile yaparsın. Stoklar birkaç saatte bir güncellenir; gördüğün numara stokta demektir.</p>
@@ -285,6 +297,7 @@ ${tekBeden(u)?'':'<strong>Numara seç</strong>'}
 <p class="hint" id="hint"></p>
 <a class="big" id="pay" target="_blank" rel="noopener" aria-disabled="true">Önce numaranı seç</a>
 <a class="big alt2" id="pay2" target="_blank" rel="noopener" aria-disabled="true" hidden></a>
+${M.wa&&!tekBeden(u)?`<a class="big alt3" target="_blank" rel="noopener" href="${'https://wa.me/'+encodeURIComponent(M.wa)+'?text='+encodeURIComponent('Merhaba, '+baslik(u)+(u.renk?' ('+u.renk+')':'')+' için numara konusunda yardım istiyorum.\nÜrün kodu: '+(u.skod||u.id)+'\nGenelde giydiğim numara: \nAyağımın uzunluğu (cm): ')}">Numaranı birlikte seçelim</a><p class="hint" style="margin:6px 0 0">Emin değilsen yaz; normalde giydiğin numaraya ve ayak ölçüne göre önerelim.</p>`:''}
 <p class="secure" id="secure">${M.wa?'Sipariş WhatsApp üzerinden alınır. Ödemeyi kapıda ya da havale/EFT ile yaparsın.':'Güvenli ödeme sayfası iyzico\'da açılır. Teslimat adresini orada gireceksin.'}</p>
 <div class="desc">${esc(u.acik||'Ücretsiz kargo ve kolay değişim ile.')}</div></div></div>`;
   payBtn(tekBeden(u)&&u.beden[0].s>0?u.beden[0]:null);
@@ -316,6 +329,12 @@ window.addEventListener('hashchange',fromHash);
 
 const basla=d=>{
   U=d.urunler||[];M=d.meta||{};
+  {const yv=[...U].filter(u=>u.yeni&&u.kucuk).sort((a,b)=>a.yeni-b.yeni);const gor=new Set();
+   const vl=(yv.length>=4?yv:[...U].filter(u=>u.kucuk).sort((a,b)=>b.stok-a.stok)).filter(u=>{const k=norm(baslik(u)).replace(norm(u.renk||''),'');if(gor.has(k))return false;gor.add(k);return true}).slice(0,10);
+   if(vl.length){$('vit').hidden=false;if(!yv.length)$('vit').querySelector('.vit-h').firstChild.textContent='Öne çıkanlar ';
+     $('vitr').innerHTML=vl.map(u=>`<a href="#u-${esc(u.id)}"><img src="${esc(u.kucuk)}" alt="${esc(baslik(u))}" loading="eager" decoding="async"><b>${esc(baslik(u))}</b><i>${tl(u.fiyat)}</i></a>`).join('')}}
+  if(M.yasal){const fp=document.createElement('p');fp.innerHTML='<a href="on-bilgilendirme.html">Ön bilgilendirme</a> · <a href="mesafeli-satis-sozlesmesi.html">Mesafeli satış sözleşmesi</a> · <a href="kvkk.html">KVKK</a> · <a href="iade-ve-teslimat.html">İade</a>';$('tel').closest('div').appendChild(fp)}
+  if(M.ig){const ig='https://instagram.com/'+encodeURIComponent(M.ig);$('igNav').href=ig;$('igNav').hidden=false;const fp=document.createElement('p');fp.innerHTML=`Instagram: <a href="${ig}" target="_blank" rel="noopener">@${esc(M.ig)}</a>`;$('tel').closest('div').appendChild(fp)}
   if(M.kampanya&&M.kampanya.bit){$('kmp').hidden=false;$('kmp').textContent='İndirim kampanyası: '+kmpYazi()+' · Üstü çizili fiyat, indirimden önceki son 10 günün en düşük fiyatıdır.'}
   if(M.magaza){$('fname').textContent=M.magaza;const p=M.magaza.split(' ');$('logo').innerHTML=p.length>1?esc(p[0])+'<span>'+esc(p.slice(1).join(' '))+'</span>':'<span>'+esc(p[0])+'</span>';}
   $('tel').textContent=M.tel||'';if(M.wa){const w=document.createElement('a');w.href='https://wa.me/'+encodeURIComponent(M.wa);w.target='_blank';w.rel='noopener';w.className='big';w.style.cssText='display:inline-flex;width:auto;padding:0 22px;margin-top:10px';w.textContent='WhatsApp\'tan yaz';$('tel').parentNode.after(w);}$('eposta').textContent=M.eposta||'';$('epostap').hidden=!M.eposta;$('sehir').textContent=M.sehir?M.sehir+', Türkiye geneline gönderim':'';

@@ -527,8 +527,16 @@ def main():
         for u in urunler:
             u["resim"] = ["https://" + r[7:] if r.startswith("http://") else r for r in u.get("resim") or []]
 
+    yasal_var = False
+    try:
+        import yasal
+        yasal_var = yasal.uret(AYAR, os.path.join(KOK, "site"))
+    except Exception as e:
+        print("UYARI: yasal sayfalar üretilemedi:", e)
+
     tr = timezone(timedelta(hours=3))
     meta = {
+        "yasal": yasal_var,
         "magaza": AYAR["magaza_adi"],
         "tel": AYAR.get("telefon_yazisi", ""),
         "eposta": AYAR.get("eposta", ""),
@@ -537,6 +545,7 @@ def main():
         "havale": AYAR.get("havale_indirimi_tl", 0),
         "test": odeme and os.environ.get("IYZICO_API_KEY", "").strip().startswith("sandbox-"),
         "sehir": AYAR.get("sehir", ""),
+        "ig": AYAR.get("instagram", "").strip().lstrip("@"),
         "guncel": datetime.now(tr).strftime("%d.%m.%Y %H:%M"),
         "ornek": ornek,
         "kampanya": ({"bas": AYAR["kampanya"]["baslangic"], "bit": AYAR["kampanya"].get("bitis", "")}
