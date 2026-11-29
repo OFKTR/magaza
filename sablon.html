@@ -275,7 +275,6 @@ const payBtn=(b)=>{
     if(!b||b.s<=0){a.textContent='Önce numaranı seç';a.setAttribute('aria-disabled','true');a.removeAttribute('href');a2.hidden=true;return}
     const nb=b.b==='Standart'?'':b.b+' numara · ';
     a.textContent=`${nb}Kapıda ödemeyle sipariş ver ${tl(cur.fiyat)}`;a.href=waSiparis(b,'Kapıda ödeme',cur.fiyat);a.setAttribute('aria-disabled','false');
-    if(M.havale>0){const hf=cur.fiyat-M.havale;a2.hidden=false;a2.textContent=`Havale/EFT ile sipariş ver ${tl(hf)} (${tl(M.havale)} daha ucuz)`;a2.href=waSiparis(b,'Havale/EFT',hf);a2.setAttribute('aria-disabled','false');}
     return;
   }
   if(!M.odeme){a.textContent='Kartla ödeme yakında açılıyor';a.setAttribute('aria-disabled','true');a.removeAttribute('href');return}

@@ -115,12 +115,11 @@ const sezon=()=>{const d=new Date(),m=d.getMonth()+1,y=d.getFullYear();return m>
 const site=()=>location.origin+location.pathname.replace(/katalog\.html$/,'');
 const link=u=>site()+'#u-'+u.id;
 const numaralar=u=>u.beden.filter(b=>b.s>0).map(b=>b.b).filter(b=>b!=='Standart');
-const havale=u=>M.havale>0?u.fiyat-M.havale:0;
 const aciklama=u=>{
   const n=numaralar(u);
   return [baslik(u)+(u.renk?' · Renk: '+u.renk:''),
     n.length?'Stoktaki numaralar: '+n.join(', '):'',
-    'Ücretsiz kargo · Kapıda ödeme'+(havale(u)?' · Havale/EFT ile '+tl(havale(u)):''),
+    'Ücretsiz kargo · Kapıda ödeme',
     'Ürün kodu: '+u.id].filter(Boolean).join('\n');
 };
 const instagram=u=>{
@@ -130,7 +129,6 @@ const instagram=u=>{
     '',
     i?`🔥 %${i} indirim · ${tl(u.psf)} yerine ${tl(u.fiyat)}`:`💰 ${tl(u.fiyat)}`,
     i&&kmpYazi()?`🗓 Kampanya ${kmpYazi()}`:'',
-    havale(u)?`💳 Havale/EFT ile ${tl(havale(u))}`:'',
     n.length?`👟 Numaralar: ${n.join(' · ')}`:'',
     '🚚 Ücretsiz kargo · Kapıda ödeme',
     '🔁 Numara olmazsa değişim',
@@ -158,7 +156,7 @@ const ciz=()=>{
   $('grid').innerHTML=l.slice(0,limit).map(u=>{const n=numaralar(u);const r=(u.resim||[])[0];const p=PAY[u.id];return `<article class="card${p?' pay':''}">
 <div class="ph">${u.yeni?'<span class="ynb">YENİ SEZON</span>':''}${r?`<img src="${esc(r)}" alt="${esc(baslik(u))}" loading="lazy"><a href="${esc(r)}" target="_blank" rel="noopener">Fotoğrafı aç</a>`:'<div class="none">Fotoğraf yok</div>'}${(u.resim||[]).length>1?`<a href="${esc(site()+'#u-'+u.id)}" target="_blank" rel="noopener">Tüm fotoğraflar (${u.resim.length})</a>`:''}</div>
 <div class="body"><span class="code">${esc(u.id)} · ${esc(u.kat)}</span><h2>${esc(baslik(u))}</h2>
-<div class="pr"><span class="price">${tl(u.fiyat)}</span>${u.psf?`<span class="old">${tl(u.psf)}</span>`:''}${havale(u)?`<span class="alt">Havale ${tl(havale(u))}</span>`:''}</div>
+<div class="pr"><span class="price">${tl(u.fiyat)}</span>${u.psf?`<span class="old">${tl(u.psf)}</span>`:''}</div>
 ${n.length?`<span class="sz">Numaralar: ${esc(n.join(', '))}</span>`:''}
 <div class="btns"><button type="button" data-c="ad" data-u="${esc(u.id)}">Ad</button><button type="button" data-c="ac" data-u="${esc(u.id)}">Açıklama</button><button type="button" data-c="fi" data-u="${esc(u.id)}">Fiyat</button><button type="button" data-c="li" data-u="${esc(u.id)}">Link</button><button type="button" data-c="ig" data-u="${esc(u.id)}">Instagram metni</button><button type="button" class="gv" data-g="1" data-u="${esc(u.id)}">Gönderi görseli</button><button type="button" class="pb${p?' on':''}" data-p="1" data-u="${esc(u.id)}">${p?'✓ Paylaşıldı '+esc(trTarih(p)):'Paylaştım'}</button></div>
 <details><summary>Instagram metnini gör</summary><pre>${esc(instagram(u))}</pre></details>

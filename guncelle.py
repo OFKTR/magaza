@@ -542,7 +542,6 @@ def main():
         "eposta": AYAR.get("eposta", ""),
         "odeme": odeme,
         "wa": AYAR.get("whatsapp", ""),
-        "havale": AYAR.get("havale_indirimi_tl", 0),
         "test": odeme and os.environ.get("IYZICO_API_KEY", "").strip().startswith("sandbox-"),
         "sehir": AYAR.get("sehir", ""),
         "ig": AYAR.get("instagram", "").strip().lstrip("@"),
