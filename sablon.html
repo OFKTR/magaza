@@ -159,11 +159,11 @@ footer p{margin:6px 0 0;opacity:.8}
 <div class="vit" id="vit" hidden><a class="vit-h" href="yeni-sezon.html">Yeni sezon geldi <span>Tümünü gör →</span></a><div class="vit-r" id="vitr"></div></div>
 <div>
 <h1>Kadın ve erkek ayakkabı, ücretsiz kargoyla kapında</h1>
-<p>Modelini ve numaranı seç, siparişini WhatsApp'tan tek mesajla ver. Ödemeyi kapıda ya da havale/EFT ile yaparsın. Stoklar birkaç saatte bir güncellenir; gördüğün numara stokta demektir.</p>
+<p>Modelini ve numaranı seç, siparişini WhatsApp'tan tek mesajla ver. Ödemeyi ürün kapına gelince yaparsın. Stoklar birkaç saatte bir güncellenir; gördüğün numara stokta demektir.</p>
 </div>
 <ul class="prom">
 <li><b>1</b>Türkiye'nin her yerine ücretsiz kargo</li>
-<li><b>2</b>Kapıda ödeme ya da havale/EFT</li>
+<li><b>2</b>Kapıda ödeme: ürünü görünce öde</li>
 <li><b>3</b>Numara olmazsa değişim, 14 gün iade hakkı</li>
 </ul>
 </div></header>
@@ -190,14 +190,14 @@ footer p{margin:6px 0 0;opacity:.8}
 <ol class="steps">
 <li><div class="n">1</div><h3>Seç</h3><p>Ürüne dokun ve stokta olan numaranı işaretle. Silik numaralar tükenmiştir.</p></li>
 <li><div class="n">2</div><h3>WhatsApp'tan yaz</h3><p>"Sipariş ver" butonu WhatsApp'ı hazır mesajla açar. Mesajı gönder, adresini yaz; siparişini onaylayalım.</p></li>
-<li><div class="n">3</div><h3>Teslim al</h3><p>Siparişin 1–3 iş günü içinde kargoya verilir, kargo takip bilgisi sana iletilir.</p></li>
+<li><div class="n">3</div><h3>Teslim al</h3><p>Siparişin 1–3 iş günü içinde kargoya verilir, takip bilgisi sana iletilir. Ödemeyi ürün eline geçince kapıda yaparsın.</p></li>
 </ol>
 </div></section>
 
 <section class="band" id="teslimat"><div class="wrap">
 <h2>Teslimat ve iade</h2>
 <div class="info">
-<div class="box"><h3>Teslimat</h3><p>Türkiye'nin 81 iline kargo ücretsizdir. Ödemeyi kapıda yapabilirsin. Havale/EFT ile ödersen kapıda ödeme ücreti alınmaz, fiyat daha düşük olur. Siparişler genellikle 1–3 iş günü içinde kargoya verilir.</p></div>
+<div class="box"><h3>Teslimat</h3><p>Türkiye'nin 81 iline kargo ücretsizdir. Ödemeyi ürün kapına geldiğinde kargo görevlisine yaparsın. Siparişler genellikle 1–3 iş günü içinde kargoya verilir.</p></div>
 <div class="box"><h3>Değişim ve iade</h3><p>Numara olmadıysa değişim yapıyoruz. Mesafeli satışta teslimattan sonraki 14 gün içinde giyilmemiş ve kutusunda olan ürünü iade edebilirsin. İade ve değişim için telefon veya e-posta ile ulaşman yeterli.</p></div>
 </div>
 </div></section>
@@ -299,7 +299,7 @@ ${tekBeden(u)?'':'<strong>Numara seç</strong>'}
 <a class="big" id="pay" target="_blank" rel="noopener" aria-disabled="true">Önce numaranı seç</a>
 <a class="big alt2" id="pay2" target="_blank" rel="noopener" aria-disabled="true" hidden></a>
 ${M.wa&&!tekBeden(u)?`<a class="big alt3" target="_blank" rel="noopener" href="${'https://wa.me/'+encodeURIComponent(M.wa)+'?text='+encodeURIComponent('Merhaba, '+baslik(u)+(u.renk?' ('+u.renk+')':'')+' için numara konusunda yardım istiyorum.\nÜrün kodu: '+(u.skod||u.id)+'\nGenelde giydiğim numara: \nAyağımın uzunluğu (cm): ')}">Numaranı birlikte seçelim</a><p class="hint" style="margin:6px 0 0">Emin değilsen yaz; normalde giydiğin numaraya ve ayak ölçüne göre önerelim.</p>`:''}
-<p class="secure" id="secure">${M.wa?'Sipariş WhatsApp üzerinden alınır. Ödemeyi kapıda ya da havale/EFT ile yaparsın.':'Güvenli ödeme sayfası iyzico\'da açılır. Teslimat adresini orada gireceksin.'}</p>
+<p class="secure" id="secure">${M.wa?'Sipariş WhatsApp üzerinden alınır. Ödemeyi ürün kapına gelince yaparsın; önceden para göndermen gerekmez.':'Güvenli ödeme sayfası iyzico\'da açılır. Teslimat adresini orada gireceksin.'}</p>
 <div class="desc">${esc(u.acik||'Ücretsiz kargo ve kolay değişim ile.')}</div></div></div>`;
   payBtn(tekBeden(u)&&u.beden[0].s>0?u.beden[0]:null);
   $('pov').classList.add('on');

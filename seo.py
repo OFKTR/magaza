@@ -299,7 +299,7 @@ def uret(cikti, ayar, site_klasoru):
         "description": "Kadın ve erkek ayakkabı, bot, babet ve terlik. Kapıda ödeme, ücretsiz kargo.",
         "telephone": "+" + wa if wa else None,
         "address": {"@type": "PostalAddress", "addressLocality": ayar.get("sehir", ""), "addressCountry": "TR"},
-        "areaServed": "TR", "currenciesAccepted": "TRY", "paymentAccepted": "Kapıda ödeme, Havale/EFT",
+        "areaServed": "TR", "currenciesAccepted": "TRY", "paymentAccepted": "Kapıda ödeme",
     }
     if resim1:
         magaza_ld["image"] = resim1

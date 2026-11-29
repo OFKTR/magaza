@@ -50,9 +50,8 @@ kullanılmamış ve kutusuyla birlikte olması gerekir. Satıcı, cayma bildirim
 
     on = _sayfa("Ön Bilgilendirme Formu", f"""<h2>1. Satıcı bilgileri</h2>{tablo}
 <h2>2. Ürün ve fiyat</h2><p>Siparişe konu ürünün adı, rengi, numarası, adedi ve vergiler dahil toplam satış fiyatı sipariş
-sırasında sitede ve WhatsApp sipariş mesajında gösterilir. Kargo ücretsizdir. Kapıda ödeme seçeneğinde ek ücret alınmaz;
-havale/EFT ile ödemede sitede belirtilen indirim uygulanır.</p>
-<h2>3. Ödeme ve teslimat</h2><p>Ödeme kapıda (nakit/kart, kargo firmasının imkânlarına göre) veya havale/EFT ile yapılır.
+sırasında sitede ve WhatsApp sipariş mesajında gösterilir. Kargo ücretsizdir. Ödeme kapıda yapılır; gösterilen fiyata ek bir kapıda ödeme ücreti eklenmez.</p>
+<h2>3. Ödeme ve teslimat</h2><p>Ödeme teslimat sırasında kapıda (nakit veya kargo firmasının imkânlarına göre kart ile) yapılır.
 Sipariş genellikle 1–3 iş günü içinde kargoya verilir; teslimat süresi her durumda sipariş tarihinden itibaren 30 günü geçmez.</p>
 <h2>4. Cayma hakkı</h2>{ortak_iade}
 <h2>5. Şikâyet ve itiraz</h2><p>Şikâyetler yukarıdaki iletişim bilgileriyle satıcıya iletilebilir. Tüketici, Ticaret Bakanlığınca
@@ -64,7 +63,7 @@ her yıl belirlenen parasal sınırlar dahilinde Tüketici Hakem Heyetine veya T
 olarak 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca tarafların hak ve
 yükümlülüklerini düzenler.</p>
 <h2>Madde 3 – Ürün, fiyat ve ödeme</h2><p>Ürünün türü, rengi, numarası, adedi ve vergiler dahil satış fiyatı sipariş
-sırasında bildirilen bilgilerdir. Kargo ücretsizdir. Ödeme kapıda veya havale/EFT ile yapılır.</p>
+sırasında bildirilen bilgilerdir. Kargo ücretsizdir. Ödeme teslimat sırasında kapıda yapılır.</p>
 <h2>Madde 4 – Teslimat</h2><p>Ürün, alıcının bildirdiği adrese kargo ile teslim edilir. Teslim süresi sipariş tarihinden itibaren
 30 günü geçemez. Ürün stokta kalmamışsa satıcı alıcıyı bilgilendirir ve varsa yapılan ödemeyi 14 gün içinde iade eder.</p>
 <h2>Madde 5 – Cayma hakkı</h2>{ortak_iade}
