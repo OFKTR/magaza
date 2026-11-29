@@ -367,8 +367,7 @@ def fiyat_gecmisi_uygula(urunler):
     bugun = datetime.now(tr).date()
     if os.environ.get("KAMPANYA_TEST_TARIH"):
         bugun = datetime.strptime(os.environ["KAMPANYA_TEST_TARIH"], "%Y-%m-%d").date()
-    bas = (bugun - timedelta(days=gun_say)).isoformat()
-    sil = (bugun - timedelta(days=45)).isoformat()
+    sil = (bugun - timedelta(days=60)).isoformat()
     b = bugun.isoformat()
     gecmis = _onceki_veriyi_oku()
     # Tek seferlik: eski bir yayının arşivindeki fiyatları gerçek tarihiyle geçmişe ekle
@@ -395,9 +394,18 @@ def fiyat_gecmisi_uygula(urunler):
     yeni, say = {}, 0
     for u in urunler:
         kayit = [x for x in gecmis.get(u["id"], []) if x[0] >= sil]
-        onceki = [x[1] for x in kayit if bas <= x[0] < b]
-        kayit = [x for x in kayit if x[0] != b] + [[b, min([u["fiyat"]] + [x[1] for x in kayit if x[0] == b])]]
+        kayit = sorted([x for x in kayit if x[0] != b] + [[b, min([u["fiyat"]] + [x[1] for x in kayit if x[0] == b])]])
         yeni[u["id"]] = kayit
+        # İndirimin başladığı gün: bugünden geriye, fiyatın bugünkü fiyattan yüksek olmadığı günlerin ilki.
+        # İndirimden önceki fiyat = o günden ÖNCEKİ son 10 gün içindeki en düşük fiyat (yönetmelik).
+        basla = b
+        for tarih, f in reversed(kayit):
+            if f > u["fiyat"]:
+                break
+            basla = tarih
+        bas_d = datetime.strptime(basla, "%Y-%m-%d").date()
+        ref_bas = (bas_d - timedelta(days=gun_say)).isoformat()
+        onceki = [x[1] for x in kayit if ref_bas <= x[0] < basla]
         ref = min(onceki) if onceki else 0
         if ref > u["fiyat"] and (1 - u["fiyat"] / ref) * 100 >= en_az:
             u["psf"] = int(ref)
@@ -531,6 +539,8 @@ def main():
         "sehir": AYAR.get("sehir", ""),
         "guncel": datetime.now(tr).strftime("%d.%m.%Y %H:%M"),
         "ornek": ornek,
+        "kampanya": ({"bas": AYAR["kampanya"]["baslangic"], "bit": AYAR["kampanya"].get("bitis", "")}
+                     if kampanya_aktif() else None),
     }
     cikti = {"meta": meta, "urunler": urunler}
     yol = os.path.join(KOK, "site", "urunler.json")

@@ -46,7 +46,13 @@ def uret(urunler, ayar, site_klasoru, sayfa_adresi):
             for r in resimler[1:10]:
                 p.append(f"<g:additional_image_link>{x(r)}</g:additional_image_link>")
             p.append(f"<g:availability>{'in_stock' if b.get('s', 0) > 0 else 'out_of_stock'}</g:availability>")
-            p.append(f"<g:price>{u['fiyat']:.2f} TRY</g:price>")
+            kmp = (ayar.get("kampanya") or {})
+            if u.get("psf") and u["psf"] > u["fiyat"] and kmp.get("bitis"):
+                p.append(f"<g:price>{u['psf']:.2f} TRY</g:price>")
+                p.append(f"<g:sale_price>{u['fiyat']:.2f} TRY</g:sale_price>")
+                p.append(f"<g:sale_price_effective_date>{kmp['baslangic']}T00:00+03:00/{kmp['bitis']}T23:59+03:00</g:sale_price_effective_date>")
+            else:
+                p.append(f"<g:price>{u['fiyat']:.2f} TRY</g:price>")
             p.append(f"<g:brand>{x(u.get('marka') or mag)}</g:brand>")
             p.append(f"<g:mpn>{x((u.get('skod') or u['id'])[:70])}</g:mpn>")
             p.append("<g:condition>new</g:condition>")

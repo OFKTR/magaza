@@ -12,7 +12,7 @@
   "sehir": "Çorum",
 
   "net_kar_tl": 500,
-  "kampanya": { "baslangic": "2026-12-09", "indirim_tl": 200 },
+  "kampanya": { "baslangic": "2026-12-09", "bitis": "2026-12-31", "indirim_tl": 200 },
   "kar_kurallari": [
     { "icerir": ["TİŞÖRT", "TISORT", "T-SHIRT", "TSHIRT"], "net_kar_tl": 100, "kampanya_indirim_tl": 50 },
     { "icerir": ["TABANLIK"], "net_kar_tl": 50 },
