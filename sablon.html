@@ -308,7 +308,7 @@ window.addEventListener('hashchange',fromHash);
 
 const basla=d=>{
   U=d.urunler||[];M=d.meta||{};
-  if(M.magaza){document.title=M.magaza;$('fname').textContent=M.magaza;const p=M.magaza.split(' ');$('logo').innerHTML=p.length>1?esc(p[0])+'<span>'+esc(p.slice(1).join(' '))+'</span>':'<span>'+esc(p[0])+'</span>';}
+  if(M.magaza){$('fname').textContent=M.magaza;const p=M.magaza.split(' ');$('logo').innerHTML=p.length>1?esc(p[0])+'<span>'+esc(p.slice(1).join(' '))+'</span>':'<span>'+esc(p[0])+'</span>';}
   $('tel').textContent=M.tel||'';if(M.wa){const w=document.createElement('a');w.href='https://wa.me/'+encodeURIComponent(M.wa);w.target='_blank';w.rel='noopener';w.className='big';w.style.cssText='display:inline-flex;width:auto;padding:0 22px;margin-top:10px';w.textContent='WhatsApp\'tan yaz';$('tel').parentNode.after(w);}$('eposta').textContent=M.eposta||'';$('epostap').hidden=!M.eposta;$('sehir').textContent=M.sehir?M.sehir+', Türkiye geneline gönderim':'';
   $('guncel').textContent=M.guncel?'Katalog güncelleme: '+M.guncel:'';
   if(M.test)$('demo').textContent='TEST MODU: Ödemeler iyzico deneme ortamına gider, gerçek para çekilmez. Test kartı: 5528 7900 0000 0008, ileri bir tarih, CVC 123, SMS kodu 123456.';
