@@ -47,8 +47,8 @@ def temiz_ad(ad):
 CSS = """:root{color-scheme:light dark;--bg:light-dark(#fff,#141210);--ink:light-dark(#141210,#f3ede5);--soft:light-dark(#5d544b,#bdb2a5);--kraft:light-dark(#efe0cb,#2a221a);--line:light-dark(#e6dccd,#3a3027);--wa:#1a9e4b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
-header{border-bottom:1px solid var(--line)}header .wrap{display:flex;gap:18px;align-items:center;height:60px;flex-wrap:wrap}
-.logo{font-weight:900;font-size:22px;letter-spacing:.06em;text-decoration:none}header nav a{color:var(--soft);text-decoration:none;font-size:15px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;gap:18px;align-items:center;min-height:60px;flex-wrap:nowrap}
+.logo{font-weight:900;font-size:22px;letter-spacing:.06em;text-decoration:none}header nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;max-width:100%;padding-bottom:2px}header nav a{color:var(--soft);text-decoration:none;font-size:15px}
 h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:22px 0 10px}.yol{font-size:14px;color:var(--soft);margin-top:16px}
 .urun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin:10px 0 40px}
 .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--kraft);border-radius:10px}
