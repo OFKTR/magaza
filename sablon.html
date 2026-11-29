@@ -43,7 +43,10 @@ nav a.l:hover{text-decoration:underline}
 .prom li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600}
 .prom b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
-#cats{display:flex;flex-wrap:wrap;gap:8px}
+#cats{order:3;flex:0 0 100%;min-width:0;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+#cats::-webkit-scrollbar{display:none}
+#cats .chip{flex:none}
+#cats .chip:last-child{margin-right:40px}
 .seg{display:flex;border:1.5px solid var(--ink);border-radius:24px;overflow:hidden;flex:none}
 .seg button{font:700 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -58,7 +61,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .count{font-size:14px;color:var(--soft);margin:-8px 0 16px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .card{font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;padding:0;cursor:pointer}
-.shelf{background:var(--kraft);position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.shelf{background:var(--kraft);position:relative;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
 .shelf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .4s ease}
 .shelf svg{width:86%;height:auto;transition:transform .4s ease}
 .card:hover .shelf img{transform:scale(1.04)}
@@ -92,7 +95,7 @@ footer p{margin:6px 0 0;opacity:.8}
 .sh-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .x{flex:none;font:700 22px Archivo,sans-serif;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .det{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
-.gal{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;border-radius:12px;background:var(--kraft);aspect-ratio:1/1}
+.gal{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;border-radius:12px;background:var(--kraft);aspect-ratio:4/5}
 .gal>*{flex:0 0 100%;scroll-snap-align:start;display:grid;place-items:center;position:relative;min-height:0}
 .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .gal svg{width:86%}
@@ -210,18 +213,19 @@ let cins='';let U=[],M={},cat='Tümü',q='',sort='on',limit=24,cur=null;
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u){const u=U.find(x=>x.id===t.dataset.u);if(u){const d=document.createElement('div');d.style.cssText='display:grid;place-items:center;width:100%;height:100%';d.innerHTML=cizim(u);t.replaceWith(d)}}},true);
 
 const liste=()=>{
-  let l=U.filter(u=>(!cins||u.cins===cins)&&(cat==='Tümü'||u.kat===cat)&&(!q||norm(u.skod+' '+u.model+' '+u.ad+' '+u.renk+' '+u.marka).includes(q)));
+  let l=U.filter(u=>(!cins||u.cins===cins)&&(cat==='Tümü'||genel(u.kat)===cat)&&(!q||norm(u.skod+' '+u.model+' '+u.ad+' '+u.renk+' '+u.marka).includes(q)));
   if(sort==='ucuz')l=[...l].sort((a,b)=>a.fiyat-b.fiyat);
   if(sort==='pahali')l=[...l].sort((a,b)=>b.fiyat-a.fiyat);
   if(sort==='stok')l=[...l].sort((a,b)=>b.stok-a.stok);
   return l;
 };
+const genel=k=>String(k||'').replace(/(^|\s)(Erkek|Kadın|ERKEK|KADIN)(?=\s|$)/g,' ').replace(/\s+/g,' ').trim()||k;
 const drawCats=()=>{
   const V=U.filter(u=>!cins||u.cins===cins);
-  const say={};V.forEach(u=>say[u.kat]=(say[u.kat]||0)+1);
+  const say={};V.forEach(u=>{const g=genel(u.kat);say[g]=(say[g]||0)+1});
+  if(cat!=='Tümü'&&!say[cat])cat='Tümü';
   const ks=['Tümü',...Object.keys(say).sort((a,b)=>say[b]-say[a])];
-  const ad=k=>cins&&k.startsWith(cins+' ')?k.slice(cins.length+1):k;
-  $('cats').innerHTML=ks.map(k=>`<button class="chip" type="button" data-cat="${esc(k)}" aria-pressed="${k===cat}">${esc(ad(k))}<small>${k==='Tümü'?V.length:say[k]}</small></button>`).join('');
+  $('cats').innerHTML=ks.map(k=>`<button class="chip" type="button" data-cat="${esc(k)}" aria-pressed="${k===cat}">${k==='Tümü'?'Hepsi':esc(k)}<small>${k==='Tümü'?V.length:say[k]}</small></button>`).join('');
   document.querySelectorAll('#cins button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cins===cins));
 };
 const drawGrid=()=>{
@@ -280,7 +284,7 @@ const closeAll=()=>{$('pov').classList.remove('on');if(location.hash.startsWith(
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.cins!==undefined){cins=t.dataset.cins;cat='Tümü';limit=24;drawCats();drawGrid();const h=cins==='Kadın'?'kadin':cins==='Erkek'?'erkek':'urunler';if(location.hash!=='#'+h)history.replaceState(null,'','#'+h);}
+  if(t.dataset.cins!==undefined){cins=t.dataset.cins;limit=24;drawCats();drawGrid();const h=cins==='Kadın'?'kadin':cins==='Erkek'?'erkek':'urunler';if(location.hash!=='#'+h)history.replaceState(null,'','#'+h);}
   else if(t.dataset.cat!==undefined){cat=t.dataset.cat;limit=24;drawCats();drawGrid();}
   else if(t.classList.contains('card')){openU(t.dataset.u);}
   else if(t.dataset.renk){openU(t.dataset.renk);}
