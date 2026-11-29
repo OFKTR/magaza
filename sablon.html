@@ -8,6 +8,7 @@
 <meta name="description" content="NOVER Ayakkabı: kadın ve erkek ayakkabı, bot, çizme, babet ve terlik modelleri uygun fiyatla. Ücretsiz kargo, kapıda ödeme, kolay değişim. WhatsApp'tan sipariş.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23141210%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 font-weight=%22900%22 text-anchor=%22middle%22 fill=%22%23d6b48a%22 font-family=%22Arial%22%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday shop, friendly and direct, a shoe store run from a phone
@@ -203,7 +204,8 @@ const RENK={SIYAH:'#1c1c1c',BEYAZ:'#f4f4f2',BEJ:'#c9ab84',TABA:'#9a5a2c',KAHVE:'
 const norm=s=>String(s||'').toLocaleUpperCase('tr-TR').replace(/İ/g,'I').replace(/Ş/g,'S').replace(/Ğ/g,'G').replace(/Ü/g,'U').replace(/Ö/g,'O').replace(/Ç/g,'C');
 const sekil=u=>{const k=norm(u.kat+' '+u.ad);return /KEMER/.test(k)?'belt':/SAAT/.test(k)?'watch':/BOT|CIZME/.test(k)?'boot':/TERLIK|SANDALET/.test(k)?'slipper':/KLASIK|LOAFER|KUNDURA|OXFORD|DERI AYAKKABI/.test(k)?'loafer':'sneaker'};
 const cizim=u=>{const r=norm(u.renk).split(/[\/\s,-]+/).filter(Boolean);const up=RENK[r[0]]||'#3a3a3a';const so=/BEYAZ TABAN/.test(norm(u.ad))||r[1]==='BEYAZ'?'#f6f6f4':(up==='#f4f4f2'?'#1d1d1d':'#2b2b2b');const l=/KEMER|SAAT/.test(norm(u.kat+' '+u.ad))?'#c9c2b6':(RENK[r[2]]||RENK[r[1]]||(up==='#1c1c1c'?'#777':'#ddd'));return `<svg viewBox="0 0 220 120" role="img" aria-label="${esc(u.ad)}" style="--u:${up};--s:${so};--l:${l}"><use href="#${sekil(u)}"/></svg>`};
-const gorsel=(u,i=0)=>u.resim&&u.resim[i]?`<img src="${esc(u.resim[i])}" alt="${esc(u.ad)}" loading="lazy" data-u="${esc(u.id)}">`:cizim(u);
+const gorsel=(u,i=0,kart=0)=>u.resim&&u.resim[i]?`<img src="${esc(kart&&u.kucuk?u.kucuk:u.resim[i])}" alt="${esc(u.ad)}" loading="${kart&&kartSay++<4?'eager':'lazy'}" decoding="async" data-u="${esc(u.id)}">`:cizim(u);
+let kartSay=0;
 const ind=u=>u.psf>u.fiyat?Math.round((1-u.fiyat/u.psf)*100):0;
 const baslik=u=>String(u.ad).replace(/^\S+\s+-\s+/,'');
 const renkler=u=>{const d=U.filter(x=>x.model&&x.model===u.model&&x.id!==u.id);return d.length?`<div class="code" style="margin-top:10px">Diğer renkler</div><div class="sizes" style="margin-top:6px">${d.map(x=>`<button class="sz" type="button" data-renk="${esc(x.id)}">${esc(x.renk||baslik(x))}</button>`).join('')}</div>`:''};
@@ -233,7 +235,7 @@ const drawGrid=()=>{
   const l=liste();
   $('count').textContent=l.length+' model listeleniyor';
   $('grid').innerHTML=l.length?l.slice(0,limit).map(u=>{const st=u.beden.filter(b=>b.s>0).map(b=>b.b);return `<button class="card" type="button" data-u="${esc(u.id)}">
-<div class="shelf">${gorsel(u)}<span class="tag">${esc(u.kat)}</span>${ind(u)?`<span class="off">%${ind(u)} indirim</span>`:''}${u.stok>0&&u.stok<=3?`<span class="low">Son ${u.stok} adet</span>`:''}</div>
+<div class="shelf">${gorsel(u,0,1)}<span class="tag">${esc(u.kat)}</span>${ind(u)?`<span class="off">%${ind(u)} indirim</span>`:''}${u.stok>0&&u.stok<=3?`<span class="low">Son ${u.stok} adet</span>`:''}</div>
 <div class="body"><span class="code">${esc(u.marka?u.marka+' · ':'')}${esc(u.model||u.skod)}</span><h3>${esc(baslik(u))}</h3>
 ${st.length&&!tekBeden(u)?`<span class="sz-mini">Numara: ${esc(st.join(', '))}</span>`:''}
 <div class="pr"><span class="price">${tl(u.fiyat)}</span>${u.psf?`<span class="old">${tl(u.psf)}</span>`:''}</div></div></button>`}).join(''):'<div class="empty">Bu aramayla eşleşen model yok.</div>';

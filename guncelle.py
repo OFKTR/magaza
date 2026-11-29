@@ -496,6 +496,14 @@ def main():
     if indirim_say:
         print(f"Gerçek indirim etiketi alan ürün: {indirim_say} (son 10 günün en düşük fiyatına göre)")
 
+    try:
+        import resim
+        resim.hizlandir(urunler, KOK, os.path.join(KOK, "site"))
+    except Exception as e:
+        print("UYARI: resimler küçültülemedi, orijinal adresler kullanılıyor:", e)
+        for u in urunler:
+            u["resim"] = ["https://" + r[7:] if r.startswith("http://") else r for r in u.get("resim") or []]
+
     tr = timezone(timedelta(hours=3))
     meta = {
         "magaza": AYAR["magaza_adi"],

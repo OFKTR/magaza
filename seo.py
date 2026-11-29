@@ -31,11 +31,10 @@ def e(s):
 def tr_buyuk_kucuk(s):
     """'SIYAH' -> 'Siyah' (Türkçe i/ı'ya dikkat ederek)."""
     def kelime(w):
-        if len(w) <= 1:
+        if len(w) <= 3 or any(c.isdigit() for c in w):  # CST, MN002 gibi kodlar olduğu gibi kalsın
             return w
-        bas = w[0]
-        geri = w[1:].replace("I", "ı").replace("İ", "i").lower()
-        return bas + geri
+        # Bayi verisinde İ çoğunlukla düz I yazılıyor (SIYAH = SİYAH), o yüzden I -> i
+        return w[0] + w[1:].replace("I", "i").replace("İ", "i").lower()
     return " ".join(kelime(w) if w.isupper() else w for w in s.split(" "))
 
 
@@ -87,6 +86,10 @@ def iskelet(baslik, aciklama, yol, govde, site, mag, kat_linkleri, ek_head="", g
 <main class="wrap">{govde}</main>
 <footer><div class="wrap"><p>{e(mag)} — kadın ve erkek ayakkabı, bot, babet ve terlik. Türkiye'nin her yerine kargo, kapıda ödeme.</p><p>{alt}</p></div></footer>
 </body></html>"""
+
+
+def tam(site, yol):
+    return site + yol if (yol or "").startswith("/") else (yol or "")
 
 
 def jsonld(veri):
@@ -142,8 +145,8 @@ def uret(cikti, ayar, site_klasoru):
         return f"{x:,.0f}".replace(",", ".") + " TL"
 
     def kart(u):
-        r = (u.get("resim") or [""])[0]
-        img = f'<img src="{e(r)}" alt="{e(u["_ad"])}" loading="lazy">' if r else '<span class="bos"></span>'
+        r = u.get("kucuk") or (u.get("resim") or [""])[0]
+        img = f'<img src="{e(r)}" alt="{e(u["_ad"])}" loading="lazy" decoding="async" width="480" height="600">' if r else '<span class="bos"></span>'
         return f'<a class="kart" href="/urun/{u["_slug"]}.html">{img}<b>{e(u["_ad"])}</b><i>{fiyat_yaz(u["fiyat"])}</i></a>'
 
     sitemap = [(site + "/", bugun, "1.0")]
@@ -152,6 +155,7 @@ def uret(cikti, ayar, site_klasoru):
     for u in urunler:
         ad_ = u["_ad"]
         resimler = u.get("resim") or []
+        resimler_tam = [tam(site, r) for r in resimler]
         bedenler = [b["b"] for b in u.get("beden", []) if b.get("s", 0) > 0]
         kat = u.get("kat", "")
         aciklama_satir = [l.strip() for l in (u.get("acik") or "").split("\n") if l.strip()]
@@ -187,12 +191,12 @@ def uret(cikti, ayar, site_klasoru):
                        "seller": {"@type": "Organization", "name": mag}},
         }
         if resimler:
-            urun_ld["image"] = resimler[:5]
+            urun_ld["image"] = resimler_tam[:5]
         yol_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": site + "/"}]
             + ([{"@type": "ListItem", "position": 2, "name": kat, "item": f"{site}/{kat_slug[kat]}.html"}] if kat in kat_slug else [])}
         sayfa = iskelet(f"{ad_} | {mag}", desc, yol, govde, site, mag, kat_linkleri,
-                        jsonld(urun_ld) + jsonld(yol_ld), resimler[0] if resimler else "")
+                        jsonld(urun_ld) + jsonld(yol_ld), resimler_tam[0] if resimler else "")
         with open(os.path.join(ud, u["_slug"] + ".html"), "w", encoding="utf-8") as f:
             f.write(sayfa)
         sitemap.append((site + yol, bugun, "0.6"))
@@ -212,10 +216,17 @@ def uret(cikti, ayar, site_klasoru):
                     "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{site}/urun/{x['_slug']}.html"}
                                         for i, x in enumerate(lst[:100])]}
         sayfa = iskelet(baslik, desc, f"/{kat_slug[k]}.html", govde, site, mag, kat_linkleri,
-                        jsonld(liste_ld), ((lst[0].get("resim") or [""])[0]))
+                        jsonld(liste_ld), tam(site, (lst[0].get("resim") or [""])[0]))
         with open(os.path.join(site_klasoru, kat_slug[k] + ".html"), "w", encoding="utf-8") as f:
             f.write(sayfa)
         sitemap.append((f"{site}/{kat_slug[k]}.html", bugun, "0.8"))
+
+    # --- Google Merchant Center ürün listesi ---
+    try:
+        import google_urunler
+        google_urunler.uret(urunler, ayar, site_klasoru, lambda u: f"{site}/urun/{u['_slug']}.html")
+    except Exception as ex:
+        print("UYARI: Google ürün listesi üretilemedi:", ex)
 
     # --- sitemap.xml & robots.txt ---
     with open(os.path.join(site_klasoru, "sitemap.xml"), "w", encoding="utf-8") as f:
@@ -229,7 +240,7 @@ def uret(cikti, ayar, site_klasoru):
                 + f"\nSitemap: {site}/sitemap.xml\n")
 
     # --- Ana sayfa için <head> etiketleri ve tarayıcısız da okunabilen kategori linkleri ---
-    resim1 = next(((x.get("resim") or [""])[0] for x in urunler if x.get("resim")), "")
+    resim1 = tam(site, next(((x.get("resim") or [""])[0] for x in urunler if x.get("resim")), ""))
     magaza_ld = {
         "@context": "https://schema.org", "@type": "ShoeStore", "name": mag, "url": site + "/",
         "description": "Kadın ve erkek ayakkabı, bot, babet ve terlik. Kapıda ödeme, ücretsiz kargo.",

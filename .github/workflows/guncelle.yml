@@ -47,6 +47,12 @@ jobs:
           else
             echo "Eski yayin arsivi alinamadi (suresi dolmus olabilir), atlaniyor."
           fi
+      - name: Kucultulmus resim onbellegini geri yukle
+        uses: actions/cache/restore@v4
+        with:
+          path: .resim_onbellek
+          key: resim-${{ github.run_id }}
+          restore-keys: resim-
       - name: Resim donusturucuyu kur
         run: pip install --quiet pillow
       - name: XML'i indir, iyzico linklerini esitle, urunler.json olustur
@@ -57,6 +63,12 @@ jobs:
           IYZICO_API_KEY: ${{ secrets.IYZICO_API_KEY }}
           IYZICO_SECRET_KEY: ${{ secrets.IYZICO_SECRET_KEY }}
         run: python guncelle.py
+      - name: Kucultulmus resim onbellegini kaydet
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .resim_onbellek
+          key: resim-${{ github.run_id }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
