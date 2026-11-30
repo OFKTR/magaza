@@ -34,7 +34,7 @@ def norm(t):
     return R.kucuk(t or "")
 
 
-KIS = re.compile(r"(?<!\w)(bot(u|lar)?|çizme\w*|kişlik|kislik|kürk\w*|postal|triko|polar)(?!\w)")
+KIS = re.compile(r"(?<!\w)(bot(u|lar)?|çizme\w*|kişlik|kislik|kürk\w*|postal|polar|kar botu)(?!\w)")
 YAZ = re.compile(r"(?<!\w)(sandalet\w*|terlik\w*|tişört|tisort|t-shirt|tshirt|şort|espadril\w*|topuklu|stiletto)(?!\w)")
 
 

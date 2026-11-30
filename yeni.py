@@ -99,7 +99,7 @@ def isaretle(urunler, kok, site_klasoru, sade, marka_temizle, gun=21, bayi_en_fa
     def norm(t):
         return (t or "").replace("İ", "i").replace("I", "ı").lower().replace("ı", "i")
     import re as _re
-    KIS = _re.compile(r"(?<!\w)(bot(u|lar)?|çizme\w*|kişlik|kislik|kürk\w*|postal|triko|polar)(?!\w)")
+    KIS = _re.compile(r"(?<!\w)(bot(u|lar)?|çizme\w*|kişlik|kislik|kürk\w*|postal|polar|kar botu)(?!\w)")
     YAZ = _re.compile(r"(?<!\w)(sandalet\w*|terlik\w*|tişört|tisort|t-shirt|tshirt|şort|espadril\w*|topuklu|stiletto)(?!\w)")
     ay = bugun.month
     kis_mevsimi = ay in (10, 11, 12, 1, 2, 3)
@@ -120,7 +120,9 @@ def isaretle(urunler, kok, site_klasoru, sade, marka_temizle, gun=21, bayi_en_fa
     hedef_sayi = 40
     if len(yeniler) < hedef_sayi:
         var = {id(x[2]) for x in yeniler}
-        mevsimlik = [u for u in urunler if id(u) not in var and mevsim(u) == 0 and u.get("stok", 0) > 0 and u.get("resim")]
+        spor = _re.compile(r"(?<!\w)(spor|sneaker|triko|file|mesh)(?!\w)")
+        mevsimlik = [u for u in urunler if id(u) not in var and mevsim(u) == 0 and u.get("stok", 0) > 0 and u.get("resim")
+                     and not spor.search(norm(u.get("kat", "")) + " " + norm(u.get("ad", "")))]
         mevsimlik.sort(key=lambda u: (u.get("ilk", "2000-01-01"), u.get("stok", 0)), reverse=True)
         ekle = mevsimlik[: hedef_sayi - len(yeniler)]
         yeniler += [(2, i, u) for i, u in enumerate(ekle)]
