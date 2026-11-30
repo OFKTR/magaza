@@ -551,6 +551,10 @@ def main():
     except Exception as e:
         print("UYARI: yasal sayfalar üretilemedi:", e)
 
+    if os.path.isdir(os.path.join(KOK, "yorum")):  # müşteri fotoğrafları
+        import shutil
+        shutil.copytree(os.path.join(KOK, "yorum"), os.path.join(KOK, "site", "yorum"), dirs_exist_ok=True)
+
     tr = timezone(timedelta(hours=3))
     meta = {
         "yasal": yasal_var,
@@ -562,6 +566,7 @@ def main():
         "test": odeme and os.environ.get("IYZICO_API_KEY", "").strip().startswith("sandbox-"),
         "sehir": AYAR.get("sehir", ""),
         "ig": AYAR.get("instagram", "").strip().lstrip("@"),
+        "yorumlar": [y for y in AYAR.get("yorumlar", []) if isinstance(y, dict) and y.get("yorum")],
         "guncel": datetime.now(tr).strftime("%d.%m.%Y %H:%M"),
         "ornek": ornek,
         "kampanya": ({"bas": AYAR["kampanya"]["baslangic"], "bit": AYAR["kampanya"].get("bitis", "")}

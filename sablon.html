@@ -120,6 +120,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .alt{background:var(--kraft2)}
 .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.sss{display:grid;gap:10px;max-width:820px}.sss details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.sss summary{cursor:pointer;font-weight:700;list-style:none}.sss summary::-webkit-details-marker{display:none}.sss summary::after{content:'+';float:right;font-weight:800}.sss details[open] summary::after{content:'–'}.sss p{margin:10px 0 0;color:var(--soft)}
+.ntab{border-collapse:collapse;margin:10px 0 4px;font-size:14px;width:100%;max-width:420px}.ntab th,.ntab td{border:1px solid var(--line);padding:5px 8px;text-align:center}.ntab th{background:var(--kraft)}
+.nrh{margin:10px 0 0}.nrh summary{cursor:pointer;font-weight:700;font-size:14px;text-decoration:underline}
+.yrm{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.yrm figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.yrm img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.yrm figcaption{padding:12px 14px}.yrm q{display:block;margin-bottom:6px}.yrm small{color:var(--soft)}
+.tbl{margin-top:14px;display:flex;gap:12px;align-items:center;background:var(--kraft);border-radius:10px;padding:10px}.tbl .bk{flex:0 0 90px}.tbl p{margin:0;font-size:14px}
 footer{background:var(--ink);color:var(--bg)}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 footer p{margin:6px 0 0;opacity:.8}
@@ -227,6 +232,24 @@ footer a{color:inherit}
 <div class="box"><h3>Değişim ve iade</h3><p>Numara olmadıysa değişim yapıyoruz. Mesafeli satışta teslimattan sonraki 14 gün içinde giyilmemiş ve kutusunda olan ürünü iade edebilirsin. İade ve değişim için telefon veya e-posta ile ulaşman yeterli.</p></div>
 </div>
 </div></section>
+
+<section class="band alt" id="yorumlar" hidden><div class="wrap">
+<h2>Müşterilerimizden</h2>
+<div class="yrm" id="yrm"></div>
+</div></section>
+
+<section class="band" id="sss"><div class="wrap">
+<h2>Sık sorulan sorular</h2>
+<div class="sss">
+<details><summary>Ödemeyi ne zaman yaparım?</summary><p>Ürün kapına geldiğinde kargo görevlisine ödersin. Önceden hiçbir ödeme istemiyoruz.</p></details>
+<details><summary>Kargo paketinde ve faturada neden başka bir firma adı yazıyor?</summary><p>Siparişler anlaşmalı depomuzdan doğrudan adresine gönderilir. Bu yüzden kargo etiketinde ve faturada depo firmasının adı yer alabilir. Ürün, değişim ve iade hakların aynıdır; tüm işlemler için bize yazman yeterli.</p></details>
+<details><summary>Sitede gördüğüm numara gerçekten stokta mı?</summary><p>Stoklar gün içinde birkaç kez otomatik güncellenir. Siparişini onaylamadan önce numaranı depodan bir kez daha kontrol ederiz.</p></details>
+<details><summary>Numaramdan emin değilim, ne yapayım?</summary><p>Ayağını ölç ve aşağıdaki tabloya bak. Yine emin olamazsan WhatsApp'tan normalde giydiğin numarayı ve ayak ölçünü yaz, modele göre önerelim.</p><div id="sssTab"></div></details>
+<details><summary>Numara olmazsa ne oluyor?</summary><p>Değişim yapıyoruz. Ayrıca teslimattan sonraki 14 gün içinde giyilmemiş ve kutusundaki ürünü iade edebilirsin. Ayrıntılar <a href="iade-ve-teslimat.html">Teslimat ve iade</a> sayfasında.</p></details>
+<details><summary>Siparişim ne zaman gelir?</summary><p>Siparişler genellikle 1–3 iş günü içinde kargoya verilir, takip bilgisini sana iletiriz. Kargo Türkiye'nin her yerine ücretsizdir.</p></details>
+<details><summary>Ürünler yeni mi?</summary><p>Tüm ürünler yeni ve kullanılmamıştır, kutusunda gönderilir.</p></details>
+</div>
+</div></section>
 </main>
 
 <footer class="band" id="iletisim"><div class="wrap">
@@ -315,6 +338,10 @@ const payBtn=(b)=>{
   if(!b.l){a.textContent='Bu numaranın ödemesi hazırlanıyor';a.setAttribute('aria-disabled','true');a.removeAttribute('href');$('hint').textContent='Bu numara birkaç saat içinde satışa açılacak.';return}
   a.textContent=b.b==='Standart'?`Kartla öde ${tl(cur.fiyat)}`:`${b.b} numara · Kartla öde ${tl(cur.fiyat)}`;a.href=b.l;a.setAttribute('aria-disabled','false');
 };
+const NTAB='<table class="ntab"><tr><th>Ayak uzunluğu</th><th>Numara</th></tr>'+[['22,5','35'],['23','36'],['23,7','37'],['24,3','38'],['25','39'],['25,7','40'],['26,3','41'],['27','42'],['27,7','43'],['28,3','44'],['29','45'],['29,7','46']].map(r=>`<tr><td>${r[0]} cm</td><td>${r[1]}</td></tr>`).join('')+'</table>';
+const NREH='<details class="nrh"><summary>Numara tablosu ve ayak ölçme</summary><p class="hint" style="margin:8px 0 0">Kâğıdın üstünde dur, topuğunla en uzun parmağının ucunu işaretle, arasını cetvelle ölç. Değerler yaklaşıktır; iki numara arasında kalırsan büyüğünü seç.</p>'+NTAB+'</details>';
+const ayakkabiMi=u=>!/T[İI]Ş[ÖO]RT|T-?SHIRT|KEMER|SAAT|TABANLIK/.test((u.ad+' '+(u.kat||'')).toLocaleUpperCase('tr'));
+const tabanlik=()=>U.filter(x=>x.stok>0&&/TABANLIK/.test((x.ad+' '+(x.kat||'')).toLocaleUpperCase('tr'))).sort((a,b)=>a.fiyat-b.fiyat)[0];
 const openU=id=>{
   const u=U.find(x=>x.id===id);if(!u)return;cur=u;
   const imgs=u.resim&&u.resim.length?u.resim.map((_,i)=>`<div>${gorsel(u,i)}</div>`).join(''):`<div>${cizim(u)}</div>`;
@@ -331,6 +358,8 @@ ${tekBeden(u)?'':'<strong>Numara seç</strong>'}
 <a class="big" id="pay" target="_blank" rel="noopener" aria-disabled="true">Önce numaranı seç</a>
 <a class="big alt2" id="pay2" target="_blank" rel="noopener" aria-disabled="true" hidden></a>
 ${M.wa&&!tekBeden(u)?`<a class="big alt3" target="_blank" rel="noopener" href="${'https://wa.me/'+encodeURIComponent(M.wa)+'?text='+encodeURIComponent('Merhaba, '+baslik(u)+(u.renk?' ('+u.renk+')':'')+' için numara konusunda yardım istiyorum.\nÜrün kodu: '+(u.skod||u.id)+'\nGenelde giydiğim numara: \nAyağımın uzunluğu (cm): ')}">Numaranı birlikte seçelim</a><p class="hint" style="margin:6px 0 0">Emin değilsen yaz; normalde giydiğin numaraya ve ayak ölçüne göre önerelim.</p>`:''}
+${!tekBeden(u)&&ayakkabiMi(u)?NREH:''}
+${(()=>{const t=ayakkabiMi(u)&&tabanlik();return t?`<div class="tbl"><button type="button" class="bk" data-u="${esc(t.id)}"><div class="bk-i">${gorsel(t,0,1)}</div></button><p><b>Yanına tabanlık ister misin?</b><br>Gün boyu daha rahat adım için ${tl(t.fiyat)}. Siparişte WhatsApp mesajına "tabanlık da" yazman yeterli.</p></div>`:''})()}
 <p class="secure" id="secure">${M.wa?'Sipariş WhatsApp üzerinden alınır. Ödemeyi ürün kapına gelince yaparsın; önceden para göndermen gerekmez.':'Güvenli ödeme sayfası iyzico\'da açılır. Teslimat adresini orada gireceksin.'}</p>
 <div class="desc">${esc(u.acik||'Ücretsiz kargo ve kolay değişim ile.')}</div></div></div>`;
   payBtn(tekBeden(u)&&u.beden[0].s>0?u.beden[0]:null);
@@ -393,6 +422,8 @@ const basla=d=>{
   $('guncel').textContent=M.guncel?'Katalog güncelleme: '+M.guncel:'';
   if(M.test)$('demo').textContent='TEST MODU: Ödemeler iyzico deneme ortamına gider, gerçek para çekilmez. Test kartı: 5528 7900 0000 0008, ileri bir tarih, CVC 123, SMS kodu 123456.';
   $('demo').hidden=!(M.ornek||M.test);
+  $('sssTab').innerHTML=NTAB;
+  if(M.yorumlar&&M.yorumlar.length){$('yorumlar').hidden=false;$('yrm').innerHTML=M.yorumlar.map(y=>`<figure>${y.resim?`<img src="${esc(y.resim)}" alt="${esc(y.urun||'Müşteri fotoğrafı')}" loading="lazy">`:''}<figcaption><q>${esc(y.yorum||'')}</q><small>${esc(y.ad||'')}${y.sehir?' · '+esc(y.sehir):''}${y.urun?' · '+esc(y.urun):''}</small></figcaption></figure>`).join('')}
   drawCats();drawGrid();fromHash();
 };
 (window.__VERI?Promise.resolve(window.__VERI):fetch('urunler.json',{cache:'no-store'}).then(r=>r.json()))

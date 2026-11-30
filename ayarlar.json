@@ -9,6 +9,8 @@
   "whatsapp": "905050374719",
   "eposta": "",
   "instagram": "nover.ayakkabi",
+  "yorumlar_nasil": "Gerçek müşteri yorumlarını yorumlar listesine ekle: {\"ad\": \"Ayşe K.\", \"sehir\": \"Çorum\", \"urun\": \"Siyah bot\", \"yorum\": \"...\", \"resim\": \"yorum/1.jpg\"}. Liste boşken bölüm sitede görünmez. Sadece izin alınmış gerçek yorumlar.",
+  "yorumlar": [],
   "_satici_aciklama": "Faturayı kesen satıcının bilgileri. Hepsi dolunca ön bilgilendirme, mesafeli satış ve KVKK sayfaları yayına girer.",
   "satici": { "unvan": "", "adres": "", "telefon": "", "eposta": "", "vergi_no_veya_mersis": "" },
   "sehir": "",
