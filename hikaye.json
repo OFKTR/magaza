@@ -1,0 +1,14 @@
+{
+  "_aciklama": "Instagram hikâye görselleri ve öne çıkan kapakları. Her öne çıkan için 'kat' kelimelerinden biri ürünün kategorisinde geçmeli. Her modelden (renkten değil) bir görsel üretilir, en fazla 'adet' kadar. Sayfa: noverayakkabi.com/hikaye/",
+  "one_cikanlar": [
+    {"ad": "Kadın Bot", "kapak": "BOT", "alt": "Kadın", "kat": ["kadın bot"], "adet": 10},
+    {"ad": "Erkek Bot", "kapak": "BOT", "alt": "Erkek", "kat": ["erkek bot"], "adet": 10},
+    {"ad": "Babet", "kapak": "BABET", "alt": "Kadın", "kat": ["babet"], "adet": 10},
+    {"ad": "Topuklu", "kapak": "TOPUKLU", "alt": "Kadın", "kat": ["topuklu"], "adet": 8},
+    {"ad": "Erkek Spor", "kapak": "SPOR", "alt": "Erkek", "kat": ["erkek spor"], "adet": 10},
+    {"ad": "Kadın Spor", "kapak": "SPOR", "alt": "Kadın", "kat": ["kadın spor", "loafer"], "adet": 8},
+    {"ad": "Klasik", "kapak": "KLASİK", "alt": "Erkek", "kat": ["erkek deri"], "adet": 6},
+    {"ad": "Terlik", "kapak": "TERLİK", "alt": "Kadın", "kat": ["terlik", "sandalet"], "adet": 8}
+  ],
+  "bilgi": {"ad": "Nasıl?", "kapak": "NASIL?", "alt": "Sipariş"}
+}

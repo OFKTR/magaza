@@ -69,6 +69,10 @@ jobs:
         run: |
           command -v ffmpeg || pip install --quiet imageio-ffmpeg
           python reels.py
+      - name: Hikaye gorselleri ve one cikan kapaklari (site/hikaye)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python hikaye.py
       - name: Kucultulmus resim onbellegini kaydet
         if: always()
         uses: actions/cache/save@v4
