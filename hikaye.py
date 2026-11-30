@@ -453,7 +453,7 @@ p,li{{color:#bdb2a5;font-size:15px}}ol{{padding-left:20px;margin:6px 0 12px}}
 .k[hidden]{{display:none}}.k.ok{{opacity:.5}}.k img{{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px}}.tar{{font-size:13px;color:#7fd39a;font-weight:700;min-height:1em}}
 .b{{display:grid;gap:6px}}.b a,.b button,.kap .ind{{font:700 14px system-ui;min-height:42px;border-radius:9px;border:0;display:grid;place-items:center;text-decoration:none;cursor:pointer}}
 .ind{{background:#d6b48a;color:#141210}}.kop{{background:#3a342e;color:#f3ede5}}.pay{{background:#1a9e4b;color:#fff}}.k.ok .pay{{background:#3a342e}}</style></head><body>
-<h1>Hikâye görselleri</h1>
+<div style="display:flex;gap:8px;margin:8px 0 14px;flex-wrap:wrap"><a href="../gunluk/" style="color:#f3ede5;background:none;border:1.5px solid #3a342e;border-radius:20px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:14px">Bugün paylaş</a><a href="../reels/" style="color:#f3ede5;background:none;border:1.5px solid #3a342e;border-radius:20px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:14px">Reels arşivi</a><a href="../hikaye/" style="color:#141210;background:#f3ede5;border:1.5px solid #3a342e;border-radius:20px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:14px">Hikâye arşivi</a></div><h1>Hikâye görselleri</h1>
 <ol><li><b>İndir</b>'e bas, görseli telefonuna kaydet.</li><li>Instagram'da hikâye oluştur, görseli seç.</li>
 <li><b>Linki kopyala</b>'ya bas. Hikâyede çıkartma → <b>Bağlantı</b> seç, linki yapıştır. Ürün sayfası açılır.</li>
 <li>Paylaştıktan sonra hikâyedeki <b>Öne çıkar</b>'a bas, ilgili öne çıkana ekle. Sonra burada <b>Paylaştım</b>'a bas.</li></ol>
