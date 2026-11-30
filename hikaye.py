@@ -27,6 +27,9 @@ def kisa_ad(u):
         ad = ad.rsplit(" - ", 1)[0]  # sondaki renk
     if not ad.isupper():  # sondaki tedarikçi kısaltması (CKT, KRT...); tamamı büyük harfli adlarda BOT gibi kelimeleri silmesin
         ad = re.sub(r"\b[A-Z]{2,4}\b(?=\s*$)", "", ad).strip()
+    renk_k = {R.kucuk(w) for w in re.split(r"[\s/]+", R.renk_adi(u) or "") if len(w) > 2}
+    if renk_k:
+        ad = " ".join(w for w in ad.split() if R.kucuk(w) not in renk_k) or ad
     if ad.isupper():
         ad = " ".join(w[:1] + w[1:].replace("I", "ı").replace("İ", "i").lower() for w in ad.split())
     dolgu = {"kadın", "erkek", "ortopedik", "bağcıksız", "rahat", "taban", "tabanlı", "ayakkabı", "ayakkabısı", "günlük", "unisex"}
