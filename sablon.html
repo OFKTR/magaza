@@ -55,10 +55,21 @@ nav a.ig{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(-
 .prom li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-weight:600}
 .prom b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
-#cats{order:3;flex:0 0 100%;min-width:0;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.tools{display:block}
+.fbar{position:sticky;top:var(--navh,57px);z-index:15;background:var(--bg);display:flex;gap:12px;align-items:center;padding:10px 0;margin-bottom:6px}
+.fbar::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--bg);z-index:-1}
+.fbar.yapisik::before{box-shadow:0 8px 14px -12px rgba(0,0,0,.35);border-bottom:1px solid var(--line)}
+html{overflow-x:clip}
+#cats{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
 #cats::-webkit-scrollbar{display:none}
-#cats .chip{flex:none}
+#cats .chip{flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 4px}
 #cats .chip:last-child{margin-right:40px}
+#cats .chip .th{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--kraft);flex:none;display:grid;place-items:center}
+#cats .chip .th svg{width:18px;height:18px}
+.tools .ctl{margin:8px 0 6px}
+.cbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.temizle{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+@media(max-width:760px){.fbar{flex-direction:column;align-items:stretch;gap:8px;padding:8px 0}.fbar .seg{align-self:flex-start}.fbar .seg button{min-height:38px;padding:0 16px}#cats .chip{min-height:44px}#cats .chip .th{width:32px;height:32px}}
 .seg{display:flex;border:1.5px solid var(--ink);border-radius:24px;overflow:hidden;flex:none}
 .seg button{font:700 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -103,11 +114,6 @@ footer{background:var(--ink);color:var(--bg)}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 footer p{margin:6px 0 0;opacity:.8}
 footer a{color:inherit}
-footer .seo-linkler{position:static;z-index:auto;background:none;border-bottom:0;display:block;margin-top:28px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
-footer .seo-linkler h3{margin:0 0 10px}
-footer .seo-linkler div{display:flex;flex-wrap:wrap;gap:8px}
-footer .seo-linkler a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);text-decoration:none;font-size:14px;opacity:.9}
-footer .seo-linkler a:hover{opacity:1;background:color-mix(in srgb,var(--bg) 12%,transparent)}
 .ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
 .ov.on{display:flex}
 .sheet{background:var(--bg);color:var(--ink);width:min(560px,100%);max-height:94vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px max(4vw,16px) 26px}
@@ -178,15 +184,17 @@ footer .seo-linkler a:hover{opacity:1;background:color-mix(in srgb,var(--bg) 12%
 <main>
 <section class="band" id="urunler"><div class="wrap">
 <h2>Ürünler</h2>
-<div class="tools">
+<div class="fbar" id="fbar">
 <div class="seg" id="cins" role="group" aria-label="Kadın / Erkek"><button type="button" data-cins="" aria-pressed="true">Tümü</button><button type="button" data-cins="Kadın" aria-pressed="false">Kadın</button><button type="button" data-cins="Erkek" aria-pressed="false">Erkek</button></div>
 <div id="cats" role="group" aria-label="Kategori"></div>
+</div>
+<div class="tools">
 <div class="ctl">
 <input class="f" id="q" type="search" placeholder="Model, renk ya da kod ara" aria-label="Model ara">
 <select class="f" id="sort" aria-label="Sırala"><option value="on">Önerilen</option><option value="yeni">Yeni sezon</option><option value="ucuz">Fiyat: artan</option><option value="pahali">Fiyat: azalan</option><option value="stok">En çok stoklu</option></select>
 </div>
 </div>
-<p class="count" id="count">Ürünler yükleniyor…</p>
+<div class="cbar"><p class="count" id="count">Ürünler yükleniyor…</p><button type="button" class="temizle" id="temizle" hidden>Filtreyi temizle ✕</button></div>
 <div class="grid" id="grid"></div>
 <button class="more" id="more" type="button" hidden>Daha fazla göster</button>
 </div></section>
@@ -213,7 +221,7 @@ footer .seo-linkler a:hover{opacity:1;background:color-mix(in srgb,var(--bg) 12%
 <div><h3 id="fname">NOVER</h3><p>Yetkili bayi. Kadın ve erkek ayakkabı, bot, babet ve terlik.</p><p id="guncel"></p></div>
 <div><h3>İletişim</h3><p>Telefon: <span id="tel"></span></p><p id="epostap">E-posta: <span id="eposta"></span></p><p id="sehir"></p></div>
 <div><h3>Çalışma saatleri</h3><p>Siparişleri 7/24 alıyoruz. Sorularına genellikle aynı gün dönüş yapıyoruz.</p></div>
-</div><!--SEO_LINKLER--></footer>
+</div></footer>
 
 <div class="ov" id="pov" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="sheet wide" id="pbox"></div></div>
 
@@ -255,12 +263,15 @@ const drawCats=()=>{
   const say={};V.forEach(u=>{const g=genel(u.kat);say[g]=(say[g]||0)+1});
   if(cat!=='Tümü'&&!say[cat])cat='Tümü';
   const ks=['Tümü',...Object.keys(say).sort((a,b)=>say[b]-say[a])];
-  $('cats').innerHTML=ks.map(k=>`<button class="chip" type="button" data-cat="${esc(k)}" aria-pressed="${k===cat}">${k==='Tümü'?'Hepsi':esc(k)}<small>${k==='Tümü'?V.length:say[k]}</small></button>`).join('');
+  const foto={};V.forEach(u=>{const g=genel(u.kat);if(!foto[g]&&u.resim&&u.resim[0])foto[g]=u.resim[0]});
+  const ikon='<span class="th" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>';
+  $('cats').innerHTML=ks.map(k=>`<button class="chip" type="button" data-cat="${esc(k)}" aria-pressed="${k===cat}">${k==='Tümü'?ikon:foto[k]?`<img class="th" src="${esc(foto[k])}" alt="" loading="lazy">`:ikon}${k==='Tümü'?'Hepsi':esc(k)}<small>${k==='Tümü'?V.length:say[k]}</small></button>`).join('');
+  const sec=$('cats').querySelector('[aria-pressed=true]');if(sec&&sec.dataset.cat!=='Tümü'){const c=$('cats');c.scrollLeft=Math.max(0,sec.offsetLeft-c.offsetLeft-(c.clientWidth-sec.offsetWidth)/2)}
   document.querySelectorAll('#cins button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cins===cins));
 };
 const drawGrid=()=>{
   const l=liste();
-  $('count').textContent=l.length+' model listeleniyor';
+  $('count').textContent=l.length+' model listeleniyor';$('temizle').hidden=!(cins||cat!=='Tümü'||q);
   $('grid').innerHTML=l.length?l.slice(0,limit).map(u=>{const st=u.beden.filter(b=>b.s>0).map(b=>b.b);return `<button class="card" type="button" data-u="${esc(u.id)}">
 <div class="shelf">${gorsel(u,0,1)}<span class="tag">${esc(u.kat)}</span>${ind(u)?`<span class="off">%${ind(u)} indirim</span>`:''}${u.stok>0&&u.stok<=3?`<span class="low">Son ${u.stok} adet</span>`:''}${u.yeni?'<span class="yeni">YENİ SEZON</span>':''}</div>
 <div class="body"><span class="code">${esc(u.marka?u.marka+' · ':'')}${esc(u.model||u.skod)}</span><h3>${esc(baslik(u))}</h3>
@@ -314,8 +325,8 @@ const closeAll=()=>{$('pov').classList.remove('on');if(location.hash.startsWith(
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.cins!==undefined){cins=t.dataset.cins;limit=24;drawCats();drawGrid();const h=cins==='Kadın'?'kadin':cins==='Erkek'?'erkek':'urunler';if(location.hash!=='#'+h)history.replaceState(null,'','#'+h);}
-  else if(t.dataset.cat!==undefined){cat=t.dataset.cat;limit=24;drawCats();drawGrid();}
+  if(t.dataset.cins!==undefined){cins=t.dataset.cins;limit=24;drawCats();drawGrid();basaDon();const h=cins==='Kadın'?'kadin':cins==='Erkek'?'erkek':'urunler';if(location.hash!=='#'+h)history.replaceState(null,'','#'+h);}
+  else if(t.dataset.cat!==undefined){cat=t.dataset.cat;limit=24;drawCats();drawGrid();basaDon();}
   else if(t.classList.contains('card')){openU(t.dataset.u);}
   else if(t.dataset.renk){openU(t.dataset.renk);}
   else if(t.dataset.sz!==undefined){document.querySelectorAll('.sz').forEach(b=>b.setAttribute('aria-pressed',b===t));$('hint').textContent='';const b=cur.beden.find(x=>x.b===t.dataset.sz);if(b&&b.s<=2)$('hint').textContent='Bu numaradan son '+b.s+' çift kaldı.';payBtn(b);}
@@ -330,6 +341,11 @@ document.addEventListener('keydown',e=>{
 });
 $('q').addEventListener('input',e=>{q=norm(e.target.value.trim());limit=24;drawGrid()});
 $('sort').addEventListener('change',e=>{sort=e.target.value;drawGrid()});
+const basaDon=()=>{const f=$('fbar');if(!f.classList.contains('yapisik'))return;const y=$('count').getBoundingClientRect().top+scrollY-f.offsetHeight-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||57)-8;scrollTo({top:y,behavior:'smooth'})};
+const navOlc=()=>{const n=document.querySelector('nav');if(n)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')};
+navOlc();addEventListener('resize',navOlc);
+addEventListener('scroll',()=>{const f=$('fbar');const ust=f.getBoundingClientRect().top;f.classList.toggle('yapisik',ust<=(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||57)+1&&scrollY>200)},{passive:true});
+$('temizle').addEventListener('click',()=>{cins='';cat='Tümü';q='';$('q').value='';limit=24;drawCats();drawGrid();basaDon();if(location.hash==='#kadin'||location.hash==='#erkek')history.replaceState(null,'','#urunler')});
 const fromHash=()=>{const h=location.hash;if(h==='#kadin'||h==='#erkek'){const c=h==='#kadin'?'Kadın':'Erkek';if(cins!==c){cins=c;cat='Tümü';drawCats();drawGrid();}$('pov').classList.remove('on');$('urunler').scrollIntoView();return}if(h.startsWith('#u-'))openU(h.slice(3));else $('pov').classList.remove('on')};
 window.addEventListener('hashchange',fromHash);
 
@@ -343,7 +359,7 @@ const basla=d=>{
   if(M.ig){const ig='https://instagram.com/'+encodeURIComponent(M.ig);$('igNav').href=ig;$('igNav').hidden=false;const fp=document.createElement('p');fp.innerHTML=`Instagram: <a href="${ig}" target="_blank" rel="noopener">@${esc(M.ig)}</a>`;$('tel').closest('div').appendChild(fp)}
   if(M.kampanya&&M.kampanya.bit){$('kmp').hidden=false;$('kmp').textContent='İndirim kampanyası: '+kmpYazi()+' · Üstü çizili fiyat, indirimden önceki son 10 günün en düşük fiyatıdır.'}
   if(M.magaza){$('fname').textContent=M.magaza;const p=M.magaza.split(' ');$('logo').innerHTML=p.length>1?esc(p[0])+'<span>'+esc(p.slice(1).join(' '))+'</span>':'<span>'+esc(p[0])+'</span>';}
-  $('tel').textContent=M.tel||'';if(M.wa){const w=document.createElement('a');w.href='https://wa.me/'+encodeURIComponent(M.wa);w.target='_blank';w.rel='noopener';w.className='big';w.style.cssText='display:inline-flex;width:auto;padding:0 22px;margin-top:10px';w.textContent='WhatsApp\'tan yaz';$('tel').parentNode.after(w);}$('eposta').textContent=M.eposta||'';$('epostap').hidden=!M.eposta;$('sehir').textContent=M.sehir?M.sehir+', Türkiye geneline gönderim':'';
+  $('tel').textContent=M.tel||'';if(M.wa){const w=document.createElement('a');w.href='https://wa.me/'+encodeURIComponent(M.wa);w.target='_blank';w.rel='noopener';w.className='big';w.style.cssText='display:inline-flex;width:auto;padding:0 22px;margin-top:10px';w.textContent='WhatsApp\'tan yaz';$('tel').parentNode.after(w);}$('eposta').textContent=M.eposta||'';$('epostap').hidden=!M.eposta;$('sehir').textContent='Türkiye geneline ücretsiz kargo';
   $('guncel').textContent=M.guncel?'Katalog güncelleme: '+M.guncel:'';
   if(M.test)$('demo').textContent='TEST MODU: Ödemeler iyzico deneme ortamına gider, gerçek para çekilmez. Test kartı: 5528 7900 0000 0008, ileri bir tarih, CVC 123, SMS kodu 123456.';
   $('demo').hidden=!(M.ornek||M.test);

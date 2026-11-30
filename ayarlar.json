@@ -11,7 +11,7 @@
   "instagram": "nover.ayakkabi",
   "_satici_aciklama": "Faturayı kesen satıcının bilgileri. Hepsi dolunca ön bilgilendirme, mesafeli satış ve KVKK sayfaları yayına girer.",
   "satici": { "unvan": "", "adres": "", "telefon": "", "eposta": "", "vergi_no_veya_mersis": "" },
-  "sehir": "Çorum",
+  "sehir": "",
 
   "net_kar_tl": 500,
   "kampanya": { "baslangic": "2026-12-09", "bitis": "2026-12-31", "indirim_tl": 200 },
