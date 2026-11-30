@@ -81,6 +81,7 @@ def _sade(s):
 
 
 KAYNAK = {}  # o an okunan tedarikçinin ayarları
+_OZET = []   # (kategori, ad, KDV dahil alış, satış, cebe kalan) — kategori özeti için
 XML_KAT = {}  # XML'deki ham kategori sayıları (teşhis için)
 
 
@@ -298,6 +299,7 @@ def kaynak_oku(kok, urunler, atlanan, ornek_kar, tum_kodlar, kural_ref, gorulen_
             continue
         fiyat = satis_fiyati(alis, kod, isim, kat, kdv)
         ornek_kar.append(cebe_kalan(fiyat, alis, kdv))
+        _OZET.append((kat, isim, alis if KAYNAK.get("alis_kdv_dahil", AYAR.get("alis_kdv_dahil", False)) else alis * (1 + _kdv(kdv)), fiyat, cebe_kalan(fiyat, alis, kdv)))
         if net_kar(isim, kat) != AYAR.get("net_kar_tl", 500) - ((AYAR.get("kampanya") or {}).get("indirim_tl", 0) if kampanya_aktif() else 0):
             kural_ref[0] += 1
         psf = sayi(bul(el, ET_["psf"]))
@@ -504,6 +506,21 @@ def main():
 
     if AYAR.get("kampanya", {}).get("baslangic"):
         print(f"Kampanya ({AYAR['kampanya']['baslangic']}): {'AKTİF' if kampanya_aktif() else 'henüz başlamadı, liste fiyatları uygulanıyor'}")
+    if _OZET:
+        gr = {}
+        for kat, isim, al, fi, kr in _OZET:
+            t = kat
+            m = _sade(isim)
+            for k, ad_ in [("TABANLIK", "Tabanlık"), ("TERLIK", "Terlik"), ("BABET", "Babet"), ("SANDALET", "Sandalet"),
+                           ("TOPUKLU", "Topuklu"), ("TISORT", "Tişört")]:
+                if k in m:
+                    t = ad_
+                    break
+            gr.setdefault(t, []).append((al, fi, kr))
+        print("KATEGORİ ÖZETİ (adet | ort. alış KDV dahil | ort. satış | ort. cebe kalan | kâr/satış | kâr/alış)")
+        for t, v in sorted(gr.items(), key=lambda x: -len(x[1])):
+            n = len(v); al = sum(x[0] for x in v) / n; fi = sum(x[1] for x in v) / n; kr = sum(x[2] for x in v) / n
+            print(f"  {t:<22} {n:>4} | {al:>7.0f} | {fi:>7.0f} | {kr:>6.0f} | %{100*kr/fi:>4.1f} | %{100*kr/al:>5.1f}")
     if AYAR.get("cinsiyete_gore_kategori", True):
         cinsiyete_gore_ayir(urunler)
     indirim_say = fiyat_gecmisi_uygula(urunler)
