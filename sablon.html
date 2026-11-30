@@ -383,7 +383,7 @@ const basla=d=>{
   if(M.wa){const w=$('waf');w.href='https://wa.me/'+encodeURIComponent(M.wa)+'?text='+encodeURIComponent('Merhaba, NOVER sitesinden yazıyorum. Bir model hakkında bilgi almak istiyorum.');w.hidden=false}
   {const yv=[...U].filter(u=>u.yeni&&u.kucuk).sort((a,b)=>a.yeni-b.yeni);const gor=new Set();
    const vl=(yv.length>=4?yv:[...U].filter(u=>u.kucuk).sort((a,b)=>b.stok-a.stok)).filter(u=>{const k=norm(baslik(u)).replace(norm(u.renk||''),'');if(gor.has(k))return false;gor.add(k);return true}).slice(0,10);
-   if(vl.length){$('vit').hidden=false;if(!yv.length)$('vit').querySelector('.vit-h').firstChild.textContent='Öne çıkanlar ';
+   if(vl.length){$('vit').hidden=false;$('vit').querySelector('.vit-h').firstChild.textContent=!yv.length?'Öne çıkanlar ':([10,11,12,1,2,3].includes(new Date().getMonth()+1)?'Kış sezonu geldi ':'Yaz sezonu geldi ');
      $('vitr').innerHTML=vl.map(u=>`<a href="#u-${esc(u.id)}"><img src="${esc(u.kucuk)}" alt="${esc(baslik(u))}" loading="eager" decoding="async"><b>${esc(baslik(u))}</b><i>${tl(u.fiyat)}</i></a>`).join('')}}
   if(M.yasal){const fp=document.createElement('p');fp.innerHTML='<a href="on-bilgilendirme.html">Ön bilgilendirme</a> · <a href="mesafeli-satis-sozlesmesi.html">Mesafeli satış sözleşmesi</a> · <a href="kvkk.html">KVKK</a> · <a href="iade-ve-teslimat.html">İade</a>';$('tel').closest('div').appendChild(fp)}
   if(M.ig){const ig='https://instagram.com/'+encodeURIComponent(M.ig);$('igNav').href=ig;$('igNav').hidden=false;const fp=document.createElement('p');fp.innerHTML=`Instagram: <a href="${ig}" target="_blank" rel="noopener">@${esc(M.ig)}</a>`;$('tel').closest('div').appendChild(fp)}

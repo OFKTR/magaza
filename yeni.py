@@ -113,6 +113,18 @@ def isaretle(urunler, kok, site_klasoru, sade, marka_temizle, gun=21, bayi_en_fa
         return 0 if yaz else (2 if kis else 1)
 
     yeniler.sort(key=lambda x: (mevsim(x[2]), x[0], x[1]))
+    # Mevsim dışı ürünler (kışın tişört/sandalet/terlik/topuklu, yazın bot) "yeni sezon" sayılmaz;
+    # bayinin yeni listesi mevsime uymuyorsa vitrini stoktaki mevsimlik ürünlerle (en yeni eklenen, en çok stoklu) doldur.
+    cikan = sum(1 for x in yeniler if mevsim(x[2]) == 2)
+    yeniler = [x for x in yeniler if mevsim(x[2]) < 2]
+    hedef_sayi = 40
+    if len(yeniler) < hedef_sayi:
+        var = {id(x[2]) for x in yeniler}
+        mevsimlik = [u for u in urunler if id(u) not in var and mevsim(u) == 0 and u.get("stok", 0) > 0 and u.get("resim")]
+        mevsimlik.sort(key=lambda u: (u.get("ilk", "2000-01-01"), u.get("stok", 0)), reverse=True)
+        ekle = mevsimlik[: hedef_sayi - len(yeniler)]
+        yeniler += [(2, i, u) for i, u in enumerate(ekle)]
+        print(f"Yeni sezon: {cikan} mevsim dışı ürün çıkarıldı, {len(ekle)} mevsimlik ürün eklendi")
     for n, (_, _, u) in enumerate(yeniler, 1):
         u["yeni"] = n
     print(f"Yeni ürün: {len(yeniler)} (bayi listesinden {bayiden}, son {gun} günde eklenen {tarihten})")
