@@ -20,7 +20,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 KOK = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(KOK, "site")
 W, H = 1080, 1920
-SLAYT_SN, GECIS_SN, SON_SN, FPS = 1.7, 0.35, 2.2, 30
+SLAYT_SN, GECIS_SN, SON_SN, FPS = 1.1, 0.25, 2.0, 30
+ZOOM = 0.07  # her slaytta yavaş yakınlaşma (ilk saniyede hareket olsun)
 EN_FAZLA_SLAYT = 8
 KOYU, KREM, VURGU = (20, 18, 16), (243, 237, 229), (214, 180, 138)
 
@@ -104,57 +105,55 @@ def satir_bol(c, metin, f, gen):
 
 
 def slayt(foto, baslik, renk, fiyat, eski, sira, toplam):
+    """Tam ekran ürün fotoğrafı; bütün yazılar üstte (ayakkabılar genelde fotoğrafın altında kalır)."""
     im = Image.open(foto).convert("RGB")
-    # arka plan: fotoğrafın bulanık, karartılmış hali
     olc = max(W / im.width, H / im.height)
-    bg = im.resize((int(im.width * olc) + 1, int(im.height * olc) + 1)).crop((0, 0, W, H))
-    bg = bg.filter(ImageFilter.GaussianBlur(40))
-    bg = Image.blend(bg, Image.new("RGB", (W, H), KOYU), 0.55)
-    # ürün fotoğrafı: kesilmeden, ortada
-    alan_ust, alan_alt = 300, 1260
-    olc = min((W - 80) / im.width, (alan_alt - alan_ust) / im.height)
-    fw, fh = int(im.width * olc), int(im.height * olc)
-    f2 = im.resize((fw, fh), Image.LANCZOS)
-    maske = Image.new("L", (fw, fh), 0)
-    ImageDraw.Draw(maske).rounded_rectangle((0, 0, fw, fh), 28, fill=255)
-    x, y = (W - fw) // 2, alan_ust + (alan_alt - alan_ust - fh) // 2
-    bg.paste(f2, (x, y), maske)
+    im = im.resize((int(im.width * olc) + 1, int(im.height * olc) + 1), Image.LANCZOS)
+    x0, y0 = (im.width - W) // 2, (im.height - H) // 2
+    bg = im.crop((x0, y0, x0 + W, y0 + H))
+    # üstte okunabilirlik için koyu geçiş
+    gol = Image.new("L", (1, H))
+    for y in range(H):
+        gol.putpixel((0, y), int(215 * max(0.0, 1 - y / 820) ** 1.4))
+    bg = Image.composite(Image.new("RGB", (W, H), KOYU), bg, gol.resize((W, H)))
     c = ImageDraw.Draw(bg)
-    # marka
-    c.rounded_rectangle((60, 70, 300, 150), 14, fill=VURGU)
-    c.text((180, 110), "NOVER", font=font("Poppins-Bold.ttf", 50), fill=KOYU, anchor="mm")
-    if toplam > 1:
-        c.text((W - 60, 110), f"{sira}/{toplam}", font=font("Poppins-Medium.ttf", 40), fill=KREM, anchor="rm")
-    # başlık
-    fb = font("Poppins-Bold.ttf", 76)
-    satirlar = satir_bol(c, baslik, fb, W - 160)[:2]
-    yy = 190
-    for s in satirlar:
+    # başlık (Instagram'ın üst çubuğunun altında)
+    fb = font("Poppins-Bold.ttf", 84)
+    yy = 230
+    for s in satir_bol(c, baslik, fb, W - 140)[:2]:
         c.text((W // 2 + 3, yy + 3), s, font=fb, fill=(0, 0, 0), anchor="mt")
         c.text((W // 2, yy), s, font=fb, fill=KREM, anchor="mt")
-        yy += 92
-    # renk etiketi
+        yy += 100
+    # fiyat satırı: renk · (eski) fiyat
+    yy += 25
+    fp = font("Poppins-Bold.ttf", 74)
+    fr = font("Poppins-Medium.ttf", 54)
+    fe = font("Poppins-Medium.ttf", 48)
+    parcalar = []
     if renk:
-        fr = font("Poppins-Bold.ttf", 44)
-        tw = c.textlength(renk, font=fr)
-        c.rounded_rectangle((W // 2 - tw / 2 - 30, alan_alt - 40, W // 2 + tw / 2 + 30, alan_alt + 40), 40, fill=KREM)
-        c.text((W // 2, alan_alt), renk, font=fr, fill=KOYU, anchor="mm")
-    # alt panel
-    c.rounded_rectangle((40, 1330, W - 40, 1640), 28, fill=KOYU)
-    fp = font("Poppins-Bold.ttf", 96)
-    fiyat_yazi = tl(fiyat)
+        parcalar.append((renk + "  ·  ", fr, KREM, False))
     if eski and eski > fiyat:
-        fe = font("Poppins-Medium.ttf", 54)
-        ew = c.textlength(tl(eski), font=fe)
-        pw = c.textlength(fiyat_yazi, font=fp)
-        x0 = W // 2 - (ew + 30 + pw) / 2
-        c.text((x0, 1420), tl(eski), font=fe, fill=(160, 150, 140), anchor="lm")
-        c.line((x0 - 4, 1422, x0 + ew + 4, 1418), fill=(200, 80, 70), width=6)
-        c.text((x0 + ew + 30, 1420), fiyat_yazi, font=fp, fill=VURGU, anchor="lm")
-    else:
-        c.text((W // 2, 1420), fiyat_yazi, font=fp, fill=VURGU, anchor="mm")
-    c.text((W // 2, 1525), "Kapıda ödeme · Ücretsiz kargo", font=font("Poppins-Bold.ttf", 50), fill=KREM, anchor="mm")
-    c.text((W // 2, 1595), "noverayakkabi.com", font=font("Poppins-Medium.ttf", 42), fill=(190, 180, 168), anchor="mm")
+        parcalar.append((tl(eski) + "  ", fe, (190, 180, 168), True))
+    parcalar.append((tl(fiyat), fp, VURGU, False))
+    gen = sum(c.textlength(t, font=f) for t, f, _, _ in parcalar)
+    x = W // 2 - gen / 2
+    for t, f, r, cizik in parcalar:
+        c.text((x, yy + 45), t, font=f, fill=r, anchor="lm")
+        if cizik:
+            tw = c.textlength(t.strip(), font=f)
+            c.line((x - 4, yy + 47, x + tw + 4, yy + 43), fill=(220, 80, 70), width=6)
+        x += c.textlength(t, font=f)
+    yy += 115
+    # güven bandı
+    fg = font("Poppins-Bold.ttf", 44)
+    t = "Kapıda ödeme · Ücretsiz kargo"
+    tw = c.textlength(t, font=fg)
+    c.rounded_rectangle((W // 2 - tw / 2 - 34, yy, W // 2 + tw / 2 + 34, yy + 84), 42, fill=VURGU)
+    c.text((W // 2, yy + 42), t, font=fg, fill=KOYU, anchor="mm")
+    # marka ve sayaç (küçük)
+    c.text((60, 140), "NOVER", font=font("Poppins-Bold.ttf", 44), fill=VURGU, anchor="lm")
+    if toplam > 1:
+        c.text((W - 60, 140), f"{sira}/{toplam}", font=font("Poppins-Medium.ttf", 38), fill=KREM, anchor="rm")
     return bg
 
 
@@ -186,16 +185,24 @@ def wa_goster(wa):
 def video_yap(ff, kareler, cikti):
     n = len(kareler)
     sureler = [SLAYT_SN] * (n - 1) + [SON_SN]
-    girdiler = []
-    for k, s in zip(kareler, sureler):
-        girdiler += ["-loop", "1", "-t", f"{s + GECIS_SN:.2f}", "-i", k]
-    filtre, son, ofset = [], "[0:v]", 0.0
+    girdiler, filtre = [], []
+    for i, (k, sn) in enumerate(zip(kareler, sureler)):
+        girdiler += ["-i", k]
+        kare = int(round((sn + GECIS_SN) * FPS))
+        if i == n - 1:
+            z = "1"
+        elif i % 2 == 0:
+            z = f"1+{ZOOM}*on/{kare}"
+        else:
+            z = f"1+{ZOOM}-{ZOOM}*on/{kare}"
+        # titremesin diye önce büyüt, sonra zoompan
+        filtre.append(f"[{i}:v]scale={W * 2}:{H * 2},zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={kare}:s={W}x{H}:fps={FPS},setsar=1[s{i}]")
+    son, ofset = "[s0]", 0.0
     for i in range(1, n):
         ofset += sureler[i - 1]
-        etiket = f"[x{i}]"
-        filtre.append(f"{son}[{i}:v]xfade=transition=fade:duration={GECIS_SN}:offset={ofset:.2f}{etiket}")
-        son = etiket
-    filtre.append(f"{son}format=yuv420p,fps={FPS}[v]")
+        filtre.append(f"{son}[s{i}]xfade=transition=fade:duration={GECIS_SN}:offset={ofset:.2f}[x{i}]")
+        son = f"[x{i}]"
+    filtre.append(f"{son}format=yuv420p[v]")
     komut = [ff, "-y", "-loglevel", "error", *girdiler, "-filter_complex", ";".join(filtre), "-map", "[v]",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", str(FPS), "-movflags", "+faststart", cikti]
     subprocess.run(komut, check=True)
