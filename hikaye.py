@@ -190,6 +190,8 @@ def main():
         kapak(b.get("kapak", "NASIL?"), b.get("alt", "")).save(os.path.join(hedef, "kapak-bilgi.jpg"), quality=88)
         gruplar.insert(0, (b.get("ad", "Nasıl?"), "kapak-bilgi.jpg", kartlar))
     sayfa_yaz(hedef, gruplar)
+    open(os.path.join(hedef, "rapor.txt"), "w", encoding="utf-8").write(
+        "\n".join(f"{ad}: {len(k)} görsel | " + "; ".join(x["ad"] + " " + R.tl(x["fiyat"]) for x in k[:4]) for ad, _, k in gruplar) + "\n")
 
 
 def sayfa_yaz(hedef, gruplar):
