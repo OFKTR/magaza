@@ -61,6 +61,7 @@ def renk_adi(u):
 
 
 _INDIRILEN = {}
+RAPOR = []
 
 
 def yerel_resim(yol):
@@ -240,6 +241,7 @@ def main():
                 if p:
                     slaytlar.append((p, slaytlar[0][1], u))
         if not slaytlar:
+            RAPOR.append(f"{v.get('dosya')}: {len(bulunan)} ürün eşleşti, fotoğraf yok. Örnek: " + "; ".join(f"{u.get('ad')} | kat={u.get('kat')} | resim={(u.get('resim') or ['-'])[0]}" for u in bulunan[:2]))
             print(f"reels: '{v.get('dosya')}' için ürün/fotoğraf bulunamadı ({', '.join(v.get('ara', []))}; {len(bulunan)} ürün eşleşti)")
             continue
         fiyatlar = [u.get("fiyat", 0) for u in bulunan if u.get("fiyat")] or [s[2].get("fiyat", 0) for s in slaytlar]
@@ -305,6 +307,9 @@ if(t.classList.contains('kop')){{const ta=k.querySelector('textarea');const ok=(
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(ok,()=>{{ta.select();document.execCommand('copy');ok()}});else{{ta.select();document.execCommand('copy');ok()}}}}}});
 ciz();
 </script></body></html>"""
+    adlar = [u.get("ad", "") for u in urunler if "lily" in kucuk(u.get("ad", ""))][:3]
+    RAPOR.append("lily içeren adlar: " + " || ".join(adlar))
+    open(os.path.join(hedef, "rapor.txt"), "w", encoding="utf-8").write("\n".join(RAPOR) + "\n")
     open(os.path.join(hedef, "index.html"), "w", encoding="utf-8").write(sayfa)
 
 
