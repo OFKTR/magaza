@@ -31,7 +31,9 @@ def kisa_ad(u):
     if renk_k:
         ad = " ".join(w for w in ad.split() if R.kucuk(w) not in renk_k) or ad
     if ad.isupper():
-        ad = " ".join(w[:1] + w[1:].replace("I", "ı").replace("İ", "i").lower() for w in ad.split())
+        # ilk kelime genelde yabancı model adı (FIORA -> Fiora), gerisi Türkçe (KIŞLIK -> Kışlık)
+        ad = " ".join(w[:1] + (w[1:].lower() if i == 0 else w[1:].replace("I", "ı").replace("İ", "i").lower())
+                      for i, w in enumerate(ad.split()))
     dolgu = {"kadın", "erkek", "ortopedik", "bağcıksız", "rahat", "taban", "tabanlı", "ayakkabı", "ayakkabısı", "günlük", "unisex"}
     kel = [k for k in ad.split() if R.kucuk(k).replace("i", "ı") not in dolgu and R.kucuk(k) not in {R.kucuk(x) for x in dolgu}]
     s = ""
