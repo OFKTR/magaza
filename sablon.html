@@ -102,6 +102,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 footer{background:var(--ink);color:var(--bg)}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 footer p{margin:6px 0 0;opacity:.8}
+footer a{color:inherit}
+footer .seo-linkler{position:static;z-index:auto;background:none;border-bottom:0;display:block;margin-top:28px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
+footer .seo-linkler h3{margin:0 0 10px}
+footer .seo-linkler div{display:flex;flex-wrap:wrap;gap:8px}
+footer .seo-linkler a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);text-decoration:none;font-size:14px;opacity:.9}
+footer .seo-linkler a:hover{opacity:1;background:color-mix(in srgb,var(--bg) 12%,transparent)}
 .ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
 .ov.on{display:flex}
 .sheet{background:var(--bg);color:var(--ink);width:min(560px,100%);max-height:94vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px max(4vw,16px) 26px}

@@ -317,7 +317,8 @@ def uret(cikti, ayar, site_klasoru):
         f'<meta property="og:image" content="{e(resim1)}">' if resim1 else "",
         jsonld(magaza_ld), jsonld(site_ld),
     ]))
-    linkler = ('<nav class="wrap seo-linkler" aria-label="Kategoriler" style="padding:18px;font-size:14px;line-height:2">'
-               + " · ".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri) + "</nav>")
+    linkler = ('<nav class="wrap seo-linkler" aria-label="Kategoriler"><h3>Kategoriler</h3><div>'
+               + '<a href="/yeni-sezon.html">Yeni sezon</a>'
+               + "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri) + "</div></nav>")
     print(f"SEO: {len(urunler)} ürün sayfası, {len(sirali)} kategori sayfası, sitemap.xml ({len(sitemap)} adres)")
     return head, linkler
