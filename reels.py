@@ -33,7 +33,8 @@ def font(ad, boy):
 
 
 def kucuk(s):
-    return s.replace("I", "ı").replace("İ", "i").lower()
+    """Karşılaştırma için: küçük harf, ı/i ve İ/I farkı yok sayılır (tedarikçi bazen LILY, bazen Lıly yazar)."""
+    return s.replace("İ", "i").lower().replace("ı", "i").replace("i̇", "i")
 
 
 def tl(n):
@@ -307,8 +308,6 @@ if(t.classList.contains('kop')){{const ta=k.querySelector('textarea');const ok=(
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(ok,()=>{{ta.select();document.execCommand('copy');ok()}});else{{ta.select();document.execCommand('copy');ok()}}}}}});
 ciz();
 </script></body></html>"""
-    adlar = [u.get("ad", "") for u in urunler if "lily" in kucuk(u.get("ad", ""))][:3]
-    RAPOR.append("lily içeren adlar: " + " || ".join(adlar))
     open(os.path.join(hedef, "rapor.txt"), "w", encoding="utf-8").write("\n".join(RAPOR) + "\n")
     open(os.path.join(hedef, "index.html"), "w", encoding="utf-8").write(sayfa)
 
