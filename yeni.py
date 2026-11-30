@@ -95,7 +95,24 @@ def isaretle(urunler, kok, site_klasoru, sade, marka_temizle, gun=21, bayi_en_fa
             # Bayi listesinde olmayan ama son günlerde eklenen ürün: en yeni tarih önce
             yeniler.append((1, -int(u["ilk"].replace("-", "")), u))
             tarihten += 1
-    yeniler.sort(key=lambda x: (x[0], x[1]))
+    # Mevsime uygun olanlar öne: kışın bot/kışlık, yazın sandalet/terlik/tişört (vitrin ve "Önerilen" sırası bundan etkilenir)
+    def norm(t):
+        return (t or "").replace("İ", "i").replace("I", "ı").lower().replace("ı", "i")
+    import re as _re
+    KIS = _re.compile(r"(?<!\w)(bot(u|lar)?|çizme\w*|kişlik|kislik|kürk\w*|postal|triko|polar)(?!\w)")
+    YAZ = _re.compile(r"(?<!\w)(sandalet\w*|terlik\w*|tişört|tisort|t-shirt|tshirt|şort|espadril\w*|topuklu|stiletto)(?!\w)")
+    ay = bugun.month
+    kis_mevsimi = ay in (10, 11, 12, 1, 2, 3)
+
+    def mevsim(u):
+        t = norm(u.get("kat", "")) + " " + norm(u.get("ad", ""))
+        kis = bool(KIS.search(t))
+        yaz = bool(YAZ.search(t))
+        if kis_mevsimi:
+            return 0 if kis else (2 if yaz else 1)
+        return 0 if yaz else (2 if kis else 1)
+
+    yeniler.sort(key=lambda x: (mevsim(x[2]), x[0], x[1]))
     for n, (_, _, u) in enumerate(yeniler, 1):
         u["yeni"] = n
     print(f"Yeni ürün: {len(yeniler)} (bayi listesinden {bayiden}, son {gun} günde eklenen {tarihten})")
