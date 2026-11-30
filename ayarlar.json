@@ -18,7 +18,8 @@
   "kar_kurallari": [
     { "icerir": ["TİŞÖRT", "TISORT", "T-SHIRT", "TSHIRT"], "net_kar_tl": 100, "kampanya_indirim_tl": 50 },
     { "icerir": ["TABANLIK"], "net_kar_tl": 50 },
-    { "icerir": ["TERLİK", "TERLIK", "BABET"], "net_kar_tl": 300, "kampanya_indirim_tl": 100 },
+    { "icerir": ["TERLİK", "TERLIK", "BABET", "SANDALET"], "net_kar_tl": 150, "kampanya_indirim_tl": 50 },
+    { "kategori": ["Topuklu Ayakkabı"], "icerir": ["TOPUKLU AYAKKABI"], "net_kar_tl": 250, "kampanya_indirim_tl": 50 },
     { "icerir": ["KEMER"], "net_kar_tl": 150 },
     { "icerir": ["KOL SAATİ", "KOLSAATI", "SAAT"], "net_kar_tl": 250 },
     { "kategori": ["Bot", "Çizme"], "net_kar_tl": 550, "kampanya_indirim_tl": 200 }
