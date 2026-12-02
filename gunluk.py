@@ -117,6 +117,8 @@ def elle_yapilanlar(urunler):
         return set()
     out = set()
     for v in ayar.get("videolar", []):
+        if not v.get("ara"):  # yeni formatlı videolar ürünleri kendisi seçer
+            continue
         ara = [R.kucuk(a) for a in v.get("ara", [])]
         kat = R.kucuk(v.get("kat", ""))
         for u in urunler:
@@ -153,29 +155,22 @@ def gun_uret(hedef, gun, kayit, aileler, tum_aileler_kat, wa, kampanya, sira):
     if "{n}" in kanca_listesi[sira % len(kanca_listesi)] and len(us) < 3:
         kanca = "Yeni sezon geldi"
     kart = {"gun": on, "ad": Hk.kisa_ad(u), "aciklama": aciklama(us, wa), "link": f"{SITE_URL}/#u-{u.get('id')}", "video": None, "hikaye": []}
-    # Reels
+    # Reels: dikkat çeken formatlar (fiyat tahmini, renk-karakter, anne, POV) her gün sırayla
     if ff:
-        slaytlar = [(Hk.foto_bul(x), R.renk_adi(x), x) for x in us[:R.EN_FAZLA_SLAYT]]
-        if len(slaytlar) == 1:
-            for p in [R.yerel_resim(x) for x in (u.get("resim") or [])[1:4]]:
-                if p:
-                    slaytlar.append((p, slaytlar[0][1], u))
-        with tempfile.TemporaryDirectory() as tmp:
-            kareler = []
-            for i, (foto, renk, x) in enumerate(slaytlar, 1):
-                yol = os.path.join(tmp, f"{i:02d}.png")
-                R.slayt(foto, kanca, renk, x.get("fiyat", 0), x.get("psf", 0), i, len(slaytlar)).save(yol)
-                kareler.append(yol)
-            yol = os.path.join(tmp, "son.png")
-            R.son_kart(wa).save(yol)
-            kareler.append(yol)
-            cikti = os.path.join(hedef, f"{on}.mp4")
-            try:
-                R.video_yap(ff, kareler, cikti)
-                Hk.Image.open(kareler[0]).convert("RGB").resize((540, 960)).save(os.path.join(hedef, f"{on}.jpg"), quality=80)
-                kart["video"] = f"{on}.mp4"
-            except Exception as e:
-                print("gunluk: video üretilemedi:", e)
+        import reel_motor as RM
+        try:
+            ig = (json.load(open(os.path.join(R.KOK, "ayarlar.json"), encoding="utf-8")).get("instagram") or "").strip().lstrip("@")
+            tek, gor = [], set()
+            for x in us:
+                r = R.kucuk(R.renk_adi(x))
+                if r not in gor and Hk.foto_bul(x):
+                    gor.add(r)
+                    tek.append(x)
+            ilk = RM.gunluk_video(tek, sira, wa, ig, os.path.join(hedef, f"{on}.mp4"), os.path.join(hedef, f"{on}.jpg"), gun.month)
+            kart["video"] = f"{on}.mp4"
+            kart["aciklama"] = ilk + "\n\n" + kart["aciklama"]
+        except Exception as e:
+            print("gunluk: video üretilemedi:", e)
     # Hikâyeler
     hk = []
     try:

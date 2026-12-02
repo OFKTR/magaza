@@ -225,60 +225,36 @@ def main():
     hedef = os.path.join(SITE, "reels")
     os.makedirs(hedef, exist_ok=True)
     yapilan = []
+    import reel_motor as M
+    from datetime import datetime, timedelta, timezone
+    ay = datetime.now(timezone(timedelta(hours=3))).month
+    ig = (json.load(open(os.path.join(KOK, "ayarlar.json"), encoding="utf-8")).get("instagram") or "").strip().lstrip("@")
+    ail = M.aileler(urunler)
+    kullanilan = set()
+    for f in os.listdir(hedef):  # eski videolar silinsin
+        if f.endswith((".mp4", ".jpg")):
+            os.remove(os.path.join(hedef, f))
     for v in ayar.get("videolar", []):
-        ara = [kucuk(a) for a in v.get("ara", [])]
-        kat = kucuk(v.get("kat", ""))
-        bulunan = [u for u in urunler if all(a in kucuk(u.get("ad", "")) for a in ara) and (not kat or kat in kucuk(u.get("kat", "")))]
-        slaytlar, gorulen = [], set()
-        for u in bulunan:
-            r = renk_adi(u)
-            anahtar = (u.get("model", ""), kucuk(r)) if r else None
-            if anahtar and anahtar in gorulen:
-                continue
-            foto = next((p for p in map(yerel_resim, u.get("resim") or []) if p), None)
-            if not foto:
-                continue
-            if anahtar:
-                gorulen.add(anahtar)
-            slaytlar.append((foto, r, u))
-            if len(slaytlar) >= EN_FAZLA_SLAYT:
-                break
-        if len(slaytlar) == 1:  # tek renk: aynı ürünün diğer fotoğrafları
-            u = slaytlar[0][2]
-            for p in [yerel_resim(x) for x in (u.get("resim") or [])[1:4]]:
-                if p:
-                    slaytlar.append((p, slaytlar[0][1], u))
-        if not slaytlar:
-            RAPOR.append(f"{v.get('dosya')}: {len(bulunan)} ürün eşleşti, fotoğraf yok. Örnek: " + "; ".join(f"{u.get('ad')} | kat={u.get('kat')} | resim={(u.get('resim') or ['-'])[0]}" for u in bulunan[:2]))
-            print(f"reels: '{v.get('dosya')}' için ürün/fotoğraf bulunamadı ({', '.join(v.get('ara', []))}; {len(bulunan)} ürün eşleşti)")
+        if v.get("tur") not in M.FORMAT:
             continue
-        fiyatlar = [u.get("fiyat", 0) for u in bulunan if u.get("fiyat")] or [s[2].get("fiyat", 0) for s in slaytlar]
-        ortak_fiyat = min(fiyatlar)
-        with tempfile.TemporaryDirectory() as tmp:
-            kareler = []
-            for i, (foto, renk, u) in enumerate(slaytlar, 1):
-                yol = os.path.join(tmp, f"{i:02d}.png")
-                slayt(foto, v.get("baslik", ""), renk, u.get("fiyat", ortak_fiyat), u.get("psf", 0), i, len(slaytlar)).save(yol)
-                kareler.append(yol)
-            yol = os.path.join(tmp, "son.png")
-            son_kart(wa).save(yol)
-            kareler.append(yol)
-            cikti = os.path.join(hedef, v["dosya"] + ".mp4")
-            try:
-                video_yap(ff, kareler, cikti)
-            except Exception as e:
-                print(f"reels: {v['dosya']} üretilemedi: {e}")
-                continue
-            kapak = os.path.join(hedef, v["dosya"] + ".jpg")
-            Image.open(kareler[0]).convert("RGB").resize((540, 960)).save(kapak, quality=80)
-        fy = tl(ortak_fiyat) if len(set(fiyatlar)) == 1 else tl(ortak_fiyat) + "'den başlayan fiyatlarla"
-        aciklama = v.get("aciklama", "").replace("{fiyat}", fy).replace("{wa}", wa)
-        yapilan.append((v, len(slaytlar), ortak_fiyat, aciklama))
-        print(f"reels: {v['dosya']}.mp4 hazır ({len(slaytlar)} renk/foto)")
+        anahtarlar, us = M.sec(ail, v, kullanilan)
+        if not us:
+            RAPOR.append(f"{v.get('dosya')}: uygun ürün bulunamadı ({v.get('tur')}, {v.get('cins')}, {v.get('kat')})")
+            print(f"reels: '{v.get('dosya')}' için uygun ürün yok")
+            continue
+        kullanilan.update(anahtarlar)
+        cikti = os.path.join(hedef, v["dosya"] + ".mp4")
+        try:
+            aciklama = M.uret(v["tur"], us, wa, ig, cikti, os.path.join(hedef, v["dosya"] + ".jpg"), ay)
+        except Exception as e:
+            print(f"reels: {v['dosya']} üretilemedi: {e}")
+            continue
+        yapilan.append((v, len(us), min(u.get("fiyat", 0) for u in us), aciklama))
+        print(f"reels: {v['dosya']}.mp4 hazır ({v['tur']}, {len(us)} ürün)")
     kartlar = "".join(
         f'<div class="k" data-d="{html.escape(v["dosya"])}"><div class="ust"><b>{html.escape(v.get("baslik", ""))}</b><span class="tar"></span></div>'
         f'<video src="{html.escape(v["dosya"])}.mp4" poster="{html.escape(v["dosya"])}.jpg" controls playsinline preload="none"></video>'
-        f'<span class="alt">{n} slayt · {tl(f)}</span>'
+        f'<span class="alt">{html.escape(v.get("ne", ""))} · {tl(f)}&#39;den</span>'
         f'<textarea readonly rows="4">{html.escape(a)}</textarea>'
         f'<div class="b"><a class="ind" href="{html.escape(v["dosya"])}.mp4" download>İndir</a>'
         f'<button type="button" class="kop">Açıklamayı kopyala</button>'
@@ -298,7 +274,7 @@ textarea{{width:100%;box-sizing:border-box;background:#141210;color:#f3ede5;bord
 .ind{{background:#d6b48a;color:#141210}}.kop{{background:#3a342e;color:#f3ede5}}.pay{{grid-column:1/-1;background:#1a9e4b;color:#fff}}.k.ok .pay{{background:#3a342e}}</style></head><body>
 <div style="display:flex;gap:8px;margin:8px 0 14px;flex-wrap:wrap"><a href="../gunluk/" style="color:#f3ede5;background:none;border:1.5px solid #3a342e;border-radius:20px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:14px">Bugün paylaş</a><a href="../reels/" style="color:#141210;background:#f3ede5;border:1.5px solid #3a342e;border-radius:20px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:14px">Reels arşivi</a><a href="../hikaye/" style="color:#f3ede5;background:none;border:1.5px solid #3a342e;border-radius:20px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:14px">Hikâye arşivi</a></div><h1>Reels videoları</h1>
 <ol><li><b>İndir</b> ile videoyu telefonuna kaydet.</li><li>Instagram'da + → Reels → videoyu seç, müziği uygulamadan ekle.</li>
-<li><b>Açıklamayı kopyala</b>, açıklama kısmına yapıştır ve paylaş.</li><li>Sonra <b>Paylaştım</b>'a bas: video soluklaşır, tarihi yazılır. (İşaretler bu telefonda saklanır.)</li></ol>
+<li><b>Açıklamayı kopyala</b>, açıklama kısmına yapıştır ve paylaş.</li><li>Satış için: her yoruma 1 saat içinde cevap ver; tahmin/seçim yazanlara DM'den <i>"Numaranı birlikte seçelim mi?"</i> yaz. Günde 1 video, akşam 19–22 arası paylaş. Sıra numarası paylaşım önerisidir.</li><li>Sonra <b>Paylaştım</b>'a bas: video soluklaşır, tarihi yazılır. (İşaretler bu telefonda saklanır.)</li></ol>
 <div class="f" role="group" aria-label="Filtre"><button type="button" data-f="0" aria-pressed="true">Paylaşmadıklarım</button><button type="button" data-f="1" aria-pressed="false">Paylaştıklarım</button><button type="button" data-f="" aria-pressed="false">Hepsi</button></div>
 <div class="g" id="g">{kartlar or '<p>Henüz video yok.</p>'}</div><p id="bos" hidden>Bu listede video yok.</p>
 <script>
