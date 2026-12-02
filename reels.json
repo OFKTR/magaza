@@ -1,44 +1,69 @@
 {
- "_aciklama": "Reels videoları (reel_motor.py). 'tur': fiyat_tahmin | renk_karakter | birini_sec | geri_sayim | anne | pov. 'cins': Kadın/Erkek. 'kat': ürün adında/kategorisinde geçmesi gereken kelimeler (biri yeter; uygun ürün yoksa yok sayılır). Ürünler her güncellemede stoktaki fotoğraflı ürünlerden otomatik seçilir, videolar aynı model tekrar etmeden üretilir. Sıra = paylaşım sırası önerisi.",
+ "_aciklama": "Reels videoları (reel_motor.py v2). 'tur': numara_yaz | fiyat_tahmin | hediye | renk_dort | karakter | son_cift | pov | anne | geri_sayim | birini_sec. 'cins': Kadın/Erkek (boş = hepsi). 'kat': adında/kategorisinde geçecek kelimeler (biri yeter). Ürünler her güncellemede stoktaki fotoğraflı ürünlerden otomatik seçilir. Sıra = paylaşım sırası önerisi.",
  "videolar": [
   {
-   "dosya": "1-fiyat-tahmin-kadin-bot",
+   "dosya": "1-numaran-kac-kadin-bot",
+   "tur": "numara_yaz",
+   "cins": "Kadın",
+   "kat": [
+    "bot",
+    "çizme"
+   ],
+   "baslik": "Kaç numara giyiyorsun?",
+   "ne": "DM getirir: numarasını yazana stoktakini söyle"
+  },
+  {
+   "dosya": "2-fiyat-tahmin-kadin-bot",
    "tur": "fiyat_tahmin",
    "cins": "Kadın",
    "kat": [
     "bot",
     "çizme"
    ],
-   "baslik": "Fiyatını tahmin et",
-   "ne": "Yorum yazdırır: izleyen tahminini yazar"
+   "baslik": "Bu bot kaç TL? Tahmin et",
+   "ne": "Yorum yazdırır"
   },
   {
-   "dosya": "2-renk-karakter-kadin",
-   "tur": "renk_karakter",
+   "dosya": "3-hediye-kaydet",
+   "tur": "hediye",
+   "baslik": "Hediye bulamayanlar kaydetsin",
+   "ne": "Kaydetme getirir (keşfete en çok iten etkileşim)"
+  },
+  {
+   "dosya": "4-birini-al-erkek-bot",
+   "tur": "renk_dort",
+   "cins": "Erkek",
+   "kat": [
+    "bot"
+   ],
+   "baslik": "Sadece birini alabilirsin 1-2-3-4",
+   "ne": "Yorum + tekrar izlenme"
+  },
+  {
+   "dosya": "5-renk-karakter-kadin",
+   "tur": "karakter",
    "cins": "Kadın",
    "baslik": "Rengini seç, karakterini söyleyeyim",
-   "ne": "Komik, paylaşılır, etiketlenir"
+   "ne": "Komik, etiketlenir, paylaşılır"
   },
   {
-   "dosya": "3-birini-sec-erkek",
-   "tur": "birini_sec",
+   "dosya": "6-son-cift",
+   "tur": "son_cift",
+   "baslik": "Bu renkte son çiftler",
+   "ne": "Aciliyet: hemen satış"
+  },
+  {
+   "dosya": "7-fiyat-tahmin-erkek-bot",
+   "tur": "fiyat_tahmin",
    "cins": "Erkek",
-   "baslik": "Sadece birini seçebilirsin",
-   "ne": "Yorumda 1-2-1 gibi cevap toplar"
-  },
-  {
-   "dosya": "4-geri-sayim-kadin-bot",
-   "tur": "geri_sayim",
-   "cins": "Kadın",
    "kat": [
-    "bot",
-    "çizme"
+    "bot"
    ],
-   "baslik": "Dolabında olması gereken 5",
-   "ne": "Sonuna kadar izletir"
+   "baslik": "Bu bot kaç TL? (erkek)",
+   "ne": "Yorum yazdırır"
   },
   {
-   "dosya": "5-anne-kadin-bot",
+   "dosya": "8-anne-kadin-bot",
    "tur": "anne",
    "cins": "Kadın",
    "kat": [
@@ -49,48 +74,39 @@
    "ne": "Komik, anneler etiketlenir"
   },
   {
-   "dosya": "6-fiyat-tahmin-erkek-bot",
-   "tur": "fiyat_tahmin",
-   "cins": "Erkek",
-   "kat": [
-    "bot"
-   ],
-   "baslik": "Fiyatını tahmin et (erkek)",
-   "ne": "Yorum yazdırır"
-  },
-  {
-   "dosya": "7-pov-ilk-kar-erkek",
+   "dosya": "9-pov-ilk-kar-erkek",
    "tur": "pov",
    "cins": "Erkek",
    "kat": [
     "bot"
    ],
    "baslik": "POV: İlk kar yağdı",
-   "ne": "Hızlı kesit, izlenme süresi"
+   "ne": "Hızlı kesit, tekrar izlenme"
   },
   {
-   "dosya": "8-birini-sec-kadin",
-   "tur": "birini_sec",
-   "cins": "Kadın",
-   "baslik": "Sadece birini seçebilirsin (kadın)",
-   "ne": "Yorumda cevap toplar"
-  },
-  {
-   "dosya": "9-renk-karakter-erkek",
-   "tur": "renk_karakter",
-   "cins": "Erkek",
-   "baslik": "Rengini seç, karakterini söyleyeyim (erkek)",
-   "ne": "Komik, paylaşılır"
-  },
-  {
-   "dosya": "10-geri-sayim-erkek",
+   "dosya": "10-geri-sayim-kadin-bot",
    "tur": "geri_sayim",
-   "cins": "Erkek",
+   "cins": "Kadın",
    "kat": [
-    "bot"
+    "bot",
+    "çizme"
    ],
-   "baslik": "Dolabında olması gereken 5 (erkek)",
+   "baslik": "Bu kışın 5 botu",
    "ne": "Sonuna kadar izletir"
+  },
+  {
+   "dosya": "11-birini-sec-erkek",
+   "tur": "birini_sec",
+   "cins": "Erkek",
+   "baslik": "Sadece birini seçebilirsin",
+   "ne": "Yorumda 1-2-1 toplar"
+  },
+  {
+   "dosya": "12-numaran-kac-erkek",
+   "tur": "numara_yaz",
+   "cins": "Erkek",
+   "baslik": "Kaç numara giyiyorsun? (erkek)",
+   "ne": "DM getirir"
   }
  ]
 }
