@@ -893,6 +893,7 @@ def sec(ail, v, kullanilan):
         if tur in COK_MODEL:
             en_az, en_cok = COK_MODEL[tur]
             if tur == "hediye":
+                aday = [a for a in aday if "tabanlik" not in R.kucuk(a[1][0].get("ad", "") + a[1][0].get("kat", ""))]
                 aday.sort(key=lambda kv: min(x.get("fiyat", 9e9) for x in kv[1]))
             if len(aday) >= en_az:
                 secilen = aday[:en_cok]
