@@ -9,6 +9,19 @@
   "whatsapp": "905050374719",
   "eposta": "",
   "instagram": "nover.ayakkabi",
+  "instagram_otomatik": {
+    "_not": "instagram.py: günlük paketi Instagram'a kendisi paylaşır, yorumlara DM ile cevap verir. Saatler İstanbul saati. Kapatmak için acik: false. deneme_reels: true olursa Reels önce takip etmeyenlere gösterilir, iyi giderse Instagram herkese açar.",
+    "acik": true,
+    "saatler": { "hikaye1": "10:00", "gonderi": "12:30", "hikaye2": "15:30", "reels": "20:00", "hikaye3": "21:30" },
+    "son_saat": "23:30",
+    "gecikme_dk": 180,
+    "reels": true,
+    "gonderi": true,
+    "hikaye": true,
+    "deneme_reels": false,
+    "yorum_yanit": true,
+    "api_surumu": "v26.0"
+  },
   "seslendirme": {
     "_not": "saglayici: edge (ücretsiz) | elevenlabs (GitHub'a ELEVENLABS_API_KEY secret'ı eklenince). edge_kadin/edge_erkek: Microsoft ses adı. eleven_sesler: ElevenLabs ses kimlikleri (kadin, erkek; istersen anne, baba gibi karakterler).",
     "kapali": true,

@@ -1,0 +1,46 @@
+name: Instagram otomatik paylasim
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # her 30 dakikada bir: zamanı gelen paylaşım + yorum yanıtları
+  workflow_dispatch:
+    inputs:
+      komut:
+        description: "kontrol | otomatik | reels | gonderi | hikaye1 | hikaye2 | hikaye3 | yorumlar | token"
+        required: true
+        default: "kontrol"
+
+permissions:
+  contents: write   # yalnızca instagram-kayit dalına kayıt yazmak için
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kaydı al (ne paylaşıldı, hangi yorum yanıtlandı)
+        run: |
+          git fetch -q origin instagram-kayit 2>/dev/null && git show origin/instagram-kayit:kayit.json > kayit.json || echo '{}' > kayit.json
+      - name: Instagram
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          KOMUT: ${{ github.event.inputs.komut || 'otomatik' }}
+        run: python instagram.py "$KOMUT"
+      - name: Kaydı sakla
+        if: always()
+        run: |
+          [ -s kayit.json ] || exit 0
+          mkdir -p /tmp/kayit && cp kayit.json /tmp/kayit/ && cd /tmp/kayit
+          git init -q -b instagram-kayit
+          git -c user.name="nover-bot" -c user.email="nover-bot@users.noreply.github.com" add kayit.json
+          git -c user.name="nover-bot" -c user.email="nover-bot@users.noreply.github.com" commit -q -m "kayit"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" instagram-kayit

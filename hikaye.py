@@ -276,7 +276,7 @@ def anket(u1, u2):
         yuvarlak_yapistir(im, kirp(foto_bul(u), W - 80, hh), 40, y, 26)
         etiket(c, 120, y + 70, "AB"[i], 52, VURGU, KOYU)
         etiket(c, W // 2, y + hh - 50, f"{ad_goster(u)} · {R.tl(u.get('fiyat', 0))}", 34, KOYU, KREM)
-    yaz_ortali(c, ust + hh + orta // 2 - 22, "Anketle oyla", R.font("Poppins-Medium.ttf", 40), (120, 112, 104), golge=False)
+    yaz_ortali(c, ust + hh + orta // 2 - 22, "A mı, B mi? Mesajla yaz", R.font("Poppins-Medium.ttf", 40), (150, 142, 134), golge=False)
     return im
 
 

@@ -1,9 +1,10 @@
 """NOVER - Günlük otomatik paylaşım paketi.
 
 Her gün (İstanbul saatiyle) daha önce hiç kullanılmamış bir model seçer ve onun için:
-  - 1 Reels videosu (reels.py tarzında) + hazır Instagram açıklaması
+  - 1 Reels videosu (reels.py tarzında) + hazır Instagram açıklaması (muzik/ klasöründe parça varsa fon müziğiyle)
   - 3 hikâye görseli (ürün, anket/renk/vitrin sırayla, kampanya ya da bilgi kartı)
-üretir. Seçimler site/gunluk/gecmis.json'a yazılır; iş akışı her çalışmada bu dosyayı canlı siteden
+  - 1 kaydırmalı gönderi (aynı kategoriden 3-4 başka model, numaralı) + açıklaması
+üretir. site/gunluk/paket.json instagram.py'nin otomatik paylaşım için okuduğu listedir. Seçimler site/gunluk/gecmis.json'a yazılır; iş akışı her çalışmada bu dosyayı canlı siteden
 indirip (onceki_gunluk.json) aynı modelin bir daha seçilmesini engeller. Aynı gün içindeki her
 güncellemede o günün seçimi değişmez. Son 7 gün sayfada durur.
 
@@ -18,7 +19,9 @@ import sys
 import tempfile
 from datetime import date, datetime, timedelta, timezone
 
+import gonderi as G
 import hikaye as Hk
+import muzik
 import reels as R
 
 SITE_URL = "https://noverayakkabi.com"
@@ -78,6 +81,40 @@ def aciklama(us, wa):
     return (f"{Hk.kisa_ad(u)}{renk}{indirim}\n"
             "Kapıda ödeme · Ücretsiz kargo · Numara olmazsa değişim\n"
             f"Sipariş için WhatsApp: {wa} · Link profilde\n\n{etiketler(u)}")
+
+
+def grup_adi(u):
+    k = (u.get("kat") or "Yeni modeller").strip()
+    c = u.get("cins") or ""
+    return k if (not c or R.kucuk(c) in R.kucuk(k)) else f"{c} {k}"
+
+
+def gonderi_sec(aileler, kullanilan_g, haric, sira, ay):
+    """Aynı kategoriden, gönderide daha önce kullanılmamış 3-4 model. Mevsimine uyan kategoriler önce."""
+    gruplar = {}
+    for a, us in aileler.items():
+        if a == haric or a in kullanilan_g:
+            continue
+        gruplar.setdefault(grup_adi(us[0]), []).append(a)
+    reel_grup = grup_adi(aileler[haric][0]) if haric in aileler else None
+    # Reels'teki modelle aynı kategori gelmesin (başka seçenek varsa): akış daha çeşitli görünür
+    uygun = [(mevsim_puani(aileler[v[0]][0], ay) + (0.5 if g == reel_grup else 0), g) for g, v in gruplar.items() if len(v) >= 3]
+    if not uygun:
+        return None, []
+    en_iyi = min(p for p, _ in uygun)
+    adaylar = sorted(g for p, g in uygun if p == en_iyi)
+    g = adaylar[sira % len(adaylar)]
+    secim = sorted(gruplar[g], key=lambda a: (min((x.get("yeni") or 999) for x in aileler[a]),
+                                             -sum(x.get("stok", 0) for x in aileler[a])))[:4]
+    return g, secim
+
+
+def gonderi_aciklama(baslik, modeller, wa):
+    satirlar = [f"{i}) {Hk.ad_goster(u)} · {R.tl(u.get('fiyat', 0))}" for i, u in enumerate(modeller, 1)]
+    return (f"{baslik}: {len(modeller)} model, hepsi kapıda ödemeli 👇\n" + "\n".join(satirlar) +
+            "\n\nHangisi senin tarzın? Numarasını yorumlara yaz, linkini DM'den gönderelim.\n"
+            "Kapıda ödeme · Ücretsiz kargo · Numara olmazsa değişim\n"
+            f"Sipariş için WhatsApp: {wa} · Link profilde\n\n{etiketler(modeller[0])}")
 
 
 def gecmis_oku():
@@ -154,7 +191,8 @@ def gun_uret(hedef, gun, kayit, aileler, tum_aileler_kat, wa, kampanya, sira):
     kanca = kanca_listesi[sira % len(kanca_listesi)].replace("{n}", str(len(us)))
     if "{n}" in kanca_listesi[sira % len(kanca_listesi)] and len(us) < 3:
         kanca = "Yeni sezon geldi"
-    kart = {"gun": on, "ad": Hk.kisa_ad(u), "aciklama": aciklama(us, wa), "link": f"{SITE_URL}/#u-{u.get('id')}", "video": None, "hikaye": []}
+    kart = {"gun": on, "ad": Hk.kisa_ad(u), "aciklama": aciklama(us, wa), "link": f"{SITE_URL}/#u-{u.get('id')}", "video": None, "hikaye": [],
+            "fiyat": u.get("fiyat", 0), "model_adi": Hk.ad_goster(u)}
     # Reels: dikkat çeken formatlar (fiyat tahmini, renk-karakter, anne, POV) her gün sırayla
     if ff:
         import reel_motor as RM
@@ -168,6 +206,10 @@ def gun_uret(hedef, gun, kayit, aileler, tum_aileler_kat, wa, kampanya, sira):
                     tek.append(x)
             ilk = RM.gunluk_video(tek, sira, wa, ig, os.path.join(hedef, f"{on}.mp4"), os.path.join(hedef, f"{on}.jpg"), gun.month)
             kart["video"] = f"{on}.mp4"
+            kart["kapak"] = f"{on}.jpg"
+            parca = muzik.ekle(os.path.join(hedef, f"{on}.mp4"), sira)
+            if parca:
+                kart["muzik"] = parca
             kart["aciklama"] = ilk + "\n\n" + kart["aciklama"]
         except Exception as e:
             print("gunluk: video üretilemedi:", e)
@@ -185,7 +227,7 @@ def gun_uret(hedef, gun, kayit, aileler, tum_aileler_kat, wa, kampanya, sira):
         if tur == 0 and ayni_kat:
             Hk.kaydet_jpg(Hk.anket(u, tum_aileler_kat[ayni_kat[0]][0]), hedef, f"{on}-h2.jpg")
             hk.append({"dosya": f"{on}-h2.jpg", "tur": "Anket", "link": SITE_URL,
-                       "ipucu": "Çıkartma → Anket ekle, ortadaki boşluğa koy, seçenekler A ve B."})
+                       "ipucu": "Elle paylaşırsan: Çıkartma → Anket ekle, seçenekler A ve B."})
         elif tur == 1 and len(us) >= 3:
             Hk.kaydet_jpg(Hk.renk_izgara(us, Hk.kisa_ad(u)), hedef, f"{on}-h2.jpg")
             hk.append({"dosya": f"{on}-h2.jpg", "tur": "Renkler", "link": kart["link"],
@@ -198,7 +240,7 @@ def gun_uret(hedef, gun, kayit, aileler, tum_aileler_kat, wa, kampanya, sira):
         elif ayni_kat:
             Hk.kaydet_jpg(Hk.anket(u, tum_aileler_kat[ayni_kat[0]][0]), hedef, f"{on}-h2.jpg")
             hk.append({"dosya": f"{on}-h2.jpg", "tur": "Anket", "link": SITE_URL,
-                       "ipucu": "Çıkartma → Anket ekle, ortadaki boşluğa koy, seçenekler A ve B."})
+                       "ipucu": "Elle paylaşırsan: Çıkartma → Anket ekle, seçenekler A ve B."})
     except Exception as e:
         print("gunluk: hikâye 2:", e)
     try:
@@ -217,6 +259,22 @@ def gun_uret(hedef, gun, kayit, aileler, tum_aileler_kat, wa, kampanya, sira):
     except Exception as e:
         print("gunluk: hikâye 3:", e)
     kart["hikaye"] = hk
+    gsec = kayit.get("gonderi") or []
+    gruplar = [aileler[a] for a in gsec if a in aileler]
+    if len(gruplar) >= 2:
+        try:
+            baslik = kayit.get("gonderi_baslik") or grup_adi(gruplar[0][0])
+            dosyalar = G.uret(gruplar, baslik, f"{len(gruplar)} model  ·  Kapıda ödeme", wa, hedef, on)
+            if dosyalar:
+                modeller = [g[0] for g in gruplar]
+                kart["gonderi"] = {
+                    "dosyalar": dosyalar,
+                    "aciklama": gonderi_aciklama(baslik, modeller, wa),
+                    "modeller": [{"no": i, "ad": Hk.ad_goster(m), "fiyat": m.get("fiyat", 0),
+                                  "link": f"{SITE_URL}/#u-{m.get('id')}"} for i, m in enumerate(modeller, 1)],
+                }
+        except Exception as e:
+            print("gunluk: gönderi:", e)
     return kart
 
 
@@ -271,6 +329,17 @@ def main():
             gunler[bugun.isoformat()] = {"aile": secim}
             kullanilan.add(secim)
             print("gunluk: bugünün modeli:", secim)
+    bk = gunler.get(bugun.isoformat())
+    if bk is not None and "gonderi" not in bk:
+        kullanilan_g = set(gecmis.get("kullanilan_gonderi", []))
+        sira_g = len([g for g in gunler.values() if g.get("gonderi")])
+        g_ad, g_sec = gonderi_sec(aileler, kullanilan_g, bk.get("aile"), sira_g, bugun.month)
+        if not g_sec:  # hepsi kullanıldıysa gönderi havuzu baştan başlar
+            kullanilan_g = set()
+            g_ad, g_sec = gonderi_sec(aileler, kullanilan_g, bk.get("aile"), sira_g, bugun.month)
+        bk["gonderi"], bk["gonderi_baslik"] = g_sec, g_ad
+        gecmis["kullanilan_gonderi"] = sorted(kullanilan_g | set(g_sec))
+        print("gunluk: bugünün gönderisi:", g_ad, g_sec)
     gecmis["kullanilan"] = sorted(kullanilan)
     # son 7 gün (geçmiş kayıtların hepsi saklanır, sayfada 7 gün)
     kmp = kampanya_bilgisi(bugun)
@@ -285,6 +354,9 @@ def main():
         else:
             print("gunluk:", on, "modeli artık stokta yok, atlandı")
     json.dump(gecmis, open(os.path.join(hedef, "gecmis.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    paket = {"guncelleme": datetime.now(TR).isoformat(timespec="minutes"), "site": SITE_URL, "wa": wa,
+             "gunler": {k["gun"]: k for k in kartlar}}
+    json.dump(paket, open(os.path.join(hedef, "paket.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sayfa_yaz(hedef, kartlar, bugun)
     print(f"gunluk: {len(kartlar)} gün yazıldı")
 
@@ -317,8 +389,15 @@ def sayfa_yaz(hedef, kartlar, bugun):
             f'<button type="button" class="kop" data-l="{e(h["link"])}">Linki kopyala</button>'
             f'<button type="button" class="pay">Paylaştım</button></div></div>'
             for h in k["hikaye"])
+        gn = k.get("gonderi") or {}
+        gon = (f'<div class="it" data-id="{e(k["gun"])}-gonderi"><b class="tt">Gönderi · {len(gn["dosyalar"])} kare</b><span class="tar"></span>'
+               f'<img src="{e(gn["dosyalar"][0])}" loading="lazy" alt="">'
+               f'<textarea readonly rows="5">{e(gn["aciklama"])}</textarea>'
+               '<div class="b">' + "".join(f'<a class="ind" href="{e(d)}" download>{j + 1}. kare</a>' for j, d in enumerate(gn["dosyalar"])) +
+               '<button type="button" class="kop" data-t="1">Açıklamayı kopyala</button>'
+               '<button type="button" class="pay">Paylaştım</button></div></div>') if gn.get("dosyalar") else ""
         bolumler += (f'<details class="gun"{" open" if i == 0 else ""}><summary><span>{gun_adi(k["gun"])}</span><b>{e(k["ad"])}</b><i class="dur"></i></summary>'
-                     f'<div class="g">{vid}{hks}</div></details>')
+                     f'<div class="g">{vid}{gon}{hks}</div></details>')
     sayfa = f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>NOVER · Bugün paylaş</title>
 <style>body{{font-family:system-ui,sans-serif;background:#141210;color:#f3ede5;margin:0 auto;padding:16px;max-width:1100px}}h1{{font-size:24px;margin:4px 0}}
@@ -333,7 +412,7 @@ textarea{{width:100%;box-sizing:border-box;background:#141210;color:#f3ede5;bord
 .ind{{background:#d6b48a;color:#141210}}.kop{{background:#3a342e;color:#f3ede5}}.pay{{grid-column:1/-1;background:#1a9e4b;color:#fff}}.it.ok .pay{{background:#3a342e}}</style></head><body>
 <div class="nv"><a class="on" href="./">Bugün paylaş</a><a href="../reels/">Reels arşivi</a><a href="../hikaye/">Hikâye arşivi</a></div>
 <h1>Bugün paylaş</h1>
-<p>Her sabah yeni bir model otomatik hazırlanır: 1 Reels + 3 hikâye. Daha önce seçilen modeller bir daha gelmez. Reels'i akşam 20.00–22.00 arası, hikâyeleri gün içine yayarak paylaş. Müziği Instagram'dan ekle.</p>
+<p>Her sabah yeni bir model otomatik hazırlanır: 1 Reels + 1 gönderi + 3 hikâye. Daha önce seçilen modeller bir daha gelmez. Instagram otomatik paylaşımı açıksa bunlar kendiliğinden paylaşılır; bu sayfa yedek ve önizleme içindir. Elle paylaşırsan Reels'i akşam 20.00–22.00 arası, hikâyeleri gün içine yayarak paylaş.</p>
 {bolumler or '<p>Henüz hazır içerik yok.</p>'}
 <script>
 const PK='nover_gunluk_v1';let P={{}};try{{P=JSON.parse(localStorage.getItem(PK)||'{{}}')||{{}}}}catch(e){{}}

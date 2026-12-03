@@ -153,3 +153,59 @@ Notlar:
 - Satışlar WhatsApp/Instagram üzerinden, satıcının kapıda ödemeli gönderimiyle yapılır; kart ödemesi (iyzico) kapalı.
 - Kapıda ödeme ek ücreti 150 TL fiyatlara eklenir (`kapida_odeme_ucreti_tl`); kart komisyonu payı kaldırıldı (`odeme_komisyon_yuzde`: 0).
 - Satıcı faturayı müşteri adına keser, kâr her cuma komisyon olarak IBAN'a veya bakiyeye ödenir.
+
+
+## Instagram otomatik paylaşım (Aralık 2026)
+
+Her gün hazırlanan paket (1 Reels + 1 kaydırmalı gönderi + 3 hikâye) Instagram'a **kendiliğinden** paylaşılır,
+yorumlara da otomatik cevap verilir. Ücretsizdir: Instagram'ın resmi API'si ve GitHub Actions kullanılır.
+
+| Saat (İstanbul) | Ne paylaşılır |
+|---|---|
+| 10:00 | Hikâye 1: günün modeli |
+| 12:30 | Gönderi: aynı kategoriden 3-4 model, numaralı |
+| 15:30 | Hikâye 2: A mı B mi / renkler / vitrin |
+| 20:00 | Reels: günün modeli (fon müzikli) |
+| 21:30 | Hikâye 3: kampanya veya bilgi kartı |
+
+Saatler `ayarlar.json` > `instagram_otomatik` > `saatler` içinden değiştirilir. Tamamen durdurmak için `"acik": false`.
+
+**Yorum botu:** "fiyat", "kaç", "link", "numara", "beden", "?" gibi yorumlara DM'den model linki, fiyat ve WhatsApp
+gönderir, yoruma da "DM'den gönderdik" yazar. Gönderide "2" yazana 2 numaralı modelin linki gider. Beğeni yorumlarına
+teşekkür eder. Şikâyet/olumsuz yorumlara **dokunmaz**, onları sen yanıtlarsın.
+
+### Kurulum (bir kerelik, ~20 dakika, bilgisayardan)
+
+1. **Instagram hesabı İşletme hesabı olsun:** Instagram > Ayarlar > Hesap türü ve araçlar > Profesyonel hesaba geç > İşletme.
+2. **Meta geliştirici hesabı:** developers.facebook.com > Facebook hesabınla giriş > geliştirici olarak kaydol (telefon doğrulaması).
+3. **Uygulama oluştur:** Uygulamalarım > Uygulama oluştur > kullanım durumu olarak
+   **"Instagram'da mesajlaşmayı ve içeriği yönet"** (Manage messaging & content on Instagram) > ad: `NOVER Bot` > Oluştur.
+4. Sol menü: **Instagram > Instagram girişi ile API kurulumu** (API setup with Instagram login).
+   - İzinlerde şunlar açık olsun: `instagram_business_basic`, `instagram_business_content_publish`,
+     `instagram_business_manage_comments`, `instagram_business_manage_messages`.
+   - **Erişim belirteçleri oluştur** > **Hesap ekle** > nover.ayakkabi ile giriş yap, izinleri onayla.
+   - **Belirteç oluştur** (Generate token) > çıkan uzun yazıyı kopyala.
+   - Uygulama "Geliştirme" modunda kalabilir; sadece kendi hesabın için uygulama incelemesi gerekmez.
+5. **GitHub > Settings > Secrets and variables > Actions > New repository secret**
+   - Name: `IG_TOKEN`, Secret: kopyaladığın belirteç.
+6. **(Önerilir) Anahtarın kendini yenilemesi için `GH_PAT`:** github.com/settings/personal-access-tokens >
+   **Generate new token** (fine-grained) > Repository access: **Only select repositories > magaza** >
+   Permissions: **Secrets: Read and write** > Generate. Çıkan yazıyı `GH_PAT` adıyla secret olarak ekle.
+   Bu olmadan da çalışır; Instagram yeni bir anahtar verirse Actions kaydında uyarı çıkar, anahtarı elle yenilersin.
+7. **Deneme:** Actions > **Instagram otomatik paylasim** > Run workflow > komut: `kontrol`.
+   Kayıtta hesabın adı ve bugünün planı görünmeli. Sonra komut: `hikaye1` ile bir hikâyeyi hemen paylaştırıp Instagram'dan bak.
+8. **Fon müziği:** `muzik/BENIOKU.md`'deki gibi 8–10 telifsiz parçayı `muzik` klasörüne yükle.
+9. Artık elle paylaşma; aynı içerik iki kez çıkmasın.
+
+### Bilmen gerekenler
+
+- Instagram'ın API ile paylaşma sınırı günde 50-100 gönderidir; burada günde 5 paylaşım yapılır.
+- API ile paylaşılan hikâyelere bağlantı, anket veya geri sayım çıkartması eklenemez. Hikâyelerdeki yazılar buna göre
+  ("Mesajla yaz", "Link profilde").
+- Instagram'ın kendi müzik kütüphanesi API ile eklenemez; müzik videonun içine gömülür (`muzik` klasörü).
+- Bir paylaşım 3 kez başarısız olursa o gün atlanır ve Actions kırmızı olur (GitHub e-posta gönderir).
+- `deneme_reels: true` yapılırsa Reels önce takip etmeyenlere gösterilir, iyi giderse Instagram kendisi herkese açar.
+  Hesap uygun değilse normal Reels paylaşılır.
+- GitHub, 60 gün hiç değişiklik olmayan açık depolarda zamanlanmış işleri durdurabilir. E-posta gelirse Actions'ta
+  iş adına tıklayıp **Enable workflow** demen yeterli.
+- Ne paylaşıldığı ve hangi yoruma cevap verildiği `instagram-kayit` dalındaki `kayit.json`'da durur.
