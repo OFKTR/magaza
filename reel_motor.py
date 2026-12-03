@@ -908,6 +908,8 @@ def sec(ail, v, kullanilan):
     kat = [kat] if isinstance(kat, str) else (kat or [])
     for gevset, tekrar in ((False, False), (True, False), (False, True), (True, True)):
         aday = [(k, us) for k, us in ail.items() if (tekrar or k not in kullanilan) and uygun(us, v.get("cins"), [] if gevset else kat)]
+        if tur in ("vitrin", "koleksiyon") and not kat:  # ayakkabı videolarına tişört/kemer/saat/tabanlık girmesin
+            aday = [a for a in aday if not re.search(r"ti[sş][oö]rt|t-?shirt|kemer|saat|tabanl[iı]k", R.kucuk(a[1][0].get("ad", "") + " " + a[1][0].get("kat", "")))]
         aday.sort(key=lambda kv: (-len(tek_renkler(kv[1])), -sum(x.get("stok", 0) for x in kv[1])))
         if tur in COK_MODEL:
             en_az, en_cok = COK_MODEL[tur]

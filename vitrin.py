@@ -561,8 +561,9 @@ def koleksiyon(us, wa, ig, ay):
     ses = "sunucu_k" if secim[0].get("cins") == "Kadın" else "sunucu_e"
     kis = ay in (10, 11, 12, 1, 2, 3)
     ta = M.tur_adi(secim[0])
-    baslik = ("Kış koleksiyonu" if kis else "Yeni sezon")
-    konusma_a = (f"Kış için {len(secim)} model seçtik." if kis else f"Yeni sezondan {len(secim)} model seçtik.") + " Hepsi kapıda ödemeli, kargosu da bizden."
+    kislik = all(M.tur_adi(u) in ("bot", "çizme") for u in secim)
+    baslik = "Kış koleksiyonu" if (kis and kislik) else "Yeni sezon"
+    konusma_a = (f"Kış için {len(secim)} model seçtik." if (kis and kislik) else f"Yeni sezondan {len(secim)} model seçtik.") + " Hepsi kapıda ödemeli, kargosu da bizden."
     konusma_b = "Sence hangisi? Numarasını yorumlara yaz."
     a1, d1 = konus(konusma_a, ses)
     a2, d2 = konus(konusma_b, ses)
