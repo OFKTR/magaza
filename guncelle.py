@@ -25,13 +25,15 @@ def xml_coz(veri):
         metin = veri.decode("utf-8", "replace") if isinstance(veri, bytes) else veri
         metin = _re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]", "", metin)
         metin = _re.sub(r"&(?!(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);)", "&amp;", metin)
+        metin = _re.sub(r"<\s*br\s*/?\s*>", " ", metin, flags=_re.I)          # CDATA dışı HTML satır sonu
+        metin = _re.sub(r"<(?![A-Za-z_/!?])", "&lt;", metin)                      # metin içindeki "<"
         try:
             return ET.fromstring(metin.encode("utf-8"))
         except ET.ParseError as e2:
             # son çare: bozuk satırdaki ürün bloğunu atla
             print("UYARI: temizlik yetmedi:", e2)
             satirlar = metin.split("\n")
-            for _ in range(20):
+            for _ in range(400):
                 try:
                     return ET.fromstring("\n".join(satirlar).encode("utf-8"))
                 except ET.ParseError as e3:
