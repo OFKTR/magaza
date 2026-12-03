@@ -499,9 +499,19 @@ def main():
         KAYNAK = k
         print(f"{k.get('ad')}: XML indiriliyor...")
         try:
-            veri = xml_oku(url)
-            print(f"{k.get('ad')}: indirildi, {len(veri)//1024} KB")
-            kaynak_oku(xml_coz(veri), urunler, atlanan, ornek_kar, tum_kodlar, kural_ref, gorulen_id)
+            for deneme in range(4):
+                veri = xml_oku(url)
+                print(f"{k.get('ad')}: indirildi, {len(veri)//1024} KB")
+                try:
+                    kok_el = ET.fromstring(veri)
+                    break
+                except ET.ParseError as e:
+                    print(f"UYARI: XML okunamadı ({e}); {deneme + 1}. deneme, yeniden indiriliyor...")
+                    import time as _t
+                    _t.sleep(20 * (deneme + 1))
+            else:
+                kok_el = xml_coz(veri)  # son çare: bozuk karakterleri temizle (kesik dosyada hata verir, site eski haliyle kalır)
+            kaynak_oku(kok_el, urunler, atlanan, ornek_kar, tum_kodlar, kural_ref, gorulen_id)
         except Exception as e:
             if k is (AYAR.get("kaynaklar") or [k])[0]:
                 raise  # ana tedarikçi okunamazsa site eski haliyle kalsın
