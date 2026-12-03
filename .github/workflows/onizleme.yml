@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Gereksinimler
-        run: pip install --quiet pillow edge-tts
+        run: pip install --quiet pillow edge-tts imageio-ffmpeg
       - name: Önizleme üret
         run: python onizleme.py ${{ github.event.inputs.komut }}
       - name: onizleme dalına yükle
