@@ -1,88 +1,99 @@
 {
- "_aciklama": "Reels: seslendirmeli mesajlaşma skeçleri (skec.py). 'tur': skec_anne | skec_baba | skec_kanka | skec_maas | skec_hediye. 'cins': Kadın/Erkek. 'kat': adında/kategorisinde geçecek kelimeler. Ürünler her güncellemede stoktaki fotoğraflı ürünlerden otomatik seçilir. Sıra = paylaşım sırası önerisi.",
+ "_aciklama": "Reels: premium lookbook (vitrin.py: vitrin | koleksiyon) + az sayıda skeç (skec_anne, skec_baba). 'cins': Kadın/Erkek. 'kat': adında/kategorisinde geçecek kelimeler. Ürünler her güncellemede stoktaki fotoğraflı ürünlerden otomatik seçilir.",
  "videolar": [
   {
-   "dosya": "1-anne-kadin-bot",
+   "dosya": "1-vitrin-kadin-bot",
+   "tur": "vitrin",
+   "cins": "Kadın",
+   "kat": [
+    "bot",
+    "çizme"
+   ],
+   "baslik": "Lookbook: kadın bot",
+   "ne": "Satış: özellik + fiyat, güven verir"
+  },
+  {
+   "dosya": "2-vitrin-erkek-bot",
+   "tur": "vitrin",
+   "cins": "Erkek",
+   "kat": [
+    "bot"
+   ],
+   "baslik": "Lookbook: erkek bot",
+   "ne": "Satış"
+  },
+  {
+   "dosya": "3-koleksiyon-kadin-kis",
+   "tur": "koleksiyon",
+   "cins": "Kadın",
+   "kat": [
+    "bot",
+    "çizme"
+   ],
+   "baslik": "Kış koleksiyonu (kadın)",
+   "ne": "Yorum: hangisi senin tarzın?"
+  },
+  {
+   "dosya": "4-vitrin-kadin",
+   "tur": "vitrin",
+   "cins": "Kadın",
+   "baslik": "Lookbook: kadın ayakkabı",
+   "ne": "Satış"
+  },
+  {
+   "dosya": "5-koleksiyon-erkek-kis",
+   "tur": "koleksiyon",
+   "cins": "Erkek",
+   "kat": [
+    "bot"
+   ],
+   "baslik": "Kış koleksiyonu (erkek)",
+   "ne": "Yorum"
+  },
+  {
+   "dosya": "6-vitrin-erkek",
+   "tur": "vitrin",
+   "cins": "Erkek",
+   "baslik": "Lookbook: erkek ayakkabı",
+   "ne": "Satış"
+  },
+  {
+   "dosya": "7-skec-anne",
    "tur": "skec_anne",
    "cins": "Kadın",
    "kat": [
     "bot",
     "çizme"
    ],
-   "baslik": "Annem: o ayakkabıyla çıkma, üşürsün",
-   "ne": "Anneler etiketlenir, paylaşılır"
+   "baslik": "Skeç: Annem 'o ayakkabıyla çıkma'",
+   "ne": "Eğlence + etiket (haftada 1)"
   },
   {
-   "dosya": "2-baba-erkek-bot",
+   "dosya": "8-vitrin-kadin-babet",
+   "tur": "vitrin",
+   "cins": "Kadın",
+   "kat": [
+    "babet"
+   ],
+   "baslik": "Lookbook: babet",
+   "ne": "Satış"
+  },
+  {
+   "dosya": "9-koleksiyon-erkek",
+   "tur": "koleksiyon",
+   "cins": "Erkek",
+   "baslik": "Yeni sezon (erkek)",
+   "ne": "Yorum"
+  },
+  {
+   "dosya": "10-skec-baba",
    "tur": "skec_baba",
    "cins": "Erkek",
    "kat": [
     "bot"
    ],
-   "baslik": "Türk babası ve 15 yıllık botu",
-   "ne": "Babalar etiketlenir"
-  },
-  {
-   "dosya": "3-kanka-kadin",
-   "tur": "skec_kanka",
-   "cins": "Kadın",
-   "baslik": "Bunu nereden aldın? Söylemem!",
-   "ne": "Arkadaş etiketlenir"
-  },
-  {
-   "dosya": "4-hediye-kadin",
-   "tur": "skec_hediye",
-   "cins": "Kadın",
-   "kat": [
-    "bot",
-    "çizme"
-   ],
-   "baslik": "Hediye krizi: bu sene çorap yok",
-   "ne": "Sevgili etiketlenir, Aralık'a uygun"
-  },
-  {
-   "dosya": "5-maas-erkek",
-   "tur": "skec_maas",
-   "cins": "Erkek",
-   "kat": [
-    "bot"
-   ],
-   "baslik": "Maaş günü ben ve cüzdanım",
-   "ne": "Yorum yazdırır"
-  },
-  {
-   "dosya": "6-anne-erkek-bot",
-   "tur": "skec_anne",
-   "cins": "Erkek",
-   "kat": [
-    "bot"
-   ],
-   "baslik": "Annem (oğul versiyonu)",
-   "ne": "Anneler etiketlenir"
-  },
-  {
-   "dosya": "7-kanka-erkek",
-   "tur": "skec_kanka",
-   "cins": "Erkek",
-   "baslik": "Kanka bunu nereden aldın?",
-   "ne": "Arkadaş etiketlenir"
-  },
-  {
-   "dosya": "8-maas-kadin",
-   "tur": "skec_maas",
-   "cins": "Kadın",
-   "baslik": "Maaş günü ben ve cüzdanım (kadın)",
-   "ne": "Yorum yazdırır"
-  },
-  {
-   "dosya": "9-hediye-erkek",
-   "tur": "skec_hediye",
-   "cins": "Erkek",
-   "kat": [
-    "bot"
-   ],
-   "baslik": "Hediye krizi (erkeğe hediye)",
-   "ne": "Sevgili etiketlenir"
+   "baslik": "Skeç: Türk babası ve 15 yıllık botu",
+   "ne": "Eğlence + etiket (haftada 1)"
   }
  ]
 }
