@@ -55,7 +55,7 @@ jobs:
           key: resim-${{ github.run_id }}
           restore-keys: resim-
       - name: Resim donusturucuyu kur
-        run: pip install --quiet pillow
+        run: pip install --quiet pillow edge-tts
       - name: XML'i indir, iyzico linklerini esitle, urunler.json olustur
         env:
           XML_URL: ${{ secrets.XML_URL }}

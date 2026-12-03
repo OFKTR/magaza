@@ -1,112 +1,88 @@
 {
- "_aciklama": "Reels videoları (reel_motor.py v2). 'tur': numara_yaz | fiyat_tahmin | hediye | renk_dort | karakter | son_cift | pov | anne | geri_sayim | birini_sec. 'cins': Kadın/Erkek (boş = hepsi). 'kat': adında/kategorisinde geçecek kelimeler (biri yeter). Ürünler her güncellemede stoktaki fotoğraflı ürünlerden otomatik seçilir. Sıra = paylaşım sırası önerisi.",
+ "_aciklama": "Reels: seslendirmeli mesajlaşma skeçleri (skec.py). 'tur': skec_anne | skec_baba | skec_kanka | skec_maas | skec_hediye. 'cins': Kadın/Erkek. 'kat': adında/kategorisinde geçecek kelimeler. Ürünler her güncellemede stoktaki fotoğraflı ürünlerden otomatik seçilir. Sıra = paylaşım sırası önerisi.",
  "videolar": [
   {
-   "dosya": "1-numaran-kac-kadin-bot",
-   "tur": "numara_yaz",
+   "dosya": "1-anne-kadin-bot",
+   "tur": "skec_anne",
    "cins": "Kadın",
    "kat": [
     "bot",
     "çizme"
    ],
-   "baslik": "Kaç numara giyiyorsun?",
-   "ne": "DM getirir: numarasını yazana stoktakini söyle"
+   "baslik": "Annem: o ayakkabıyla çıkma, üşürsün",
+   "ne": "Anneler etiketlenir, paylaşılır"
   },
   {
-   "dosya": "2-fiyat-tahmin-kadin-bot",
-   "tur": "fiyat_tahmin",
+   "dosya": "2-baba-erkek-bot",
+   "tur": "skec_baba",
+   "cins": "Erkek",
+   "kat": [
+    "bot"
+   ],
+   "baslik": "Türk babası ve 15 yıllık botu",
+   "ne": "Babalar etiketlenir"
+  },
+  {
+   "dosya": "3-kanka-kadin",
+   "tur": "skec_kanka",
+   "cins": "Kadın",
+   "baslik": "Bunu nereden aldın? Söylemem!",
+   "ne": "Arkadaş etiketlenir"
+  },
+  {
+   "dosya": "4-hediye-kadin",
+   "tur": "skec_hediye",
    "cins": "Kadın",
    "kat": [
     "bot",
     "çizme"
    ],
-   "baslik": "Bu bot kaç TL? Tahmin et",
+   "baslik": "Hediye krizi: bu sene çorap yok",
+   "ne": "Sevgili etiketlenir, Aralık'a uygun"
+  },
+  {
+   "dosya": "5-maas-erkek",
+   "tur": "skec_maas",
+   "cins": "Erkek",
+   "kat": [
+    "bot"
+   ],
+   "baslik": "Maaş günü ben ve cüzdanım",
    "ne": "Yorum yazdırır"
   },
   {
-   "dosya": "3-hediye-kaydet",
-   "tur": "hediye",
-   "baslik": "Hediye bulamayanlar kaydetsin",
-   "ne": "Kaydetme getirir (keşfete en çok iten etkileşim)"
-  },
-  {
-   "dosya": "4-birini-al-erkek-bot",
-   "tur": "renk_dort",
+   "dosya": "6-anne-erkek-bot",
+   "tur": "skec_anne",
    "cins": "Erkek",
    "kat": [
     "bot"
    ],
-   "baslik": "Sadece birini alabilirsin 1-2-3-4",
-   "ne": "Yorum + tekrar izlenme"
+   "baslik": "Annem (oğul versiyonu)",
+   "ne": "Anneler etiketlenir"
   },
   {
-   "dosya": "5-renk-karakter-kadin",
-   "tur": "karakter",
+   "dosya": "7-kanka-erkek",
+   "tur": "skec_kanka",
+   "cins": "Erkek",
+   "baslik": "Kanka bunu nereden aldın?",
+   "ne": "Arkadaş etiketlenir"
+  },
+  {
+   "dosya": "8-maas-kadin",
+   "tur": "skec_maas",
    "cins": "Kadın",
-   "baslik": "Rengini seç, karakterini söyleyeyim",
-   "ne": "Komik, etiketlenir, paylaşılır"
-  },
-  {
-   "dosya": "6-son-cift",
-   "tur": "son_cift",
-   "baslik": "Bu renkte son çiftler",
-   "ne": "Aciliyet: hemen satış"
-  },
-  {
-   "dosya": "7-fiyat-tahmin-erkek-bot",
-   "tur": "fiyat_tahmin",
-   "cins": "Erkek",
-   "kat": [
-    "bot"
-   ],
-   "baslik": "Bu bot kaç TL? (erkek)",
+   "baslik": "Maaş günü ben ve cüzdanım (kadın)",
    "ne": "Yorum yazdırır"
   },
   {
-   "dosya": "8-anne-kadin-bot",
-   "tur": "anne",
-   "cins": "Kadın",
-   "kat": [
-    "bot",
-    "çizme"
-   ],
-   "baslik": "Annem vs ben",
-   "ne": "Komik, anneler etiketlenir"
-  },
-  {
-   "dosya": "9-pov-ilk-kar-erkek",
-   "tur": "pov",
+   "dosya": "9-hediye-erkek",
+   "tur": "skec_hediye",
    "cins": "Erkek",
    "kat": [
     "bot"
    ],
-   "baslik": "POV: İlk kar yağdı",
-   "ne": "Hızlı kesit, tekrar izlenme"
-  },
-  {
-   "dosya": "10-geri-sayim-kadin-bot",
-   "tur": "geri_sayim",
-   "cins": "Kadın",
-   "kat": [
-    "bot",
-    "çizme"
-   ],
-   "baslik": "Bu kışın 5 botu",
-   "ne": "Sonuna kadar izletir"
-  },
-  {
-   "dosya": "11-birini-sec-erkek",
-   "tur": "birini_sec",
-   "cins": "Erkek",
-   "baslik": "Sadece birini seçebilirsin",
-   "ne": "Yorumda 1-2-1 toplar"
-  },
-  {
-   "dosya": "12-numaran-kac-erkek",
-   "tur": "numara_yaz",
-   "cins": "Erkek",
-   "baslik": "Kaç numara giyiyorsun? (erkek)",
-   "ne": "DM getirir"
+   "baslik": "Hediye krizi (erkeğe hediye)",
+   "ne": "Sevgili etiketlenir"
   }
  ]
 }

@@ -788,6 +788,8 @@ def f_birini_sec(us, wa, ig, ay):
 FORMAT = {"numara_yaz": f_numara_yaz, "fiyat_tahmin": f_fiyat_tahmin, "hediye": f_hediye, "renk_dort": f_renk_dort,
           "karakter": f_karakter, "son_cift": f_son_cift, "pov": f_pov, "anne": f_anne,
           "geri_sayim": f_geri_sayim, "birini_sec": f_birini_sec}
+for _s in ("anne", "baba", "kanka", "maas", "hediye"):
+    FORMAT["skec_" + _s] = None  # seslendirmeli mesajlaşma skeçleri (skec.py)
 COK_MODEL = {"birini_sec": (4, 6), "geri_sayim": (3, 5), "hediye": (3, 4)}  # en az, en çok model
 TEK_AILE_MIN_RENK = {"renk_dort": 4, "karakter": 3}
 
@@ -845,6 +847,10 @@ def aciklama_yaz(ilk, us, wa, ig):
 
 
 def uret(tur, us, wa, ig, cikti, kapak, ay):
+    if tur.startswith("skec_"):
+        import skec
+        ilk = skec.uret(tur[5:], us, wa, ig, cikti, kapak, ay)
+        return aciklama_yaz(ilk, us, wa, ig)
     sahneler, ilk = FORMAT[tur](us, wa, ig, ay)
     kaydet(sahneler, cikti, kapak)
     return aciklama_yaz(ilk, us, wa, ig)
@@ -915,12 +921,8 @@ GUNLUK_SIRA = ("numara_yaz", "fiyat_tahmin", "renk_dort", "karakter", "son_cift"
 
 
 def gunluk_video(us, sira, wa, ig, cikti, kapak, ay):
-    """Günlük paket: aynı modelin renkleri; format her gün değişir. Açıklamanın ilk satırını döner."""
+    """Günlük paket: seslendirmeli skeç; senaryo her gün değişir. Açıklamanın ilk satırını döner."""
+    import skec
     us = tek_renkler(us) or us
-    n = len(us)
-    turler = [t for t in GUNLUK_SIRA if n >= TEK_AILE_MIN_RENK.get(t, 1)
-              and (t != "son_cift" or min(x.get("stok", 99) for x in us) <= 8)]
-    tur = turler[sira % len(turler)]
-    sahneler, ilk = FORMAT[tur](us, wa, ig, ay)
-    kaydet(sahneler, cikti, kapak)
-    return ilk
+    liste = skec.gunluk_sira(us[0].get("cins"))
+    return skec.uret(liste[sira % len(liste)], us, wa, ig, cikti, kapak, ay)
