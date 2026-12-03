@@ -790,7 +790,8 @@ FORMAT = {"numara_yaz": f_numara_yaz, "fiyat_tahmin": f_fiyat_tahmin, "hediye": 
           "geri_sayim": f_geri_sayim, "birini_sec": f_birini_sec}
 for _s in ("anne", "baba", "kanka", "maas", "hediye"):
     FORMAT["skec_" + _s] = None  # seslendirmeli mesajlaşma skeçleri (skec.py)
-COK_MODEL = {"birini_sec": (4, 6), "geri_sayim": (3, 5), "hediye": (3, 4)}  # en az, en çok model
+FORMAT["vitrin"] = FORMAT["koleksiyon"] = None  # premium lookbook (vitrin.py)
+COK_MODEL = {"koleksiyon": (3, 5), "birini_sec": (4, 6), "geri_sayim": (3, 5), "hediye": (3, 4)}  # en az, en çok model
 TEK_AILE_MIN_RENK = {"renk_dort": 4, "karakter": 3}
 
 
@@ -847,6 +848,10 @@ def aciklama_yaz(ilk, us, wa, ig):
 
 
 def uret(tur, us, wa, ig, cikti, kapak, ay):
+    if tur in ("vitrin", "koleksiyon"):
+        import vitrin
+        ilk = vitrin.uret(tur, us, wa, ig, cikti, kapak, ay)
+        return aciklama_yaz(ilk, us, wa, ig)
     if tur.startswith("skec_"):
         import skec
         ilk = skec.uret(tur[5:], us, wa, ig, cikti, kapak, ay)
@@ -921,8 +926,11 @@ GUNLUK_SIRA = ("numara_yaz", "fiyat_tahmin", "renk_dort", "karakter", "son_cift"
 
 
 def gunluk_video(us, sira, wa, ig, cikti, kapak, ay):
-    """Günlük paket: seslendirmeli skeç; senaryo her gün değişir. Açıklamanın ilk satırını döner."""
-    import skec
+    """Günlük paket: çoğunlukla premium vitrin; her 4. gün bir skeç. Açıklamanın ilk satırını döner."""
     us = tek_renkler(us) or us
-    liste = skec.gunluk_sira(us[0].get("cins"))
-    return skec.uret(liste[sira % len(liste)], us, wa, ig, cikti, kapak, ay)
+    if sira % 4 == 3:
+        import skec
+        sen = "baba" if us[0].get("cins") == "Erkek" and sira % 8 == 7 else "anne"
+        return skec.uret(sen, us, wa, ig, cikti, kapak, ay)
+    import vitrin
+    return vitrin.uret("vitrin", us, wa, ig, cikti, kapak, ay)
