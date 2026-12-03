@@ -13,6 +13,32 @@ Sadece Python'un kendi kütüphanelerini kullanır; kurulacak bir şey yoktur.
 """
 import json, math, os, re, sys, html, urllib.request
 import xml.etree.ElementTree as ET
+import re as _re
+
+
+def xml_coz(veri):
+    """Tedarikçi XML'i bazen geçersiz karakter / kaçışsız & içeriyor: önce normal dene, olmazsa temizleyip dene."""
+    try:
+        return ET.fromstring(veri)
+    except ET.ParseError as e:
+        print("UYARI: XML bozuk, temizlenip tekrar deneniyor:", e)
+        metin = veri.decode("utf-8", "replace") if isinstance(veri, bytes) else veri
+        metin = _re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]", "", metin)
+        metin = _re.sub(r"&(?!(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);)", "&amp;", metin)
+        try:
+            return ET.fromstring(metin.encode("utf-8"))
+        except ET.ParseError as e2:
+            # son çare: bozuk satırdaki ürün bloğunu atla
+            print("UYARI: temizlik yetmedi:", e2)
+            satirlar = metin.split("\n")
+            for _ in range(20):
+                try:
+                    return ET.fromstring("\n".join(satirlar).encode("utf-8"))
+                except ET.ParseError as e3:
+                    sat, sut = e3.position
+                    s_ = satirlar[sat - 1]
+                    satirlar[sat - 1] = s_[:max(0, sut - 1)] + s_[sut:]
+            raise
 from datetime import datetime, timezone, timedelta
 
 KOK = os.path.dirname(os.path.abspath(__file__))
@@ -473,7 +499,7 @@ def main():
         try:
             veri = xml_oku(url)
             print(f"{k.get('ad')}: indirildi, {len(veri)//1024} KB")
-            kaynak_oku(ET.fromstring(veri), urunler, atlanan, ornek_kar, tum_kodlar, kural_ref, gorulen_id)
+            kaynak_oku(xml_coz(veri), urunler, atlanan, ornek_kar, tum_kodlar, kural_ref, gorulen_id)
         except Exception as e:
             if k is (AYAR.get("kaynaklar") or [k])[0]:
                 raise  # ana tedarikçi okunamazsa site eski haliyle kalsın
