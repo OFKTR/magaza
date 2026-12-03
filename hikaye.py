@@ -20,6 +20,12 @@ W, H, KOYU, KREM, VURGU = R.W, R.H, R.KOYU, R.KREM, R.VURGU
 SITE_URL = "https://noverayakkabi.com"
 
 
+def ad_goster(u):
+    """Görsellerde gösterilecek temiz model adı (tek kelimeye düşmez, renk/kod içermez)."""
+    import vitrin as V
+    return V.guzel_ad(u)
+
+
 def tedarikci_kodu_sil(ad):
     """Baştaki CST/GABT/GSST gibi tedarikçi kısaltmalarını siler (LUNA, AMBER gibi model adlarına dokunmaz)."""
     kel = ad.split()
@@ -269,7 +275,7 @@ def anket(u1, u2):
         y = ust if i == 0 else ust + hh + orta
         yuvarlak_yapistir(im, kirp(foto_bul(u), W - 80, hh), 40, y, 26)
         etiket(c, 120, y + 70, "AB"[i], 52, VURGU, KOYU)
-        etiket(c, W // 2, y + hh - 50, f"{kisa_ad(u)} · {R.tl(u.get('fiyat', 0))}", 34, KOYU, KREM)
+        etiket(c, W // 2, y + hh - 50, f"{ad_goster(u)} · {R.tl(u.get('fiyat', 0))}", 34, KOYU, KREM)
     yaz_ortali(c, ust + hh + orta // 2 - 22, "Anketle oyla", R.font("Poppins-Medium.ttf", 40), (120, 112, 104), golge=False)
     return im
 
@@ -365,7 +371,7 @@ def main():
         for us in list(temiz.values())[: oc.get("adet", 12)]:
             u = us[0]
             dosya = f"{gi:02d}-{len(kartlar) + 1:02d}.jpg"
-            if uret(hikaye_gorseli, dosya, foto_bul(u), oc["ad"], kisa_ad(u), len(us), u.get("fiyat", 0), u.get("psf", 0), u, renk_listesi(us)):
+            if uret(hikaye_gorseli, dosya, foto_bul(u), oc["ad"], ad_goster(u), len(us), u.get("fiyat", 0), u.get("psf", 0), u, renk_listesi(us)):
                 kartlar.append(kart(dosya, str(u.get("id")), f"{kisa_ad(u)} · {R.tl(u.get('fiyat', 0))}", f"{SITE_URL}/#u-{u.get('id')}"))
         kp = f"kapak-{gi:02d}.jpg"
         kaydet_jpg(kapak(oc.get("kapak", oc["ad"]).upper(), oc.get("alt", "")), hedef, kp)

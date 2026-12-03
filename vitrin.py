@@ -224,7 +224,7 @@ def ozellikler(u, en_cok=3):
         if "malzeme" in kk or kk in ("materyal", "malzeme"):
             out.append(v2)
         elif "astar" in kk:
-            out.append(f"{v2} iç astar")
+            out.append(v2[:1].upper() + M.tr_kucuk(v2[1:]) if "astar" in R.kucuk(v2) else f"{v2} iç astar")
         elif "topuk" in kk:
             out.append(f"{M.tr_kucuk(v2)} topuk")
         elif "taban" in kk:
@@ -240,8 +240,22 @@ def ozellikler(u, en_cok=3):
     return temiz[:en_cok]
 
 
+def _ad_temizle(ad, u):
+    renk_k = {R.kucuk(w) for w in re.split(r"[\s/]+", (R.renk_adi(u) or "") + " " + (u.get("renk") or "")) if len(w) > 2}
+    renkler = renk_k | set(RENK_KOD)
+    kel = [w for w in ad.split() if not all(R.kucuk(p) in renkler for p in re.split(r"[/\-]", w) if p)]
+    return " ".join(kel).strip(" /-·,")
+
+
 def guzel_ad(u):
     """Ekranda ve seslendirmede kullanılacak okunur model adı."""
+    ad = _ad_temizle(_guzel_ad(u), u) or _guzel_ad(u)
+    if len(ad.split()) < 2 and u.get("cins"):
+        ad = f"{u['cins']} {ad}"
+    return ad
+
+
+def _guzel_ad(u):
     k = Hk.tedarikci_kodu_sil(Hk.kisa_ad(u)).strip()
     if len(k) >= 12 and len(k.split()) >= 2:
         return k

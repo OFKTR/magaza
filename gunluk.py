@@ -174,7 +174,7 @@ def gun_uret(hedef, gun, kayit, aileler, tum_aileler_kat, wa, kampanya, sira):
     # Hikâyeler
     hk = []
     try:
-        Hk.kaydet_jpg(Hk.hikaye_gorseli(Hk.foto_bul(u), "Günün modeli", Hk.kisa_ad(u), len(us), u.get("fiyat", 0), u.get("psf", 0), u, Hk.renk_listesi(us)), hedef, f"{on}-h1.jpg")
+        Hk.kaydet_jpg(Hk.hikaye_gorseli(Hk.foto_bul(u), "Günün modeli", Hk.ad_goster(u), len(us), u.get("fiyat", 0), u.get("psf", 0), u, Hk.renk_listesi(us)), hedef, f"{on}-h1.jpg")
         hk.append({"dosya": f"{on}-h1.jpg", "tur": "Ürün", "link": kart["link"],
                    "ipucu": "Bağlantı çıkartması ekle, linki yapıştır."})
     except Exception as e:
