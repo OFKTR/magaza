@@ -928,7 +928,8 @@ GUNLUK_SIRA = ("numara_yaz", "fiyat_tahmin", "renk_dort", "karakter", "son_cift"
 def gunluk_video(us, sira, wa, ig, cikti, kapak, ay):
     """Günlük paket: çoğunlukla premium vitrin; her 4. gün bir skeç. Açıklamanın ilk satırını döner."""
     us = tek_renkler(us) or us
-    if sira % 4 == 3:
+    import vitrin as _v
+    if sira % 4 == 3 and not _v.SESSIZ:
         import skec
         sen = "baba" if us[0].get("cins") == "Erkek" and sira % 8 == 7 else "anne"
         return skec.uret(sen, us, wa, ig, cikti, kapak, ay)

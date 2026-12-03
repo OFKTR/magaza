@@ -11,6 +11,7 @@
   "instagram": "nover.ayakkabi",
   "seslendirme": {
     "_not": "saglayici: edge (ücretsiz) | elevenlabs (GitHub'a ELEVENLABS_API_KEY secret'ı eklenince). edge_kadin/edge_erkek: Microsoft ses adı. eleven_sesler: ElevenLabs ses kimlikleri (kadin, erkek; istersen anne, baba gibi karakterler).",
+    "kapali": true,
     "saglayici": "edge",
     "edge_kadin": "tr-TR-EmelNeural",
     "edge_erkek": "tr-TR-AhmetNeural",

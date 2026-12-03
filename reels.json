@@ -1,5 +1,5 @@
 {
- "_aciklama": "Reels: premium lookbook (vitrin.py: vitrin | koleksiyon) + az sayıda skeç (skec_anne, skec_baba). 'cins': Kadın/Erkek. 'kat': adında/kategorisinde geçecek kelimeler. Ürünler her güncellemede stoktaki fotoğraflı ürünlerden otomatik seçilir.",
+ "_aciklama": "Reels: sessiz premium lookbook (vitrin.py: vitrin | koleksiyon). Müzik Instagram'dan eklenir. 'cins': Kadın/Erkek. 'kat': adında/kategorisinde geçecek kelimeler.",
  "videolar": [
   {
    "dosya": "1-vitrin-kadin-bot",
@@ -58,15 +58,15 @@
    "ne": "Satış"
   },
   {
-   "dosya": "7-skec-anne",
-   "tur": "skec_anne",
+   "dosya": "7-vitrin-kadin-spor",
+   "tur": "vitrin",
    "cins": "Kadın",
    "kat": [
-    "bot",
-    "çizme"
+    "sneaker",
+    "spor"
    ],
-   "baslik": "Skeç: Annem 'o ayakkabıyla çıkma'",
-   "ne": "Eğlence + etiket (haftada 1)"
+   "baslik": "Lookbook: kadın sneaker",
+   "ne": "Satış"
   },
   {
    "dosya": "8-vitrin-kadin-babet",
@@ -86,14 +86,14 @@
    "ne": "Yorum"
   },
   {
-   "dosya": "10-skec-baba",
-   "tur": "skec_baba",
+   "dosya": "10-vitrin-erkek-loafer",
+   "tur": "vitrin",
    "cins": "Erkek",
    "kat": [
-    "bot"
+    "loafer"
    ],
-   "baslik": "Skeç: Türk babası ve 15 yıllık botu",
-   "ne": "Eğlence + etiket (haftada 1)"
+   "baslik": "Lookbook: erkek loafer",
+   "ne": "Satış"
   }
  ]
 }

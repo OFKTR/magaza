@@ -20,6 +20,13 @@ W, H, FPS = M.W, M.H, 30
 BEYAZ, KOYU = (255, 255, 255), (18, 16, 14)
 ALTIN = (222, 196, 156)
 
+SESSIZ = bool(S.SES_AYAR.get("kapali"))  # ayarlar.json > seslendirme > kapali: true -> video sessiz, müzik Instagram'dan
+
+
+def konus(metin, ses):
+    return (None, 0.0) if SESSIZ else S.konus(metin, ses)
+
+
 S.SESLER.setdefault("sunucu_k", ("tr-TR-EmelNeural", "+0%", "+0Hz"))
 S.SESLER.setdefault("sunucu_e", ("tr-TR-AhmetNeural", "+0%", "-2Hz"))
 
@@ -392,11 +399,11 @@ def vitrin(us, wa, ig, ay):
     konusma_a = f"{soz_giris(u, ay)} Bu, {ad}. {oz_cumle} " + (f"{renk_n} farklı rengi var." if renk_n > 1 else "")
     fiyat = min(x.get("fiyat", 0) for x in us)
     konusma_b = f"Fiyatı {int(fiyat)} lira. Kapıda ödüyorsun, kargo da bizden."
-    a1, d1 = S.konus(konusma_a, ses)
-    a2, d2 = S.konus(konusma_b, ses)
+    a1, d1 = konus(konusma_a, ses)
+    a2, d2 = konus(konusma_b, ses)
 
     plan = [(p, None) for p in ana] + [(p, x) for x, p in diger]
-    foto_sure = max(7.0, d1 + 1.4)
+    foto_sure = max(8.5 if SESSIZ else 7.0, d1 + 1.4)
     n = min(len(plan), max(4, int(foto_sure / 1.0)))
     plan = plan[:n]
     her = foto_sure / len(plan)
@@ -442,8 +449,8 @@ def koleksiyon(us, wa, ig, ay):
     baslik = ("Kış koleksiyonu" if kis else "Yeni sezon")
     konusma_a = (f"Kış için {len(secim)} model seçtik." if kis else f"Yeni sezondan {len(secim)} model seçtik.") + " Hepsi kapıda ödemeli, kargosu da bizden."
     konusma_b = "Sence hangisi? Numarasını yorumlara yaz."
-    a1, d1 = S.konus(konusma_a, ses)
-    a2, d2 = S.konus(konusma_b, ses)
+    a1, d1 = konus(konusma_a, ses)
+    a2, d2 = konus(konusma_b, ses)
     sahneler = []
     b_im = yazi(baslik, 100)
     alt_im = yazi(f"{len(secim)} model · Kapıda ödeme", 48, (240, 234, 224), kalin=False)
