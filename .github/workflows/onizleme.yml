@@ -1,0 +1,37 @@
+name: Onizleme (gercek urunlerle video karesi)
+
+on:
+  workflow_dispatch:
+    inputs:
+      komut:
+        description: "onizleme.py argümanları (ör. tablo | video vitrin)"
+        required: true
+        default: "tablo"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: onizleme
+  cancel-in-progress: true
+
+jobs:
+  onizle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gereksinimler
+        run: pip install --quiet pillow edge-tts
+      - name: Önizleme üret
+        run: python onizleme.py ${{ github.event.inputs.komut }}
+      - name: onizleme dalına yükle
+        run: |
+          cd onizleme_cikti
+          git init -q -b onizleme
+          git -c user.name="OFKTR" -c user.email="OFKTR@users.noreply.github.com" add -A
+          git -c user.name="OFKTR" -c user.email="OFKTR@users.noreply.github.com" commit -q -m "onizleme"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" onizleme
