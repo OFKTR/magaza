@@ -101,7 +101,32 @@ def sesler():
             print("HATA", v, e)
 
 
+def gorseller():
+    """hikaye.py ve gunluk.py'yi canlı veriyle çalıştır, çıkan görselleri tablolara diz."""
+    import glob
+    import subprocess
+    for betik in ("hikaye.py", "gunluk.py"):
+        subprocess.run([sys.executable, betik], cwd=KOK, timeout=1200)
+    for klasor in ("hikaye", "gunluk"):
+        dosyalar = sorted(glob.glob(os.path.join(KOK, "site", klasor, "*.jpg")))[:40]
+        if not dosyalar:
+            continue
+        tw, th = 216, 384
+        n = len(dosyalar)
+        kol = 8
+        im = Image.new("RGB", (kol * tw, ((n + kol - 1) // kol) * th), "white")
+        for i, f in enumerate(dosyalar):
+            t = Image.open(f).convert("RGB")
+            t.thumbnail((tw, th))
+            im.paste(t, ((i % kol) * tw, (i // kol) * th))
+        im.save(os.path.join(CIKTI, f"{klasor}.jpg"), quality=82)
+        open(os.path.join(CIKTI, f"{klasor}.txt"), "w").write("\n".join(os.path.basename(f) for f in dosyalar))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "gorseller":
+        gorseller()
+        sys.exit(0)
     if sys.argv[1] == "sesler":
         sesler()
         sys.exit(0)
