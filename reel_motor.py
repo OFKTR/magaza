@@ -835,16 +835,24 @@ ETIKET = {
 
 
 def aciklama_yaz(ilk, us, wa, ig):
+    """Profesyonel Instagram açıklaması: ilk satır kanca, sonra ürün + özellik, net çağrı, az ama yerinde etiket."""
     u = us[0]
+    try:
+        import vitrin as V
+        ad = V.guzel_ad(u) if len({Hk.aile(x) for x in us}) == 1 else "Videodaki modeller"
+        oz = V.ozellikler(u) if len({Hk.aile(x) for x in us}) == 1 else []
+    except Exception:
+        ad, oz = Hk.kisa_ad(u), []
     fiyatlar = [x.get("fiyat", 0) for x in us if x.get("fiyat")]
     f = min(fiyatlar) if fiyatlar else 0
     fy = R.tl(f) + ("'den başlayan fiyatlarla" if len(set(fiyatlar)) > 1 else "")
-    ad = Hk.kisa_ad(u) if len({Hk.aile(x) for x in us}) == 1 else "Videodaki modeller"
     cins = u.get("cins") or ("Kadın" if "kadın" in R.kucuk(u.get("ad", "")) else "Erkek")
-    et = ETIKET.get((cins, "bot" if tur_adi(u) == "bot" else ""), "")
-    return (f"{ilk}\n\n{ad} · {fy}\n✅ Kapıda ödeme ✅ Ücretsiz kargo ✅ Numara olmazsa değişim\n"
-            f"📲 Sipariş: WhatsApp {wa} — mesaja \"REELS\" yaz, numaranı birlikte seçelim.\n"
-            f"🔗 Link profilde{(' · Takip et @' + ig) if ig else ''}\n\n#nover {et} #kapıdaödeme #ücretsizkargo #reels #keşfet")
+    ta = tur_adi(u)
+    etiket = {"bot": "bot", "çizme": "çizme", "babet": "babet", "loafer": "loafer", "sneaker": "sneaker"}.get(ta, "ayakkabı")
+    et = f"#nover #{R.kucuk(cins).replace('ı', 'ı')}{etiket} #{etiket}modelleri #kombin"
+    satir = [ilk, "", f"{ad}" + (f" — {', '.join(oz)}" if oz else ""), f"{fy} · Kapıda ödeme · Ücretsiz kargo · Kolay değişim", "",
+             f"Sipariş: profildeki link ya da WhatsApp {wa}", "Beğendiysen kaydet, sonra bakarsın.", "", et]
+    return "\n".join(satir)
 
 
 def uret(tur, us, wa, ig, cikti, kapak, ay):

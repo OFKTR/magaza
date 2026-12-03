@@ -76,6 +76,10 @@ def kamera(yol, p, yon):
         k = 1 + (BUYUK - 1) * q            # 1 -> BUYUK
         cw, ch = bw / k, bh / k
         cx, cy = bw / 2, bh / 2 + (bh - ch) * 0.15
+    elif yon == 4:  # yakın plan detay: ayakkabının olduğu alt-orta bölgeye 1.7x yakınlaş, yavaşça daha da yaklaş
+        k = 1.7 + 0.15 * p
+        cw, ch = bw / k, bh / k
+        cx, cy = bw / 2, min(bh - ch / 2, bh * 0.66)
     else:
         k = 1 + (BUYUK - 1) * 0.6
         cw, ch = bw / k, bh / k
@@ -238,14 +242,14 @@ def ozellikler(u, en_cok=3):
 
 def guzel_ad(u):
     """Ekranda ve seslendirmede kullanılacak okunur model adı."""
-    k = re.sub(r"^(?:[A-ZÇĞİÖŞÜ]{2,4}\s+)+", "", Hk.kisa_ad(u)).strip()
+    k = Hk.tedarikci_kodu_sil(Hk.kisa_ad(u)).strip()
     if len(k) >= 12 and len(k.split()) >= 2:
         return k
     ad = re.sub(r"^\s*[A-Za-z0-9]{3,}[A-Za-z0-9\-]*\s*-\s*", "", u.get("ad", ""))
     if " - " in ad:
         ad = ad.rsplit(" - ", 1)[0]
     renk_k = {R.kucuk(w) for w in re.split(r"[\s/]+", R.renk_adi(u) or "") if len(w) > 2}
-    kel = [w for w in ad.split() if not re.fullmatch(r"[A-ZÇĞİÖŞÜ]{2,4}", w) and R.kucuk(w) not in renk_k]
+    kel = [w for w in Hk.tedarikci_kodu_sil(ad).split() if R.kucuk(w) not in renk_k]
     ad = " ".join(kel)
     ad = M.tr_baslik(ad) if ad.isupper() else ad
     s = ""
@@ -271,6 +275,89 @@ def kanca(u, ay):
     if ta == "terlik":
         return "Evde de şık"
     return "Yeni sezon"
+
+
+def kanca2(u, ay, oz, fiyat, renk_n):
+    """İlk saniyenin büyük yazısı + alt satırı. Modelden modele değişir (tekrar etmesin)."""
+    ta = M.tur_adi(u)
+    ad_tur = {"ayakkabı": "ayakkabı", "sneaker": "sneaker", "loafer": "loafer"}.get(ta, ta)
+    malzeme = next((x for x in oz if any(k in R.kucuk(x) for k in ("deri", "süet", "suet", "triko", "kumaş"))), "")
+    sec = sum(map(ord, u.get("model", u.get("id", "")))) % 3
+    tl = R.tl(fiyat)
+    if sec == 0 and malzeme:
+        return f"{tl}'ye {M.tr_kucuk(malzeme)} {ad_tur}", "Kapıda ödeme · Ücretsiz kargo"
+    if sec == 1 and renk_n >= 3:
+        return f"{renk_n} renk, tek model", "Hangisi senin? Yorumlara yaz"
+    if any("ortopedi" in R.kucuk(x) for x in oz):
+        return f"Ortopedik tabanlı {ad_tur}", f"{tl} · Kapıda ödeme"
+    return kanca(u, ay), f"{tl} · Kapıda ödeme · Ücretsiz kargo"
+
+
+def renk_izgara_sahne(us, baslik):
+    """Renk seçenekleri 2x2 ızgara (bulanık zemin)."""
+    secim = [(x, fotolar(x, 1)) for x in us[:4]]
+    secim = [(x, f[0]) for x, f in secim if f]
+    bg = kaplama(secim[0][1]).resize((W // 8, H // 8)).filter(ImageFilter.GaussianBlur(4)).resize((W, H), Image.BILINEAR)
+    bg = Image.blend(bg, Image.new("RGB", (W, H), KOYU), 0.6)
+    b_im = yazi(baslik, 84)
+    hw, hh, gap = 440, 560, 30
+    hucre = []
+    for i, (x, p) in enumerate(secim):
+        big = kaplama(p)
+        t = big.resize((hw, hh), Image.LANCZOS, box=(big.width * 0.1, big.height * 0.22, big.width * 0.9, big.height * 0.98))
+        m = Image.new("L", (hw, hh), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, hw - 1, hh - 1), 28, fill=255)
+        kart = Image.new("RGBA", (hw, hh), (0, 0, 0, 0))
+        kart.paste(t, (0, 0), m)
+        et = M.rozet(M.renk_yaz(x) or "", 40, KOYU, ALTIN, pad=(24, 8))
+        kart.alpha_composite(et, ((hw - et.width) // 2, hh - et.height - 22))
+        r, k = divmod(i, 2)
+        n_sat = 2 if len(secim) > 2 else 1
+        cx = W / 2 + (k - 0.5) * (hw + gap) if len(secim) > 1 else W / 2
+        cy = 960 + (r - (n_sat - 1) / 2) * (hh + gap)
+        hucre.append((kart, cx, cy))
+
+    def f(t, d):
+        z = bg.copy()
+        belir(z, b_im, W / 2, 330, t)
+        for i, (kart, cx, cy) in enumerate(hucre):
+            belir(z, kart, cx, cy, t - 0.1 - i * 0.08, 0.35, 50)
+        lg = logo()
+        z.paste(lg, (W // 2 - lg.width // 2, 205 - lg.height // 2), lg)
+        return z
+    return f
+
+
+def ikon(tur, boy=84, renk=(226, 200, 160)):
+    im = Image.new("RGBA", (boy, boy), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    w = max(3, boy // 18)
+    if tur == "kargo":
+        d.rectangle((boy * .06, boy * .28, boy * .62, boy * .68), outline=renk, width=w)
+        d.polygon([(boy * .62, boy * .40), (boy * .82, boy * .40), (boy * .94, boy * .54), (boy * .94, boy * .68), (boy * .62, boy * .68)], outline=renk, width=w)
+        for x in (.24, .78):
+            d.ellipse((boy * x - boy * .09, boy * .64, boy * x + boy * .09, boy * .82), fill=KOYU, outline=renk, width=w)
+    elif tur == "nakit":
+        d.rounded_rectangle((boy * .06, boy * .26, boy * .94, boy * .74), boy * .08, outline=renk, width=w)
+        d.ellipse((boy * .38, boy * .38, boy * .62, boy * .62), outline=renk, width=w)
+    else:  # değişim: iki ok
+        d.arc((boy * .14, boy * .14, boy * .86, boy * .86), 200, 340, fill=renk, width=w)
+        d.arc((boy * .14, boy * .14, boy * .86, boy * .86), 20, 160, fill=renk, width=w)
+        d.polygon([(boy * .80, boy * .16), (boy * .90, boy * .38), (boy * .68, boy * .34)], fill=renk)
+        d.polygon([(boy * .20, boy * .84), (boy * .10, boy * .62), (boy * .32, boy * .66)], fill=renk)
+    return im
+
+
+def guven_satiri():
+    parcalar = [("nakit", "Kapıda ödeme"), ("kargo", "Ücretsiz kargo"), ("degisim", "Kolay değişim")]
+    kw = 300
+    im = Image.new("RGBA", (kw * 3, 170), (0, 0, 0, 0))
+    for i, (t, ad) in enumerate(parcalar):
+        ik = ikon(t)
+        im.alpha_composite(ik, (i * kw + (kw - ik.width) // 2, 0))
+        y = yazi(ad, 36, (240, 234, 224), kalin=False, golge=False)
+        im.alpha_composite(y, (i * kw + (kw - y.width) // 2, 80))
+    return im
 
 
 RENK_KOD = {"siyah": (20, 20, 20), "beyaz": (245, 245, 245), "taba": (165, 98, 48), "kahve": (100, 62, 38), "bej": (214, 192, 160),
@@ -328,10 +415,12 @@ def son_kart(bg_yol, ust, ad, alt, fiyat_yazi, us, wa, ig, kucukler=None):
     y += 20
     parcalar.append((yazi(fiyat_yazi, 124, BEYAZ, golge=False), y + 50)); y += 190
     cizgi = Image.new("RGBA", (420, 3), ALTIN + (255,))
-    parcalar.append((cizgi, y)); y += 50
+    parcalar.append((cizgi, y)); y += 40
     for s in alt:
-        parcalar.append((yazi(s, 48, (236, 230, 220), kalin=False, golge=False), y)); y += 74
-    y += 30
+        if re.match(r"Numara \d", s):
+            parcalar.append((yazi(s, 46, (236, 230, 220), kalin=False, golge=False), y + 10)); y += 80
+    gs = guven_satiri()
+    parcalar.append((gs, y + gs.height / 2)); y += gs.height + 40
     pill = M.rozet("WhatsApp " + wa, 52, KOYU, ALTIN, pad=(38, 16))
     parcalar.append((pill, y + 20)); y += 110
     if ig:
@@ -345,10 +434,23 @@ def son_kart(bg_yol, ust, ad, alt, fiyat_yazi, us, wa, ig, kucukler=None):
     return f
 
 
-def foto_sahnesi(yol, yon, katmanlar):
+_LOGO = None
+
+
+def logo():
+    global _LOGO
+    if _LOGO is None:
+        _LOGO = yazi("NOVER", 34, (240, 226, 200), harf=14, golge=True)
+    return _LOGO
+
+
+def foto_sahnesi(yol, yon, katmanlar, logo_goster=True):
     """katmanlar: [(rgba, cx, cy, baslangic, bitis)] - zaman sahnenin kendi zamanı."""
     def f(t, d):
         z = karart(kamera(yol, min(1.0, t / max(d, 0.01)), yon))
+        if logo_goster:
+            lg = logo()
+            z.paste(lg, (W // 2 - lg.width // 2, 205 - lg.height // 2), lg)
         for im, cx, cy, b, s in katmanlar:
             if s is None:
                 belir(z, im, cx, cy, t - b)
@@ -402,20 +504,30 @@ def vitrin(us, wa, ig, ay):
     a1, d1 = konus(konusma_a, ses)
     a2, d2 = konus(konusma_b, ses)
 
-    plan = [(p, None) for p in ana] + [(p, x) for x, p in diger]
-    foto_sure = max(8.5 if SESSIZ else 7.0, d1 + 1.4)
-    n = min(len(plan), max(4, int(foto_sure / 1.0)))
-    plan = plan[:n]
-    her = foto_sure / len(plan)
-    k_im = yazi(kanca(u, ay), 104)
-    ad_im = yazi(ad, 58, (244, 238, 228), kalin=False)
+    # çekim planı: ilk foto, 2. foto, yakın plan detay, diğer açılar, (renk ızgarası), diğer renkler; her kesme 1 sn (müziğe oturur)
+    plan = []
+    for i, p in enumerate(ana[:5]):
+        plan.append((p, None, i % 4 if i else 0))
+        if i == 1:
+            plan.append((p, None, 4))
+    if len(ana) > 2:
+        plan.append((ana[2], None, 4))
+    plan += [(p, x, 2 + len(plan) % 2) for x, p in diger[:3]]
+    plan = plan[:9]
+    her = 1.0
+    foto_sure = her * len(plan)
+    k1, k2 = kanca2(u, ay, oz, min(x.get("fiyat", 0) for x in us), renk_n)
+    k_im = yazi(k1, 100, gen=W - 160)
+    ad_im = yazi(k2, 50, (244, 238, 228), kalin=False)
     oz_im = [yazi(x, 58) for x in oz]
     sahneler, t0 = [], 0.0
     oz_bas = 2.0
-    for i, (p, renkli) in enumerate(plan):
+    for i, (p, renkli, yon) in enumerate(plan):
         kat = []
         if i == 0:
-            kat += [(k_im, W / 2, 560, 0.15, 2.0 if len(plan) > 1 else None), (ad_im, W / 2, 680, 0.45, 2.0)]
+            kat += [(k_im, W / 2, 520, 0.1, 1.85 if len(plan) > 1 else None), (ad_im, W / 2, 520 + k_im.height / 2 + 40, 0.35, 1.85)]
+        if i == 2:
+            kat.append((yazi(ad, 64), W / 2, 520, 0.1, her - 0.2))
         # özellikler alt üçte birde, sırayla
         for j, im in enumerate(oz_im):
             b = oz_bas + j * 1.6 - t0
@@ -424,8 +536,11 @@ def vitrin(us, wa, ig, ay):
                 kat.append((im, W / 2, 1380, b, s))
         if renkli is not None:
             kat.append((M.rozet(M.renk_yaz(renkli), 46, KOYU, ALTIN, pad=(28, 10)), W / 2, 1520, 0.1, her + 1))
-        sahneler.append((her, foto_sahnesi(p, i % 4, kat)))
-        t0 += her
+        sahneler.append((her * (2 if i == 0 else 1), foto_sahnesi(p, yon, kat)))
+        t0 += her * (2 if i == 0 else 1)
+        if renk_n >= 3 and i == len(plan) - len(diger[:3]) - 1:
+            sahneler.append((1.6, renk_izgara_sahne(us, f"{renk_n} renk seçeneği")))
+            t0 += 1.6
     alt = ["Kapıda ödeme · Ücretsiz kargo", "Numara olmazsa değişim"]
     if bedenler:
         alt.insert(0, f"Numara {bedenler[0]}–{bedenler[-1]}" if len(bedenler) > 1 else f"Numara {bedenler[0]}")
@@ -437,7 +552,7 @@ def vitrin(us, wa, ig, ay):
         sesler.append((0.5, a1))
     if a2 is not None:
         sesler.append((foto_sure + 0.45, a2))
-    ilk = f"{kanca(u, ay)} ✨ {ad}" + (" — " + ", ".join(oz) if oz else "") + ". Hangi rengi seçerdin? Yorumlara yaz 👇"
+    ilk = f"{k1} ✨ " + ("Hangi rengi seçerdin? Yorumlara yaz 👇" if renk_n > 1 else "Beğendiysen kaydet 👇")
     return ciz, toplam, sesler, ilk
 
 
@@ -465,7 +580,7 @@ def koleksiyon(us, wa, ig, ay):
                 kat += [(b_im, W / 2, 560, 0.15, 1.9), (alt_im, W / 2, 680, 0.4, 1.9)]
             if k == len(fs) - 1 or len(fs) == 1:
                 kat += [(ad_im, W / 2, 1330, 0.1, None), (fy_im, W / 2, 1450, 0.25, None)]
-            sahneler.append((2.2 if (i == 0 and k == 0) else 1.15, foto_sahnesi(p, (i + k) % 4, kat)))
+            sahneler.append((2.0 if (i == 0 and k == 0) else 1.0, foto_sahnesi(p, (i + k) % 4 if k == 0 else 4, kat)))
     son_d = max(3.4, d2 + 1.0)
     kk = [fotolar(u, 1)[0] for u in secim[:4]]
     sahneler.append((son_d, son_kart(kk[0], baslik, "Hangisi senin tarzın?", ["Kapıda ödeme · Ücretsiz kargo", "Numara olmazsa değişim"],

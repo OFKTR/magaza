@@ -20,9 +20,18 @@ W, H, KOYU, KREM, VURGU = R.W, R.H, R.KOYU, R.KREM, R.VURGU
 SITE_URL = "https://noverayakkabi.com"
 
 
+def tedarikci_kodu_sil(ad):
+    """Baştaki CST/GABT/GSST gibi tedarikçi kısaltmalarını siler (LUNA, AMBER gibi model adlarına dokunmaz)."""
+    kel = ad.split()
+    while len(kel) > 1 and re.fullmatch(r"[A-ZÇĞİÖŞÜ]{2,4}", kel[0]) and sum(c in "AEIİOÖUÜ" for c in kel[0]) <= 1:
+        kel.pop(0)
+    return " ".join(kel)
+
+
 def kisa_ad(u):
     ad = u.get("ad", "")
     ad = re.sub(r"^\s*[A-Z0-9]{3,}[A-Z0-9\-]*\s*-\s*", "", ad)  # baştaki ürün kodu
+    ad = tedarikci_kodu_sil(ad)
     if " - " in ad:
         ad = ad.rsplit(" - ", 1)[0]  # sondaki renk
     if not ad.isupper():  # sondaki tedarikçi kısaltması (CKT, KRT...); tamamı büyük harfli adlarda BOT gibi kelimeleri silmesin
@@ -50,45 +59,68 @@ def yaz_ortali(c, y, metin, f, renk, golge=True):
     c.text((W // 2, y), metin, font=f, fill=renk, anchor="mt")
 
 
-def hikaye_gorseli(foto, ust, ad, renk_sayisi, fiyat, eski):
-    im = Image.open(foto).convert("RGB")
-    olc = max(W / im.width, H / im.height)
-    im = im.resize((int(im.width * olc) + 1, int(im.height * olc) + 1), Image.LANCZOS)
-    x0, y0 = (im.width - W) // 2, (im.height - H) // 2
-    bg = im.crop((x0, y0, x0 + W, y0 + H))
-    gol = Image.new("L", (1, H))
-    for y in range(H):
-        gol.putpixel((0, y), int(220 * max(0.0, 1 - y / 860) ** 1.4))
-    bg = Image.composite(Image.new("RGB", (W, H), KOYU), bg, gol.resize((W, H)))
+def hikaye_gorseli(foto, ust, ad, renk_sayisi, fiyat, eski, u=None, renkler=None):
+    """Premium ürün hikâyesi: fotoğraf tam ekran, üstte sade bilgi bloğu, ayakkabının olduğu alt kısım temiz."""
+    import vitrin as V
+    from PIL import ImageFilter
+    bg = V.kaplama(foto).resize((W, H), Image.LANCZOS, box=(V.kaplama(foto).width * 0.07, V.kaplama(foto).height * 0.07,
+                                                            V.kaplama(foto).width * 0.93, V.kaplama(foto).height * 0.93))
+    bg.paste((12, 11, 10), (0, 0), V.gradyan(True, 1000, 235))
+    bg.paste((0, 0, 0), (0, H - 420), V.gradyan(False, 420, 120))
     c = ImageDraw.Draw(bg)
-    c.text((60, 150), "NOVER", font=R.font("Poppins-Bold.ttf", 44), fill=VURGU, anchor="lm")
-    c.text((W - 60, 150), ust, font=R.font("Poppins-Medium.ttf", 40), fill=KREM, anchor="rm")
-    fb = R.font("Poppins-Bold.ttf", 70)
-    yy = 240
-    for s in R.satir_bol(c, ad, fb, W - 140)[:2]:
-        yaz_ortali(c, yy, s, fb, KREM)
-        yy += 84
-    if renk_sayisi > 1:
-        yaz_ortali(c, yy + 6, f"{renk_sayisi} renk seçeneği", R.font("Poppins-Medium.ttf", 46), KREM)
-        yy += 70
-    yy += 20
-    fp = R.font("Poppins-Bold.ttf", 88)
+    y = 235
+    logo = V.yazi("NOVER", 40, (226, 200, 160), harf=16, golge=False)
+    bg.paste(logo, (W // 2 - logo.width // 2, y - logo.height // 2), logo)
+    y += 62
+    if ust:
+        t = V.yazi(ust.upper(), 30, (230, 224, 214), kalin=False, harf=6, golge=False)
+        bg.paste(t, (W // 2 - t.width // 2, y - t.height // 2), t)
+        y += 70
+    a = V.yazi(ad, 76, (255, 255, 255), gen=W - 160, golge=False)
+    bg.paste(a, (W // 2 - a.width // 2, y - 30), a)
+    y += a.height - 30
+    oz = V.ozellikler(u) if u else []
+    if oz:
+        t = V.yazi("  ·  ".join(oz), 38, (236, 230, 220), kalin=False, gen=W - 140, golge=False)
+        bg.paste(t, (W // 2 - t.width // 2, y - 24), t)
+        y += t.height - 10
+    if renkler and len(renkler) > 1:
+        n = min(len(renkler), 7)
+        x0 = W // 2 - (n * 56) // 2
+        for i, rgb in enumerate(renkler[:n]):
+            c.ellipse((x0 + i * 56 + 6, y + 6, x0 + i * 56 + 50, y + 50), fill=rgb, outline=(255, 255, 255), width=3)
+        c.text((W // 2, y + 82), f"{renk_sayisi} renk", font=R.font("Poppins-Medium.ttf", 34), fill=(230, 224, 214), anchor="mm")
+        y += 120
+    elif renk_sayisi > 1:
+        c.text((W // 2, y + 20), f"{renk_sayisi} renk seçeneği", font=R.font("Poppins-Medium.ttf", 38), fill=(230, 224, 214), anchor="mm")
+        y += 70
+    y += 20
+    fp = R.font("Poppins-Bold.ttf", 104)
     if eski and eski > fiyat:
-        fe = R.font("Poppins-Medium.ttf", 52)
+        fe = R.font("Poppins-Medium.ttf", 50)
         ew, pw = c.textlength(R.tl(eski), font=fe), c.textlength(R.tl(fiyat), font=fp)
-        x = W // 2 - (ew + 30 + pw) / 2
-        c.text((x, yy + 50), R.tl(eski), font=fe, fill=(190, 180, 168), anchor="lm")
-        c.line((x - 4, yy + 52, x + ew + 4, yy + 48), fill=(220, 80, 70), width=6)
-        c.text((x + ew + 30, yy + 50), R.tl(fiyat), font=fp, fill=VURGU, anchor="lm")
+        x = W // 2 - (ew + 34 + pw) / 2
+        c.text((x, y + 56), R.tl(eski), font=fe, fill=(200, 190, 178), anchor="lm")
+        c.line((x - 4, y + 60, x + ew + 4, y + 52), fill=(235, 90, 75), width=6)
+        c.text((x + ew + 34, y + 56), R.tl(fiyat), font=fp, fill=(255, 255, 255), anchor="lm")
     else:
-        c.text((W // 2, yy + 50), R.tl(fiyat), font=fp, fill=VURGU, anchor="mm")
-    yy += 130
-    fg = R.font("Poppins-Bold.ttf", 44)
-    t = "Kapıda ödeme · Ücretsiz kargo"
-    tw = c.textlength(t, font=fg)
-    c.rounded_rectangle((W // 2 - tw / 2 - 34, yy, W // 2 + tw / 2 + 34, yy + 84), 42, fill=VURGU)
-    c.text((W // 2, yy + 42), t, font=fg, fill=KOYU, anchor="mm")
+        c.text((W // 2, y + 56), R.tl(fiyat), font=fp, fill=(255, 255, 255), anchor="mm")
+    y += 140
+    c.line((W // 2 - 170, y, W // 2 + 170, y), fill=(214, 180, 138), width=3)
+    y += 44
+    c.text((W // 2, y), "Kapıda ödeme  ·  Ücretsiz kargo  ·  Kolay değişim", font=R.font("Poppins-Medium.ttf", 36),
+           fill=(240, 234, 224), anchor="mm")
     return bg
+
+
+def renk_listesi(us):
+    import vitrin as V
+    out = []
+    for x in us:
+        c = V.renk_rgb(x)
+        if c not in out:
+            out.append(c)
+    return out
 
 
 def kapak(buyuk, kucuk_yazi):
@@ -333,7 +365,7 @@ def main():
         for us in list(temiz.values())[: oc.get("adet", 12)]:
             u = us[0]
             dosya = f"{gi:02d}-{len(kartlar) + 1:02d}.jpg"
-            if uret(hikaye_gorseli, dosya, foto_bul(u), oc["ad"], kisa_ad(u), len(us), u.get("fiyat", 0), u.get("psf", 0)):
+            if uret(hikaye_gorseli, dosya, foto_bul(u), oc["ad"], kisa_ad(u), len(us), u.get("fiyat", 0), u.get("psf", 0), u, renk_listesi(us)):
                 kartlar.append(kart(dosya, str(u.get("id")), f"{kisa_ad(u)} · {R.tl(u.get('fiyat', 0))}", f"{SITE_URL}/#u-{u.get('id')}"))
         kp = f"kapak-{gi:02d}.jpg"
         kaydet_jpg(kapak(oc.get("kapak", oc["ad"]).upper(), oc.get("alt", "")), hedef, kp)
