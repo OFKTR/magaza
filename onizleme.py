@@ -131,6 +131,7 @@ def gorseller():
 
 if __name__ == "__main__":
     if sys.argv[1] == "gorseller":
+        canli_veri()
         gorseller()
         sys.exit(0)
     if sys.argv[1] == "sesler":
