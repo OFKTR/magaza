@@ -105,6 +105,12 @@ def gorseller():
     """hikaye.py ve gunluk.py'yi canlı veriyle çalıştır, çıkan görselleri tablolara diz."""
     import glob
     import subprocess
+    import hikaye as Hk
+    import reels as R
+    veri = json.load(open(os.path.join(KOK, "site", "urunler.json"), encoding="utf-8"))
+    us = veri["urunler"]
+    print("TANI: ürün", len(us), "kat örnekleri", sorted({u.get("kat") for u in us})[:12])
+    print("TANI: ilk resim", us[0].get("resim", [])[:1], "->", Hk.foto_bul(us[0]))
     for betik in ("hikaye.py", "gunluk.py"):
         subprocess.run([sys.executable, betik], cwd=KOK, timeout=1200)
     for klasor in ("hikaye", "gunluk"):
