@@ -164,6 +164,41 @@ def sonsuz(z, im, cx, cy, t, d1, d=0.35):
 
 
 # ---------- metin içeriği ----------
+def soz_ozellik(x):
+    """Ekrandaki kısa özelliği konuşma diline çevirir."""
+    k = R.kucuk(x)
+    if "iç astar" in k:
+        return "içi " + M.tr_kucuk(x.replace(" iç astar", "")) + " astarlı"
+    if k.endswith(" topuk"):
+        return "topuğu " + x[:-6].replace("cm", " santim").replace("  ", " ")
+    if "ortopedik" in k:
+        return "tabanı da ortopedik"
+    if k.endswith(" taban"):
+        return "tabanı " + M.tr_kucuk(x[:-6])
+    if "deri" in k or "süet" in k or "triko" in k or "kumaş" in k:
+        kk = M.tr_kucuk(x)
+        sesli = [c for c in kk if c in "aıoueiöü"]
+        u_ = "a" if sesli and sesli[-1] in "aıou" else "e"
+        d_ = "t" if kk[-1] in "fstkçşhp" else "d"
+        return f"{kk}{d_}{u_}n yapılmış"
+    return M.tr_kucuk(x)
+
+
+def soz_giris(u, ay):
+    ta = M.tur_adi(u)
+    kis = ay in (10, 11, 12, 1, 2, 3)
+    m = R.kucuk(u.get("ad", "") + " " + u.get("kat", ""))
+    if ta in ("bot", "çizme"):
+        return "Kış geldi, ayaklar üşümesin." if kis else "Yeni sezonun favorisi."
+    if ta == "loafer":
+        return "Hem kotla hem kumaş pantolonla giyebileceğin bir model."
+    if ta == "babet":
+        return "Bütün gün ayağında unutacağın bir babet."
+    if "topuklu" in m:
+        return "Şık ama yormayan bir topuklu arıyorsan, bak."
+    return "Bunu bir görmen lazım."
+
+
 def ozellikler(u, en_cok=3):
     acik = u.get("acik") or ""
     out = []
@@ -349,9 +384,14 @@ def vitrin(us, wa, ig, ay):
     oz = ozellikler(u)
     renk_n = len({R.kucuk(M.renk_yaz(x)) for x in us})
     bedenler = [b["b"] for b in (u.get("beden") or []) if b.get("s", 0) > 0 and b.get("b", "").isdigit()]
-    konusma_a = ad + ". " + (", ".join(oz) + ". " if oz else "") + (f"{renk_n} renk seçeneği." if renk_n > 1 else "")
+    sozler = [soz_ozellik(x) for x in oz]
+    oz_cumle = ""
+    if sozler:
+        oz_cumle = (", ".join(sozler[:-1]) + ", " + sozler[-1] if len(sozler) > 1 else sozler[0]) + "."
+        oz_cumle = oz_cumle[:1].upper() + oz_cumle[1:]
+    konusma_a = f"{soz_giris(u, ay)} Bu, {ad}. {oz_cumle} " + (f"{renk_n} farklı rengi var." if renk_n > 1 else "")
     fiyat = min(x.get("fiyat", 0) for x in us)
-    konusma_b = f"{int(fiyat)} lira. Kapıda ödeme, kargo bedava."
+    konusma_b = f"Fiyatı {int(fiyat)} lira. Kapıda ödüyorsun, kargo da bizden."
     a1, d1 = S.konus(konusma_a, ses)
     a2, d2 = S.konus(konusma_b, ses)
 
@@ -400,8 +440,8 @@ def koleksiyon(us, wa, ig, ay):
     kis = ay in (10, 11, 12, 1, 2, 3)
     ta = M.tur_adi(secim[0])
     baslik = ("Kış koleksiyonu" if kis else "Yeni sezon")
-    konusma_a = f"Nover {('kış koleksiyonu' if kis else 'yeni sezon')}. {len(secim)} model, hepsi kapıda ödemeli, kargo bedava."
-    konusma_b = "Hangisi senin tarzın? Yorumlara yaz."
+    konusma_a = (f"Kış için {len(secim)} model seçtik." if kis else f"Yeni sezondan {len(secim)} model seçtik.") + " Hepsi kapıda ödemeli, kargosu da bizden."
+    konusma_b = "Sence hangisi? Numarasını yorumlara yaz."
     a1, d1 = S.konus(konusma_a, ses)
     a2, d2 = S.konus(konusma_b, ses)
     sahneler = []

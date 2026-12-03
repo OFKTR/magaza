@@ -9,6 +9,14 @@
   "whatsapp": "905050374719",
   "eposta": "",
   "instagram": "nover.ayakkabi",
+  "seslendirme": {
+    "_not": "saglayici: edge (ücretsiz) | elevenlabs (GitHub'a ELEVENLABS_API_KEY secret'ı eklenince). edge_kadin/edge_erkek: Microsoft ses adı. eleven_sesler: ElevenLabs ses kimlikleri (kadin, erkek; istersen anne, baba gibi karakterler).",
+    "saglayici": "edge",
+    "edge_kadin": "tr-TR-EmelNeural",
+    "edge_erkek": "tr-TR-AhmetNeural",
+    "eleven_model": "eleven_multilingual_v2",
+    "eleven_sesler": {"kadin": "", "erkek": ""}
+  },
   "yorumlar_nasil": "Gerçek müşteri yorumlarını yorumlar listesine ekle: {\"ad\": \"Ayşe K.\", \"sehir\": \"Çorum\", \"urun\": \"Siyah bot\", \"yorum\": \"...\", \"resim\": \"yorum/1.jpg\"}. Liste boşken bölüm sitede görünmez. Sadece izin alınmış gerçek yorumlar.",
   "yorumlar": [],
   "_satici_aciklama": "Faturayı kesen satıcının bilgileri. Hepsi dolunca ön bilgilendirme, mesafeli satış ve KVKK sayfaları yayına girer.",

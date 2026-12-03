@@ -36,18 +36,75 @@ SESLER = {
     "anlatici": ("tr-TR-AhmetNeural", "+6%", "+0Hz"),
 }
 DURUM = {"ses_ok": 0, "ses_yok": 0}
-_KLASOR = tempfile.mkdtemp(prefix="ses_")
+# kalıcı önbellek: Actions'ta .resim_onbellek her çalışmada geri yüklenir -> aynı cümle tekrar üretilmez (ücretli kredi boşa gitmez)
+_KLASOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".resim_onbellek", "ses")
+os.makedirs(_KLASOR, exist_ok=True)
+
+
+def _ayar():
+    try:
+        import json
+        return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ayarlar.json"), encoding="utf-8")).get("seslendirme") or {}
+    except Exception:
+        return {}
+
+
+SES_AYAR = _ayar()
+KADIN_ROLLER = {"anne", "kiz", "kanka_k", "sunucu_k"}
+
+
+def _edge_ses(ses):
+    """ayarlar.json'daki seçili ses adıyla, karakter perde/hız ayarını korur."""
+    v, r, p = SESLER[ses]
+    secili = SES_AYAR.get("edge_kadin" if ses in KADIN_ROLLER else "edge_erkek")
+    if secili and v.startswith("tr-TR-"):
+        v = secili
+        if "Multilingual" in v:  # doğal seslerde yapay perde oynaması yapma, sadece hafif hız
+            p = "+0Hz"
+    return v, r, p
+
+
+def _eleven(metin, ses, yol):
+    anahtar = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not anahtar or SES_AYAR.get("saglayici") != "elevenlabs":
+        return False
+    sesler = SES_AYAR.get("eleven_sesler") or {}
+    vid = sesler.get(ses) or sesler.get("kadin" if ses in KADIN_ROLLER else "erkek")
+    if not vid:
+        return False
+    import json
+    import urllib.request
+    model = SES_AYAR.get("eleven_model", "eleven_multilingual_v2")
+    govde = {"text": metin, "model_id": model,
+             "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True}}
+    if "v2_5" in model or "flash" in model or "v3" in model:
+        govde["language_code"] = "tr"
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
+                                 data=json.dumps(govde).encode(), method="POST",
+                                 headers={"xi-api-key": anahtar, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as y:
+            open(yol, "wb").write(y.read())
+        return os.path.getsize(yol) > 500
+    except Exception as e:
+        print("skec: ElevenLabs hatası, ücretsiz sese geçiliyor:", e)
+        return False
 
 
 # ---------------- seslendirme ----------------
 def tts(metin, ses):
     """Metni seslendirir, mp3 yolunu döner (alınamazsa None)."""
-    v, r, p = SESLER[ses]
-    yol = os.path.join(_KLASOR, hashlib.md5(f"{v}|{r}|{p}|{metin}".encode()).hexdigest()[:16] + ".mp3")
+    v, r, p = _edge_ses(ses)
+    eleven = bool(os.environ.get("ELEVENLABS_API_KEY")) and SES_AYAR.get("saglayici") == "elevenlabs"
+    imza = f"eleven|{SES_AYAR.get('eleven_sesler')}|{SES_AYAR.get('eleven_model')}|{ses}" if eleven else f"{v}|{r}|{p}"
+    yol = os.path.join(_KLASOR, hashlib.md5(f"{imza}|{metin}".encode()).hexdigest()[:16] + ".mp3")
     if os.path.exists(yol) and os.path.getsize(yol) > 500:
         return yol
     if os.environ.get("SESSIZ") == "1":
         return None
+    if eleven and _eleven(metin, ses, yol):
+        DURUM["ses_ok"] += 1
+        return yol
     try:
         import edge_tts
     except ImportError:

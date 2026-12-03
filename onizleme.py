@@ -79,7 +79,32 @@ def video(d, turler):
                         out.replace(".mp4", ".jpg")])
 
 
+ADAYLAR = [("tr-TR-EmelNeural", "k"), ("en-US-AvaMultilingualNeural", "k"), ("en-US-EmmaMultilingualNeural", "k"),
+           ("de-DE-SeraphinaMultilingualNeural", "k"), ("fr-FR-VivienneMultilingualNeural", "k"),
+           ("tr-TR-AhmetNeural", "e"), ("en-US-AndrewMultilingualNeural", "e"), ("en-US-BrianMultilingualNeural", "e"),
+           ("de-DE-FlorianMultilingualNeural", "e"), ("fr-FR-RemyMultilingualNeural", "e")]
+METIN = {"k": "Kış geldi, ayaklar üşümesin. Bu, Nadia bot. Vegan deriden yapılmış, içi pamuk astarlı, tabanı da ortopedik. "
+              "Dört farklı rengi var. Fiyatı bin altı yüz kırk dokuz lira. Kapıda ödüyorsun, kargo da bizden.",
+         "e": "Hem kotla hem kumaş pantolonla giyebileceğin bir model. Bu, Loafer Pelle. Vegan deriden yapılmış, "
+              "içi pamuk astarlı, tabanı da ortopedik. Fiyatı bin beş yüz doksan dokuz lira. Kapıda ödüyorsun, kargo da bizden."}
+
+
+def sesler():
+    import asyncio
+    import edge_tts
+    for i, (v, c) in enumerate(ADAYLAR, 1):
+        yol = os.path.join(CIKTI, f"ses-{i:02d}-{'kadin' if c == 'k' else 'erkek'}-{v.split('-')[2].replace('Neural', '')}.mp3")
+        try:
+            asyncio.run(edge_tts.Communicate(METIN[c], v).save(yol))
+            print("ok", yol)
+        except Exception as e:
+            print("HATA", v, e)
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "sesler":
+        sesler()
+        sys.exit(0)
     d = canli_veri()
     if sys.argv[1] == "tablo":
         tablo(d)

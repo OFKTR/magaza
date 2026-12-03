@@ -67,6 +67,8 @@ jobs:
       - name: Reels slayt videolarini uret (site/reels)
         continue-on-error: true
         timeout-minutes: 10
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           command -v ffmpeg || pip install --quiet imageio-ffmpeg
           python reels.py
@@ -77,6 +79,8 @@ jobs:
       - name: Gunluk paylasim paketi (site/gunluk)
         continue-on-error: true
         timeout-minutes: 15
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python gunluk.py
       - name: Kucultulmus resim onbellegini kaydet
         if: always()
