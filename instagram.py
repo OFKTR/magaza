@@ -489,7 +489,8 @@ def main():
     token = (os.environ.get("IG_TOKEN") or "").strip()
     if not token:
         print("IG_TOKEN yok: GitHub > Settings > Secrets and variables > Actions > New repository secret > IG_TOKEN")
-        return 1
+        # Kurulum bitene kadar her 30 dakikada kırmızı hata ve e-posta gelmesin
+        return 0 if komut == "otomatik" else 1
     api = Api(token, ig["api_surumu"])
     k = kayit_oku()
     try:
