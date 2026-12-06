@@ -654,7 +654,8 @@ def main():
             print(f"Bugünün ({gun}) paketi henüz hazır değil.")
         yorumlari_yanitla(api, ig, k)
         # Gece 23:00'ten sonra günde bir istatistik (hikâyeler 24 saat sonra kaybolduğu için gün bitmeden)
-        if simdi.hour >= 23 and (k.get("istatistik") or {}).get("son") != gun:
+        bugun_kayit = ((k.get("istatistik") or {}).get("gunluk") or {}).get(gun) or {}
+        if simdi.hour >= 23 and not (bugun_kayit.get("zaman") or "")[11:13] >= "23":
             istatistik_topla(api, k, gun)
     else:
         print("Bilinmeyen komut:", komut)
