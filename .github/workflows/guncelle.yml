@@ -33,7 +33,7 @@ jobs:
           ESKI="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
           YENI="https://noverayakkabi.com"
           curl -fsSL "$YENI/gunluk/gecmis.json" -o onceki_gunluk.json || curl -fsSL "$ESKI/gunluk/gecmis.json" -o onceki_gunluk.json || rm -f onceki_gunluk.json
-          for F in fiyat_gecmisi.json urunler.json ilk_gorulme.json bayi_yeni.json; do
+          for F in fiyat_gecmisi.json urunler.json ilk_gorulme.json bayi_yeni.json indexnow.json; do
             curl -fsSL "$YENI/$F" -o "onceki_$F" || curl -fsSL "$ESKI/$F" -o "onceki_$F" || curl -fsSL "http://noverayakkabi.com/$F" -o "onceki_$F" || rm -f "onceki_$F"
           done
       - name: Tek seferlik eski fiyat kaydi
@@ -82,6 +82,9 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python gunluk.py
+      - name: IndexNow hazirla (degisen sayfalar)
+        continue-on-error: true
+        run: python indexnow.py hazirla
       - name: Kucultulmus resim onbellegini kaydet
         if: always()
         uses: actions/cache/save@v4
@@ -101,3 +104,7 @@ jobs:
       - name: Yayini yeniden dene
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      - name: IndexNow ile Bing'e bildir
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python indexnow.py gonder

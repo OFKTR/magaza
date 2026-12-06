@@ -9,6 +9,7 @@
   "whatsapp": "905050374719",
   "eposta": "",
   "instagram": "nover.ayakkabi",
+  "indexnow_anahtari": "6627c9adf0be3312c90d2e1871d63c39",
   "instagram_otomatik": {
     "_not": "instagram.py: günlük paketi Instagram'a kendisi paylaşır, yorumlara DM ile cevap verir. Saatler İstanbul saati. Kapatmak için acik: false. deneme_reels: true olursa Reels önce takip etmeyenlere gösterilir, iyi giderse Instagram herkese açar.",
     "acik": true,
