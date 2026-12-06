@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       komut:
-        description: "kontrol | otomatik | reels | gonderi | hikaye1 | hikaye2 | hikaye3 | yorumlar | token"
+        description: "kontrol | otomatik | reels | gonderi | hikaye1 | hikaye2 | hikaye3 | yorumlar | istatistik | token"
         required: true
         default: "kontrol"
 

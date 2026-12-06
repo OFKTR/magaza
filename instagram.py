@@ -91,6 +91,10 @@ def kayit_yaz(k):
     k["medya"] = {a: v for a, v in k["medya"].items() if (v.get("gun") or "9999") >= sinir}
     k["hata"] = {a: v for a, v in k["hata"].items() if a[:10] >= sinir}
     k["yanitlanan"] = k["yanitlanan"][-3000:]
+    ist = k.get("istatistik") or {}
+    if ist:
+        sinir90 = (datetime.now(TR) - timedelta(days=90)).date().isoformat()
+        ist["gunluk"] = {g: v for g, v in (ist.get("gunluk") or {}).items() if g >= sinir90}
     tmp = KAYIT_YOLU + ".tmp"
     json.dump(k, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     os.replace(tmp, KAYIT_YOLU)
@@ -472,6 +476,72 @@ def yorumlari_yanitla(api, ig, k, en_cok=15):
         print(f"Yorumlar: {sayi} yanıt")
 
 
+# ---------------------------------------------------------------- istatistik (haftalık analiz için)
+METRIKLER = {"REELS": "views,reach,saved,shares,total_interactions",
+             "FEED": "views,reach,saved,shares,total_interactions",
+             "STORY": "views,reach,replies,navigation"}
+
+
+def _icgoru(api, mid, tur, ist):
+    if ist.get("icgoru_izni_yok"):
+        return None
+    try:
+        d = api.istek("GET", f"{mid}/insights", sorgu={"metric": METRIKLER.get(tur, METRIKLER["FEED"])}, deneme=1)
+    except ApiHata as e:
+        if e.kod in (10, 200) or "permission" in str(e).lower():
+            ist["icgoru_izni_yok"] = True  # instagram_manage_insights izni yok: sadece beğeni/yorum toplanır
+            print("İstatistik: izlenme/erişim izni yok (instagram_manage_insights). Beğeni ve yorumlar toplanıyor.")
+        return None
+    return {m["name"]: (m.get("values") or [{}])[0].get("value", m.get("total_value", {}).get("value"))
+            for m in d.get("data", [])}
+
+
+def istatistik_topla(api, k, gun):
+    """Günde bir (gece) takipçi sayısı, son 14 günün paylaşımları ve bugünün hikâyelerinin verileri."""
+    ist = k.setdefault("istatistik", {})
+    ist.pop("icgoru_izni_yok", None)  # izin sonradan eklenmiş olabilir, her gün yeniden dene
+    kayit = {"zaman": datetime.now(TR).isoformat(timespec="minutes")}
+    try:
+        h = api.istek("GET", api.ig_id, sorgu={"fields": "followers_count,follows_count,media_count"})
+        kayit.update({"takipci": h.get("followers_count"), "takip": h.get("follows_count"), "gonderi_sayisi": h.get("media_count")})
+    except ApiHata as e:
+        print("İstatistik: hesap bilgisi alınamadı:", e)
+    medya = []
+    try:
+        liste = api.istek("GET", f"{api.ig_id}/media", sorgu={
+            "fields": "id,caption,media_type,media_product_type,timestamp,like_count,comments_count,permalink",
+            "limit": 30}).get("data", [])
+    except ApiHata as e:
+        print("İstatistik: paylaşımlar alınamadı:", e)
+        liste = []
+    sinir = datetime.now(timezone.utc) - timedelta(days=14)
+    for m in liste:
+        try:
+            if datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z") < sinir:
+                continue
+        except Exception:
+            continue
+        tur = m.get("media_product_type") or "FEED"
+        bot = k["medya"].get(m["id"]) or {}
+        medya.append({"id": m["id"], "tur": tur, "bot_turu": bot.get("tur"), "zaman": m["timestamp"],
+                      "begeni": m.get("like_count"), "yorum": m.get("comments_count"),
+                      "aciklama": (m.get("caption") or "")[:80], "link": m.get("permalink"),
+                      "icgoru": _icgoru(api, m["id"], tur, ist)})
+    hikayeler = []
+    try:
+        for s_ in api.istek("GET", f"{api.ig_id}/stories", sorgu={"fields": "id,timestamp"}).get("data", []):
+            bot = k["medya"].get(s_["id"]) or {}
+            hikayeler.append({"id": s_["id"], "zaman": s_.get("timestamp"), "bot_turu": bot.get("tur"),
+                              "icgoru": _icgoru(api, s_["id"], "STORY", ist)})
+    except ApiHata as e:
+        print("İstatistik: hikâyeler alınamadı:", e)
+    kayit["medya"], kayit["hikayeler"] = medya, hikayeler
+    ist.setdefault("gunluk", {})[gun] = kayit
+    ist["son"] = gun
+    kayit_yaz(k)
+    print(f"İstatistik kaydedildi: takipçi {kayit.get('takipci')}, {len(medya)} paylaşım, {len(hikayeler)} hikâye")
+
+
 # ---------------------------------------------------------------- token
 def token_yenile(api, k):
     """Uzun süreli anahtar 60 gün geçerli; en az 24 saatlik anahtar yenilenince 60 gün daha uzar."""
@@ -545,6 +615,9 @@ def main():
     if komut == "yorumlar":
         yorumlari_yanitla(api, ig, k)
         return 0
+    if komut == "istatistik":
+        istatistik_topla(api, k, gun)
+        return 0
 
     paket = paket_al(ig["site"])
     kart = (paket.get("gunler") or {}).get(gun)
@@ -580,6 +653,9 @@ def main():
         else:
             print(f"Bugünün ({gun}) paketi henüz hazır değil.")
         yorumlari_yanitla(api, ig, k)
+        # Gece 23:00'ten sonra günde bir istatistik (hikâyeler 24 saat sonra kaybolduğu için gün bitmeden)
+        if simdi.hour >= 23 and (k.get("istatistik") or {}).get("son") != gun:
+            istatistik_topla(api, k, gun)
     else:
         print("Bilinmeyen komut:", komut)
         return 1
