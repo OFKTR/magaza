@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -28,6 +29,12 @@ def ayarlar():
     a = json.load(open(os.path.join(KOK, "ayarlar.json"), encoding="utf-8"))
     site = (a.get("site_adresi") or "https://noverayakkabi.com").rstrip("/")
     return site, (a.get("indexnow_anahtari") or "").strip(), bool(a.get("arama_motorundan_gizle"))
+
+
+def hepsini_gonder_isareti():
+    """ayarlar.json > indexnow_hepsini_gonder: değeri değiştirilince bir sonraki turda bütün sayfalar yeniden gönderilir."""
+    a = json.load(open(os.path.join(KOK, "ayarlar.json"), encoding="utf-8"))
+    return str(a.get("indexnow_hepsini_gonder") or "")
 
 
 def url_dosya(site, url):
@@ -69,7 +76,15 @@ def hazirla():
         onceki = json.load(open(os.path.join(KOK, "onceki_indexnow.json"), encoding="utf-8"))
     except Exception:
         onceki = {}
-    degisen = [u for u, h in yeni.items() if onceki.get(u) != h]
+    isaret = hepsini_gonder_isareti()
+    if isaret and onceki.get("_hepsi") != isaret:
+        degisen = list(yeni)
+        print(f"IndexNow: bütün sayfalar yeniden gönderilecek (işaret {isaret})")
+    else:
+        degisen = [u for u, h in yeni.items() if onceki.get(u) != h]
+    if isaret:
+        yeni["_hepsi"] = isaret
+    json.dump(yeni, open(os.path.join(SITE, "indexnow.json"), "w", encoding="utf-8"))
     json.dump(degisen, open(GONDERILECEK, "w", encoding="utf-8"))
     print(f"IndexNow: {len(yeni)} sayfa, {len(degisen)} yeni/değişmiş" + (" (ilk tur)" if not onceki else ""))
     return 0
@@ -89,16 +104,25 @@ def gonder():
         parca = liste[i:i + 10000]
         govde = json.dumps({"host": host, "key": anahtar, "keyLocation": f"{site}/{anahtar}.txt",
                             "urlList": parca}).encode()
-        req = urllib.request.Request(UC_NOKTA, data=govde, method="POST",
-                                     headers={"Content-Type": "application/json; charset=utf-8"})
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                print(f"IndexNow: {len(parca)} adres bildirildi (HTTP {r.status}).")
-        except urllib.error.HTTPError as e:
-            # 202 = kabul edildi, anahtar doğrulanıyor; 403/422 = anahtar dosyası henüz yayında değil
-            print(f"IndexNow: HTTP {e.code} {e.reason}: {e.read()[:200]!r}")
-        except Exception as e:
-            print("IndexNow: gönderilemedi:", e)
+        for deneme in range(5):
+            req = urllib.request.Request(UC_NOKTA, data=govde, method="POST",
+                                         headers={"Content-Type": "application/json; charset=utf-8"})
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    print(f"IndexNow: {len(parca)} adres bildirildi (HTTP {r.status}).")
+                break
+            except urllib.error.HTTPError as e:
+                metin = e.read()[:200]
+                # 403 SiteVerificationNotCompleted / 422: yeni yayınlanan anahtar dosyası henüz doğrulanmadı -> bekle, tekrar dene
+                if e.code in (403, 422, 429) and deneme < 4:
+                    print(f"IndexNow: HTTP {e.code}, 60 sn sonra tekrar denenecek ({deneme + 1}/4)")
+                    time.sleep(60)
+                    continue
+                print(f"IndexNow: HTTP {e.code} {e.reason}: {metin!r}")
+                break
+            except Exception as e:
+                print("IndexNow: gönderilemedi:", e)
+                break
     return 0
 
 
