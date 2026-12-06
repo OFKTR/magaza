@@ -45,6 +45,9 @@ VARSAYILAN = {
     "deneme_reels": False,
     "yorum_yanit": True,
     "api_surumu": "v26.0",
+    # "unified": Meta'nın yeni uygulamalar için kurulumu (iş portföyü + süresiz sistem kullanıcısı anahtarı, graph.facebook.com)
+    # "instagram": eski "Instagram girişi" kurulumu (60 günlük anahtar, graph.instagram.com)
+    "giris": "unified",
 }
 
 
@@ -95,9 +98,12 @@ def kayit_yaz(k):
 
 # ---------------------------------------------------------------- API
 class Api:
-    def __init__(self, token, surum):
+    def __init__(self, token, surum, giris="unified", hesap_id=None):
         self.token = token
-        self.taban = os.environ.get("NOVER_API_TABAN") or f"https://graph.instagram.com/{surum}"
+        self.giris = giris
+        self.hesap_id = (hesap_id or "").strip() or None
+        host = "graph.instagram.com" if giris == "instagram" else "graph.facebook.com"
+        self.taban = os.environ.get("NOVER_API_TABAN") or f"https://{host}/{surum}"
         self.surum = surum
         self._ben = None
 
@@ -138,8 +144,25 @@ class Api:
 
     def ben(self):
         if not self._ben:
-            self._ben = self.istek("GET", "me", sorgu={"fields": "user_id,username,account_type,media_count"})
+            if self.giris == "instagram":
+                self._ben = self.istek("GET", "me", sorgu={"fields": "user_id,username,account_type,media_count"})
+            else:
+                hid = self.hesap_id or self.hesap_bul()
+                d = self.istek("GET", hid, sorgu={"fields": "id,username,media_count"})
+                self._ben = {"user_id": d.get("id", hid), "username": d.get("username"),
+                             "account_type": "BUSINESS", "media_count": d.get("media_count")}
         return self._ben
+
+    def hesap_bul(self):
+        """Sistem kullanıcısı anahtarının yetkili olduğu Instagram hesabının kimliğini bulur (IG_USER_ID verilmediyse)."""
+        try:
+            d = self.istek("GET", "debug_token", sorgu={"input_token": self.token}).get("data", {})
+            for sc in d.get("granular_scopes") or []:
+                if sc.get("scope", "").startswith("instagram") and sc.get("target_ids"):
+                    return sc["target_ids"][0]
+        except ApiHata as e:
+            print("Hesap kimliği anahtardan okunamadı:", e)
+        raise ApiHata("Instagram hesap kimliği bulunamadı. GitHub'a IG_USER_ID adında secret ekle.")
 
     @property
     def ig_id(self):
@@ -491,7 +514,7 @@ def main():
         print("IG_TOKEN yok: GitHub > Settings > Secrets and variables > Actions > New repository secret > IG_TOKEN")
         # Kurulum bitene kadar her 30 dakikada kırmızı hata ve e-posta gelmesin
         return 0 if komut == "otomatik" else 1
-    api = Api(token, ig["api_surumu"])
+    api = Api(token, ig["api_surumu"], ig.get("giris", "unified"), os.environ.get("IG_USER_ID"))
     k = kayit_oku()
     try:
         ben = api.ben()
@@ -506,6 +529,8 @@ def main():
     son = k.get("token_yenileme")
     son_deneme = k.get("token_deneme")
     gerek = not son or datetime.fromisoformat(son) < simdi - timedelta(days=7)
+    if api.giris != "instagram":
+        gerek = False  # Unified login sistem kullanıcısı anahtarı süresiz: yenileme gerekmez
     if komut == "token" or (gerek and (not son_deneme or datetime.fromisoformat(son_deneme) < simdi - timedelta(days=1))):
         k["token_deneme"] = simdi.isoformat(timespec="minutes")
         token_yenile(api, k)

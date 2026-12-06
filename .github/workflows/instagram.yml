@@ -32,6 +32,7 @@ jobs:
       - name: Instagram
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GH_PAT: ${{ secrets.GH_PAT }}
           KOMUT: ${{ github.event.inputs.komut || 'otomatik' }}
         run: python instagram.py "$KOMUT"
