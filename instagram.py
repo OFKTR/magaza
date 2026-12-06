@@ -514,7 +514,10 @@ def main():
         print("IG_TOKEN yok: GitHub > Settings > Secrets and variables > Actions > New repository secret > IG_TOKEN")
         # Kurulum bitene kadar her 30 dakikada kırmızı hata ve e-posta gelmesin
         return 0 if komut == "otomatik" else 1
-    api = Api(token, ig["api_surumu"], ig.get("giris", "unified"), os.environ.get("IG_USER_ID"))
+    giris = ig.get("giris", "unified")
+    if token.startswith("IG"):
+        giris = "instagram"  # Instagram girişi anahtarı (IGAA...) graph.instagram.com'da çalışır
+    api = Api(token, ig["api_surumu"], giris, os.environ.get("IG_USER_ID") or str(ig.get("hesap_id") or ""))
     k = kayit_oku()
     try:
         ben = api.ben()

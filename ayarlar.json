@@ -21,7 +21,8 @@
     "deneme_reels": false,
     "yorum_yanit": true,
     "api_surumu": "v26.0",
-    "giris": "unified"
+    "giris": "unified",
+    "hesap_id": "17841452941155895"
   },
   "seslendirme": {
     "_not": "saglayici: edge (ücretsiz) | elevenlabs (GitHub'a ELEVENLABS_API_KEY secret'ı eklenince). edge_kadin/edge_erkek: Microsoft ses adı. eleven_sesler: ElevenLabs ses kimlikleri (kadin, erkek; istersen anne, baba gibi karakterler).",
