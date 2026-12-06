@@ -124,8 +124,11 @@ def hizlandir(urunler, kok, site_klasoru, en_fazla_yeni=4000):
     # Önbellekte artık kullanılmayan dosyaları temizle (önbellek şişmesin)
     kullanilan = {_kod(x) for x in gorulen}
     for ad in os.listdir(onbellek):
+        yol = os.path.join(onbellek, ad)
+        if os.path.isdir(yol):  # ör. skec.py'nin ses/ klasörü: resim değil, dokunma
+            continue
         if ad.split("-")[0].split(".")[0] not in kullanilan:
-            os.remove(os.path.join(onbellek, ad))
+            os.remove(yol)
 
     print(f"Resimler: {len(basarili)}/{len(isler)} hazır ({yeni} yeni indirildi), site/r toplam ~{toplam_kb // 1024} MB")
     for url, bilgi in hata[:5]:
