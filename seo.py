@@ -64,14 +64,16 @@ ul.ozellik{padding-left:18px;color:var(--soft)}
 .kart{text-decoration:none;display:block}.kart img,.kart .bos{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--kraft);border-radius:10px;display:block}
 .kart{position:relative}.kart .yn{position:absolute;top:8px;left:8px;background:var(--wa);color:#fff;font:800 11px/1 system-ui;letter-spacing:.06em;padding:5px 7px;border-radius:4px}
 .kart b{display:block;font-size:15px;margin-top:6px;font-weight:600}.kart i{font-style:normal;font-weight:800}
+.ozet{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}.ozet p{margin:4px 0}
+.sss{margin:30px 0}.sss details{border-bottom:1px solid var(--line);padding:12px 0}.sss summary{cursor:pointer;font-weight:700}.sss p{color:var(--soft);margin:8px 0 0}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var(--soft);font-size:14px}footer a{margin-right:12px}
 @media(max-width:760px){.urun{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}"""
 
 
 def iskelet(baslik, aciklama, yol, govde, site, mag, kat_linkleri, ek_head="", gorsel=""):
     url = site + yol
-    ig_link = (f'<p>Instagram: <a href="https://instagram.com/{e(IG)}" rel="noopener">@{e(IG)}</a> · '
-               f'<a href="/iade-ve-teslimat.html">Teslimat ve iade</a></p>') if IG else ""
+    ig_link = ((f'<p>Instagram: <a href="https://instagram.com/{e(IG)}" rel="noopener">@{e(IG)}</a> · ' if IG else "<p>")
+               + '<a href="/iade-ve-teslimat.html">Teslimat ve iade</a> · <a href="/sss.html">Sık sorulan sorular</a></p>')
     og_resim = f'<meta property="og:image" content="{e(gorsel)}">' if gorsel else ""
     menu = '<a href="/yeni-sezon.html"><b>Yeni sezon</b></a>' + "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri[:5])
     alt = "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri)
@@ -97,6 +99,83 @@ def tam(site, yol):
     return site + yol if (yol or "").startswith("/") else (yol or "")
 
 
+# --- Kargo ve iade politikası (iade-ve-teslimat.html ile birebir aynı olmalı) ---
+HAZIRLIK_GUN = (1, 3)   # siparişin kargoya verilme süresi (iş günü)
+TESLIMAT_GUN = (1, 4)   # kargoda geçen süre (iş günü, tahmini)
+IADE_GUN = 14
+
+
+def iade_politikasi(site):
+    return {"@type": "MerchantReturnPolicy", "applicableCountry": "TR",
+            "returnPolicyCountry": "TR",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": IADE_GUN, "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/FullRefund",
+            "merchantReturnLink": f"{site}/iade-ve-teslimat.html"}
+
+
+def _sure(a, b):
+    return {"@type": "QuantitativeValue", "minValue": a, "maxValue": b, "unitCode": "DAY"}
+
+
+def kargo_detayi():
+    """Ürün teklifine eklenen kargo bilgisi (ücretsiz, Türkiye geneli)."""
+    return {"@type": "OfferShippingDetails",
+            "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "TRY"},
+            "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "TR"},
+            "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": _sure(*HAZIRLIK_GUN),
+                             "transitTime": _sure(*TESLIMAT_GUN)}}
+
+
+def kargo_hizmeti():
+    """Mağaza düzeyinde kargo politikası (Organization > hasShippingService)."""
+    is_gunleri = ["https://schema.org/" + g for g in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")]
+    return {"@type": "ShippingService", "name": "Ücretsiz kargo",
+            "description": "Türkiye'nin 81 iline ücretsiz kargo, kapıda ödeme.",
+            "handlingTime": {"@type": "ServicePeriod", "businessDays": is_gunleri,
+                             "duration": _sure(*HAZIRLIK_GUN)},
+            "shippingConditions": [{"@type": "ShippingConditions",
+                                    "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "TR"},
+                                    "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "TRY"},
+                                    "transitTime": {"@type": "ServicePeriod", "businessDays": is_gunleri,
+                                                    "duration": _sure(*TESLIMAT_GUN)}}]}
+
+
+def sss_listesi(tel):
+    """Müşterilerin en çok sorduğu sorular. Cevaplar iade-ve-teslimat.html ile tutarlı."""
+    return [
+        ("Kapıda ödeme var mı?",
+         "Evet. Önceden para göndermen gerekmez; ürün kapına geldiğinde ödemeyi kargo görevlisine yaparsın."),
+        ("Kargo ücretli mi, siparişim ne zaman gelir?",
+         f"Kargo Türkiye'nin 81 iline ücretsiz. Siparişler genellikle {HAZIRLIK_GUN[0]}–{HAZIRLIK_GUN[1]} iş günü içinde "
+         "kargoya verilir, kargo takip bilgisi sana iletilir. Teslimat süresi bulunduğun ile göre değişir."),
+        ("Numara olmazsa ne oluyor?",
+         "Numara olmadıysa değişim yapıyoruz. İlk değişim veya iade gönderiminin kargo ücreti bize aittir."),
+        ("İade edebilir miyim?",
+         f"Teslimattan sonraki {IADE_GUN} gün içinde, giyilmemiş ve kutusunda olan ürünü iade edebilirsin. "
+         f"Ücret, ürün bize ulaşıp kontrol edildikten sonra en geç {IADE_GUN} gün içinde iade edilir."),
+        ("Nasıl sipariş veririm?",
+         f"Beğendiğin modeli aç, numaranı seç ve 'WhatsApp'tan sipariş ver' butonuna bas. "
+         f"İstersen doğrudan {tel} numarasına yazabilirsin."),
+        ("Hangi numarayı seçmeliyim?",
+         "Normalde giydiğin numarayı seçmen yeterli. Emin değilsen WhatsApp'tan modeli ve genelde giydiğin numarayı yaz, birlikte seçelim."),
+        ("NOVER nedir?",
+         "NOVER; kadın ve erkek ayakkabı, bot, babet ve terlik satan bir online mağaza. "
+         "Tüm siparişler ücretsiz kargo ve kapıda ödeme ile gönderilir."),
+    ]
+
+
+def sss_html(sorular, baslik="Sık sorulan sorular"):
+    return (f'<section class="sss"><h2>{e(baslik)}</h2>'
+            + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in sorular)
+            + "</section>")
+
+
+def sss_ld(sorular):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in sorular]}
+
+
 def jsonld(veri):
     return '<script type="application/ld+json">' + json.dumps(veri, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
@@ -110,6 +189,7 @@ def uret(cikti, ayar, site_klasoru):
     urunler = [u for u in cikti.get("urunler", []) if u.get("stok", 0) > 0]
     wa = meta.get("wa") or ayar.get("whatsapp", "")
     bugun = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d")
+    tel = ayar.get("telefon_yazisi") or ("+" + wa if wa else "")
 
     # Eski üretilmiş dosyaları temizle (stoktan kalkan ürünlerin sayfası kalmasın)
     ud = os.path.join(site_klasoru, "urun")
@@ -182,6 +262,8 @@ def uret(cikti, ayar, site_klasoru):
 <div class="urun"><div class="foto">{foto}</div><div>
 <h1>{e(ad_)}</h1>
 <p class="fiyat">{fiyat_yaz(u['fiyat'])}</p>
+<div class="ozet"><p><b>Ücretsiz kargo</b> · <b>Kapıda ödeme</b> · Numara olmazsa değişim</p>
+<p>{HAZIRLIK_GUN[0]}–{HAZIRLIK_GUN[1]} iş gününde kargoda · {IADE_GUN} gün içinde iade · <a href="/sss.html">Sık sorulan sorular</a></p></div>
 {('<p>Stoktaki numaralar:</p><div class="bedenler">' + ''.join(f'<span>{e(b)}</span>' for b in bedenler) + '</div>') if bedenler else ''}
 <a class="btn" href="https://wa.me/{e(wa)}?text={mesaj}" rel="nofollow">WhatsApp'tan sipariş ver</a>
 <a class="btn ikinci" href="/#u-{e(u['id'])}">Mağazada gör</a>
@@ -197,7 +279,8 @@ def uret(cikti, ayar, site_klasoru):
             "category": kat, "color": tr_buyuk_kucuk(u.get("renk", "")),
             "offers": {"@type": "Offer", "url": site + yol, "priceCurrency": "TRY", "price": str(u["fiyat"]),
                        "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
-                       "seller": {"@type": "Organization", "name": mag}},
+                       "seller": {"@type": "Organization", "name": mag},
+                       "shippingDetails": kargo_detayi(), "hasMerchantReturnPolicy": iade_politikasi(site)},
         }
         if resimler:
             urun_ld["image"] = resimler_tam[:5]
@@ -217,15 +300,20 @@ def uret(cikti, ayar, site_klasoru):
         baslik = f"{k} Modelleri ve Fiyatları | {mag}"
         desc = (f"{k}: {len(lst)} model, {fiyat_yaz(en_ucuz)}'den başlayan fiyatlarla. "
                 "Kapıda ödeme, ücretsiz kargo, WhatsApp'tan kolay sipariş.")
+        en_pahali = max(x["fiyat"] for x in lst)
+        k_sss = [(f"{k} fiyatları ne kadar?",
+                  f"NOVER'de {k.lower()} modelleri {fiyat_yaz(en_ucuz)} ile {fiyat_yaz(en_pahali)} arasında. "
+                  f"Şu an {len(lst)} model stokta; fiyatlara kargo dahil.")] + sss_listesi(tel)[:5]
         govde = (f'<p class="yol"><a href="/">Ana sayfa</a> › {e(k)}</p><h1>{e(k)}</h1>'
-                 f'<p>{len(lst)} model stokta. Fiyatlar {fiyat_yaz(en_ucuz)}\'den başlıyor. '
-                 f'Beğendiğin modeli açıp numaranı seç, WhatsApp\'tan yaz; kapıda ödeme ile gönderelim.</p>'
-                 f'<div class="grid">{"".join(kart(x) for x in lst)}</div>')
+                 f'<div class="ozet"><p><b>{len(lst)} model stokta</b>, fiyatlar {fiyat_yaz(en_ucuz)}\'den başlıyor.</p>'
+                 f'<p>Ücretsiz kargo · Kapıda ödeme · Numara olmazsa değişim · {IADE_GUN} gün içinde iade</p></div>'
+                 f'<p>Beğendiğin modeli açıp numaranı seç, WhatsApp\'tan yaz; kapıda ödeme ile gönderelim.</p>'
+                 f'<div class="grid">{"".join(kart(x) for x in lst)}</div>' + sss_html(k_sss, f"{k} hakkında sık sorulanlar"))
         liste_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": k,
                     "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{site}/urun/{x['_slug']}.html"}
                                         for i, x in enumerate(lst[:100])]}
         sayfa = iskelet(baslik, desc, f"/{kat_slug[k]}.html", govde, site, mag, kat_linkleri,
-                        jsonld(liste_ld), tam(site, (lst[0].get("resim") or [""])[0]))
+                        jsonld(liste_ld) + jsonld(sss_ld(k_sss)), tam(site, (lst[0].get("resim") or [""])[0]))
         with open(os.path.join(site_klasoru, kat_slug[k] + ".html"), "w", encoding="utf-8") as f:
             f.write(sayfa)
         sitemap.append((f"{site}/{kat_slug[k]}.html", bugun, "0.8"))
@@ -274,6 +362,46 @@ def uret(cikti, ayar, site_klasoru):
         sitemap.append((f"{site}/yeni-sezon.html", bugun, "0.9"))
         print(f"Yeni sezon sayfası: {len(yeniler)} ürün ({len(kadin)} kadın, {len(erkek)} erkek)")
 
+    # --- Sık sorulan sorular sayfası ---
+    sorular = sss_listesi(tel)
+    govde = (f'<p class="yol"><a href="/">Ana sayfa</a> › Sık sorulan sorular</p><h1>Sık sorulan sorular</h1>'
+             f'<div class="ozet"><p><b>Kısaca:</b> Kargo ücretsiz, ödeme kapıda. Numara olmazsa değişim yapılır, '
+             f'{IADE_GUN} gün içinde iade edebilirsin. Sipariş ve sorular için WhatsApp: {e(tel)}</p></div>'
+             + sss_html(sorular, "Sorular ve cevaplar")
+             + f'<p><a class="btn" href="https://wa.me/{e(wa)}" rel="nofollow">WhatsApp\'tan sor</a> '
+               f'<a class="btn ikinci" href="/iade-ve-teslimat.html">Teslimat ve iade koşulları</a></p>')
+    sayfa = iskelet(f"Sık Sorulan Sorular: Kargo, Kapıda Ödeme, Değişim ve İade | {mag}",
+                    f"{mag} sık sorulan sorular: ücretsiz kargo, kapıda ödeme, numara değişimi ve {IADE_GUN} gün içinde iade.",
+                    "/sss.html", govde, site, mag, kat_linkleri, jsonld(sss_ld(sorular)))
+    with open(os.path.join(site_klasoru, "sss.html"), "w", encoding="utf-8") as f:
+        f.write(sayfa)
+    sitemap.append((f"{site}/sss.html", bugun, "0.7"))
+    sitemap.append((f"{site}/iade-ve-teslimat.html", bugun, "0.5"))
+
+    # --- llms.txt: yapay zekâ asistanları (ChatGPT, Perplexity, Claude, Gemini) için mağaza özeti ---
+    llms = [f"# {mag}", "",
+            f"> {mag}, Türkiye'de kadın ve erkek ayakkabı, bot, babet ve terlik satan bir online mağazadır. "
+            f"Türkiye'nin 81 iline ücretsiz kargo, kapıda ödeme, numara değişimi ve {IADE_GUN} gün içinde iade.", "",
+            f"- Sipariş: ürün sayfasından WhatsApp ile ({tel})",
+            f"- Ödeme: kapıda ödeme (önceden para gönderilmez)",
+            f"- Kargo: ücretsiz, siparişler {HAZIRLIK_GUN[0]}–{HAZIRLIK_GUN[1]} iş gününde kargoya verilir",
+            f"- İade: teslimattan sonra {IADE_GUN} gün, ilk iade/değişim kargosu ücretsiz",
+            f"- Stoktaki ürün sayısı: {len(urunler)}", ""]
+    if IG:
+        llms.append(f"- Instagram: https://www.instagram.com/{IG}/")
+    llms += ["", "## Kategoriler", ""]
+    for k in sirali:
+        lst = kategoriler[k]
+        llms.append(f"- [{k}]({site}/{kat_slug[k]}.html): {len(lst)} model, "
+                    f"{fiyat_yaz(min(x['fiyat'] for x in lst))}–{fiyat_yaz(max(x['fiyat'] for x in lst))}")
+    llms += ["", "## Bilgi sayfaları", "",
+             f"- [Sık sorulan sorular]({site}/sss.html)",
+             f"- [Teslimat, değişim ve iade]({site}/iade-ve-teslimat.html)",
+             f"- [Yeni sezon]({site}/yeni-sezon.html)" if yeniler else "",
+             f"- [Tüm ürünler (site haritası)]({site}/sitemap.xml)", ""]
+    with open(os.path.join(site_klasoru, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(x for x in llms if x is not None))
+
     # --- Google Merchant Center ürün listesi ---
     try:
         import google_urunler
@@ -289,17 +417,27 @@ def uret(cikti, ayar, site_klasoru):
         f.write("</urlset>\n")
     gizle = ayar.get("arama_motorundan_gizle", False)
     with open(os.path.join(site_klasoru, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write("User-agent: *\n" + ("Disallow: /\n" if gizle else "Allow: /\nDisallow: /katalog.html\n")
-                + f"\nSitemap: {site}/sitemap.xml\n")
+        if gizle:
+            f.write("User-agent: *\nDisallow: /\n")
+        else:
+            # Arama ve yapay zekâ asistanlarının botları (ChatGPT araması, Perplexity, Claude, Gemini) siteyi okuyabilsin
+            botlar = ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "Claude-SearchBot",
+                      "Claude-User", "Googlebot", "Bingbot"]
+            f.write("User-agent: *\nAllow: /\nDisallow: /katalog.html\n\n"
+                    + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /katalog.html\n\n" for b in botlar))
+        f.write(f"Sitemap: {site}/sitemap.xml\n")
 
     # --- Ana sayfa için <head> etiketleri ve tarayıcısız da okunabilen kategori linkleri ---
     resim1 = tam(site, next(((x.get("resim") or [""])[0] for x in urunler if x.get("resim")), ""))
     magaza_ld = {
-        "@context": "https://schema.org", "@type": "ShoeStore", "name": mag, "url": site + "/",
+        "@context": "https://schema.org", "@type": "OnlineStore", "@id": site + "/#magaza", "name": mag, "url": site + "/",
         "description": "Kadın ve erkek ayakkabı, bot, babet ve terlik. Kapıda ödeme, ücretsiz kargo.",
         "telephone": "+" + wa if wa else None,
-        "address": {"@type": "PostalAddress", "addressLocality": ayar.get("sehir", ""), "addressCountry": "TR"},
+        "contactPoint": {"@type": "ContactPoint", "telephone": "+" + wa, "contactType": "customer service",
+                         "availableLanguage": "Turkish", "areaServed": "TR"} if wa else None,
         "areaServed": "TR", "currenciesAccepted": "TRY", "paymentAccepted": "Kapıda ödeme",
+        "hasMerchantReturnPolicy": iade_politikasi(site),
+        "hasShippingService": kargo_hizmeti(),
     }
     if resim1:
         magaza_ld["image"] = resim1
@@ -319,6 +457,8 @@ def uret(cikti, ayar, site_klasoru):
     ]))
     linkler = ('<nav class="wrap seo-linkler" aria-label="Kategoriler"><h3>Kategoriler</h3><div>'
                + '<a href="/yeni-sezon.html">Yeni sezon</a>'
-               + "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri) + "</div></nav>")
+               + "".join(f'<a href="/{s}.html">{e(a)}</a>' for a, s in kat_linkleri)
+               + '<a href="/sss.html">Sık sorulan sorular</a><a href="/iade-ve-teslimat.html">Teslimat ve iade</a>'
+               + "</div></nav>")
     print(f"SEO: {len(urunler)} ürün sayfası, {len(sirali)} kategori sayfası, sitemap.xml ({len(sitemap)} adres)")
     return head, linkler
