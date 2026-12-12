@@ -1,0 +1,2651 @@
+{
+ "paylasilan": {
+  "2026-12-06:hikaye1": {
+   "atlandi": "saati çok geçti"
+  },
+  "2026-12-06:gonderi": {
+   "medya": "17921064975495068",
+   "zaman": "2026-12-06T14:46+03:00"
+  },
+  "2026-12-06:hikaye2": {
+   "medya": "18127374595961131",
+   "zaman": "2026-12-06T16:00+03:00"
+  },
+  "2026-12-06:reels": {
+   "medya": "18001606983101306",
+   "zaman": "2026-12-06T20:01+03:00"
+  },
+  "2026-12-06:hikaye3": {
+   "medya": "18395144671239298",
+   "zaman": "2026-12-06T22:01+03:00"
+  },
+  "2026-12-07:hikaye1": {
+   "medya": "18135953551823428",
+   "zaman": "2026-12-07T10:01+03:00"
+  },
+  "2026-12-07:gonderi": {
+   "medya": "18120435194112966",
+   "zaman": "2026-12-07T12:31+03:00"
+  },
+  "2026-12-07:hikaye2": {
+   "medya": "18178351903454921",
+   "zaman": "2026-12-07T15:31+03:00"
+  },
+  "2026-12-07:reels": {
+   "medya": "18140866894658815",
+   "zaman": "2026-12-07T20:01+03:00"
+  },
+  "2026-12-07:hikaye3": {
+   "medya": "18081935891423937",
+   "zaman": "2026-12-07T21:31+03:00"
+  },
+  "2026-12-08:hikaye1": {
+   "medya": "18414255289165816",
+   "zaman": "2026-12-08T10:01+03:00"
+  },
+  "2026-12-08:gonderi": {
+   "medya": "18084471236722841",
+   "zaman": "2026-12-08T12:31+03:00"
+  },
+  "2026-12-08:hikaye2": {
+   "medya": "18108060137356686",
+   "zaman": "2026-12-08T15:31+03:00"
+  },
+  "2026-12-08:reels": {
+   "medya": "17973276285198497",
+   "zaman": "2026-12-08T20:01+03:00"
+  },
+  "2026-12-08:hikaye3": {
+   "medya": "18146748757614703",
+   "zaman": "2026-12-08T21:31+03:00"
+  },
+  "2026-12-09:hikaye1": {
+   "medya": "18137280064870164",
+   "zaman": "2026-12-09T10:01+03:00"
+  },
+  "2026-12-09:gonderi": {
+   "medya": "17915312211307964",
+   "zaman": "2026-12-09T12:31+03:00"
+  },
+  "2026-12-09:hikaye2": {
+   "medya": "18620045083064309",
+   "zaman": "2026-12-09T15:31+03:00"
+  },
+  "2026-12-09:reels": {
+   "medya": "17947671561390204",
+   "zaman": "2026-12-09T20:02+03:00"
+  },
+  "2026-12-09:hikaye3": {
+   "medya": "18240630151317796",
+   "zaman": "2026-12-09T21:31+03:00"
+  },
+  "2026-12-10:hikaye1": {
+   "medya": "18156437635558465",
+   "zaman": "2026-12-10T10:01+03:00"
+  },
+  "2026-12-10:gonderi": {
+   "medya": "18124846696962752",
+   "zaman": "2026-12-10T12:31+03:00"
+  },
+  "2026-12-10:hikaye2": {
+   "medya": "18155373250550991",
+   "zaman": "2026-12-10T15:31+03:00"
+  },
+  "2026-12-10:reels": {
+   "medya": "18126065770942957",
+   "zaman": "2026-12-10T20:01+03:00"
+  },
+  "2026-12-10:hikaye3": {
+   "medya": "18102067733109435",
+   "zaman": "2026-12-10T21:31+03:00"
+  },
+  "2026-12-11:hikaye1": {
+   "medya": "18156532564506589",
+   "zaman": "2026-12-11T10:01+03:00"
+  },
+  "2026-12-11:gonderi": {
+   "medya": "18160196527460527",
+   "zaman": "2026-12-11T12:31+03:00"
+  },
+  "2026-12-11:hikaye2": {
+   "medya": "17996005245118288",
+   "zaman": "2026-12-11T15:31+03:00"
+  },
+  "2026-12-11:reels": {
+   "medya": "18031859603704381",
+   "zaman": "2026-12-11T20:01+03:00"
+  },
+  "2026-12-11:hikaye3": {
+   "medya": "18113997521218868",
+   "zaman": "2026-12-11T21:31+03:00"
+  },
+  "2026-12-12:hikaye1": {
+   "medya": "18043485659850591",
+   "zaman": "2026-12-12T10:01+03:00"
+  },
+  "2026-12-12:gonderi": {
+   "medya": "18496899268118263",
+   "zaman": "2026-12-12T12:31+03:00"
+  }
+ },
+ "medya": {
+  "17921064975495068": {
+   "tur": "gonderi",
+   "modeller": [
+    {
+     "no": 1,
+     "ad": "Crow Erkek Bot",
+     "fiyat": 1899,
+     "link": "https://noverayakkabi.com/#u-NOVERMN229F2340SH"
+    },
+    {
+     "no": 2,
+     "ad": "JY999 Strike Bağcıklı Süet",
+     "fiyat": 2299,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-245120"
+    },
+    {
+     "no": 3,
+     "ad": "JY799 Verton Bağcıklı Cilt",
+     "fiyat": 1899,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-564781"
+    },
+    {
+     "no": 4,
+     "ad": "JY799 Verton Bağcıklı Cilt",
+     "fiyat": 1899,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-548793"
+    }
+   ],
+   "gun": "2026-12-06"
+  },
+  "18127374595961131": {
+   "tur": "hikaye2",
+   "ad": "ALMILA Fermuarlı Lastikli",
+   "fiyat": 1699,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-674547",
+   "gun": "2026-12-06"
+  },
+  "18001606983101306": {
+   "tur": "reels",
+   "ad": "ALMILA Fermuarlı Lastikli",
+   "fiyat": 1699,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-674547",
+   "gun": "2026-12-06"
+  },
+  "18395144671239298": {
+   "tur": "hikaye3",
+   "ad": "ALMILA Fermuarlı Lastikli",
+   "fiyat": 1699,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-674547",
+   "gun": "2026-12-06"
+  },
+  "18135953551823428": {
+   "tur": "hikaye1",
+   "ad": "JY207 Oslo Bağcıklı Süet Spor",
+   "fiyat": 1749,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-275631",
+   "gun": "2026-12-07"
+  },
+  "18120435194112966": {
+   "tur": "gonderi",
+   "modeller": [
+    {
+     "no": 1,
+     "ad": "Fiora Süet Kalın Topuklu",
+     "fiyat": 1649,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENMRC04BT04A"
+    },
+    {
+     "no": 2,
+     "ad": "Fiora Süet Kalın Topuklu",
+     "fiyat": 1649,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENMRC04BT04B"
+    },
+    {
+     "no": 3,
+     "ad": "Nadia Kalın",
+     "fiyat": 1649,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENMRC05BT05A"
+    },
+    {
+     "no": 4,
+     "ad": "Nadia Kalın",
+     "fiyat": 1649,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENMRC05BT05D"
+    }
+   ],
+   "gun": "2026-12-07"
+  },
+  "18178351903454921": {
+   "tur": "hikaye2",
+   "ad": "JY207 Oslo Bağcıklı Süet Spor",
+   "fiyat": 1749,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-275631",
+   "gun": "2026-12-07"
+  },
+  "18140866894658815": {
+   "tur": "reels",
+   "ad": "JY207 Oslo Bağcıklı Süet Spor",
+   "fiyat": 1749,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-275631",
+   "gun": "2026-12-07"
+  },
+  "18081935891423937": {
+   "tur": "hikaye3",
+   "ad": "JY207 Oslo Bağcıklı Süet Spor",
+   "fiyat": 1749,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-275631",
+   "gun": "2026-12-07"
+  },
+  "18414255289165816": {
+   "tur": "hikaye1",
+   "ad": "JOLIE Düz İçi Kürklü Kısa Süet",
+   "fiyat": 1599,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-339485",
+   "gun": "2026-12-08"
+  },
+  "18084471236722841": {
+   "tur": "gonderi",
+   "modeller": [
+    {
+     "no": 1,
+     "ad": "JY799 Verton Bağcıklı Cilt",
+     "fiyat": 1899,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-545872"
+    },
+    {
+     "no": 2,
+     "ad": "JY799 Verton Bağcıklı Cilt",
+     "fiyat": 1899,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-212548"
+    },
+    {
+     "no": 3,
+     "ad": "JY999 Strike Bağcıklı Cilt",
+     "fiyat": 2299,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-542789"
+    },
+    {
+     "no": 4,
+     "ad": "JY999 Strike Bağcıklı Cilt",
+     "fiyat": 2299,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-256741"
+    }
+   ],
+   "gun": "2026-12-08"
+  },
+  "18108060137356686": {
+   "tur": "hikaye2",
+   "ad": "JOLIE Düz İçi Kürklü Kısa Süet",
+   "fiyat": 1599,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-339485",
+   "gun": "2026-12-08"
+  },
+  "17973276285198497": {
+   "tur": "reels",
+   "ad": "JOLIE Düz İçi Kürklü Kısa Süet",
+   "fiyat": 1599,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-339485",
+   "gun": "2026-12-08"
+  },
+  "18146748757614703": {
+   "tur": "hikaye3",
+   "ad": "JOLIE Düz İçi Kürklü Kısa Süet",
+   "fiyat": 1599,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-339485",
+   "gun": "2026-12-08"
+  },
+  "18137280064870164": {
+   "tur": "hikaye1",
+   "ad": "JY207 Oslo Bağcıklı Cilt Spor",
+   "fiyat": 1499,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-242963",
+   "gun": "2026-12-09"
+  },
+  "17915312211307964": {
+   "tur": "gonderi",
+   "modeller": [
+    {
+     "no": 1,
+     "ad": "Fiora Acı Süet Kalın",
+     "fiyat": 1449,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENMRC04BT04C"
+    },
+    {
+     "no": 2,
+     "ad": "Nadia Kalın Topuklu",
+     "fiyat": 1449,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENMRC05BT05B"
+    },
+    {
+     "no": 3,
+     "ad": "LEILA Düz ve Kalın İçi Kürklü",
+     "fiyat": 1399,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-968745"
+    },
+    {
+     "no": 4,
+     "ad": "KATYA Fermuarlı Topuklu Kürk",
+     "fiyat": 1599,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-969875"
+    }
+   ],
+   "gun": "2026-12-09"
+  },
+  "18620045083064309": {
+   "tur": "hikaye2",
+   "ad": "JY207 Oslo Bağcıklı Cilt Spor",
+   "fiyat": 1499,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-242963",
+   "gun": "2026-12-09"
+  },
+  "17947671561390204": {
+   "tur": "reels",
+   "ad": "JY207 Oslo Bağcıklı Cilt Spor",
+   "fiyat": 1499,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-242963",
+   "gun": "2026-12-09"
+  },
+  "18240630151317796": {
+   "tur": "hikaye3",
+   "ad": "JY207 Oslo Bağcıklı Cilt Spor",
+   "fiyat": 1499,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-242963",
+   "gun": "2026-12-09"
+  },
+  "18156437635558465": {
+   "tur": "hikaye1",
+   "ad": "LARISSA Fermuarlı Topuklu Bot",
+   "fiyat": 1599,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-232658",
+   "gun": "2026-12-10"
+  },
+  "18124846696962752": {
+   "tur": "gonderi",
+   "modeller": [
+    {
+     "no": 1,
+     "ad": "Swat Erkek Bot",
+     "fiyat": 1599,
+     "link": "https://noverayakkabi.com/#u-NOVERMN113I1225140KE"
+    },
+    {
+     "no": 2,
+     "ad": "Erkek Bot",
+     "fiyat": 1749,
+     "link": "https://noverayakkabi.com/#u-NOVERMN2433S2031SH"
+    },
+    {
+     "no": 3,
+     "ad": "Yukon Erkek Bot",
+     "fiyat": 1649,
+     "link": "https://noverayakkabi.com/#u-NOVERMN227I25152KE"
+    },
+    {
+     "no": 4,
+     "ad": "Erkek Bot",
+     "fiyat": 1749,
+     "link": "https://noverayakkabi.com/#u-NOVERMN2433F2031SH"
+    }
+   ],
+   "gun": "2026-12-10"
+  },
+  "18155373250550991": {
+   "tur": "hikaye2",
+   "ad": "LARISSA Fermuarlı Topuklu Bot",
+   "fiyat": 1599,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-232658",
+   "gun": "2026-12-10"
+  },
+  "18126065770942957": {
+   "tur": "reels",
+   "ad": "LARISSA Fermuarlı Topuklu Bot",
+   "fiyat": 1599,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-232658",
+   "gun": "2026-12-10"
+  },
+  "18102067733109435": {
+   "tur": "hikaye3",
+   "ad": "LARISSA Fermuarlı Topuklu Bot",
+   "fiyat": 1599,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-232658",
+   "gun": "2026-12-10"
+  },
+  "18156532564506589": {
+   "tur": "hikaye1",
+   "ad": "JY206 Ottawa Bağcıklı Cilt",
+   "fiyat": 1499,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-242789",
+   "gun": "2026-12-11"
+  },
+  "18160196527460527": {
+   "tur": "gonderi",
+   "modeller": [
+    {
+     "no": 1,
+     "ad": "JOLIE Düz İçi Kürklü Kısa Süet",
+     "fiyat": 1399,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-409576"
+    },
+    {
+     "no": 2,
+     "ad": "ALMILA Fermuarlı Lastikli",
+     "fiyat": 1449,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-674547"
+    },
+    {
+     "no": 3,
+     "ad": "Nadia Kroko Kalın",
+     "fiyat": 1449,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENMRC05BT05E"
+    },
+    {
+     "no": 4,
+     "ad": "KATYA Fermuarlı Topuklu Kürk",
+     "fiyat": 1599,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-521463"
+    }
+   ],
+   "gun": "2026-12-11"
+  },
+  "17996005245118288": {
+   "tur": "hikaye2",
+   "ad": "JY206 Ottawa Bağcıklı Cilt",
+   "fiyat": 1499,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-242789",
+   "gun": "2026-12-11"
+  },
+  "18031859603704381": {
+   "tur": "reels",
+   "ad": "JY206 Ottawa Bağcıklı Cilt",
+   "fiyat": 1499,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-242789",
+   "gun": "2026-12-11"
+  },
+  "18113997521218868": {
+   "tur": "hikaye3",
+   "ad": "JY206 Ottawa Bağcıklı Cilt",
+   "fiyat": 1499,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-242789",
+   "gun": "2026-12-11"
+  },
+  "18043485659850591": {
+   "tur": "hikaye1",
+   "ad": "ALMILA Fermuarlı Lastikli",
+   "fiyat": 1449,
+   "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-258745",
+   "gun": "2026-12-12"
+  },
+  "18496899268118263": {
+   "tur": "gonderi",
+   "modeller": [
+    {
+     "no": 1,
+     "ad": "JY999 Strike Bağcıklı Cilt",
+     "fiyat": 2099,
+     "link": "https://noverayakkabi.com/#u-NOVERMOOIENJY-353684"
+    },
+    {
+     "no": 2,
+     "ad": "Harmany Erkek Bot",
+     "fiyat": 1449,
+     "link": "https://noverayakkabi.com/#u-NOVERMN069K1225140TB"
+    },
+    {
+     "no": 3,
+     "ad": "Swat Erkek Bot",
+     "fiyat": 1599,
+     "link": "https://noverayakkabi.com/#u-NOVERMN113I2225140SH"
+    },
+    {
+     "no": 4,
+     "ad": "Roma Erkek Bot",
+     "fiyat": 1449,
+     "link": "https://noverayakkabi.com/#u-NOVERMN258I15394BO"
+    }
+   ],
+   "gun": "2026-12-12"
+  }
+ },
+ "yanitlanan": [],
+ "hata": {},
+ "istatistik": {
+  "gunluk": {
+   "2026-12-06": {
+    "zaman": "2026-12-06T23:01+03:00",
+    "takipci": 32,
+    "takip": 21,
+    "gonderi_sayisi": 29,
+    "medya": [
+     {
+      "id": "18001606983101306",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-06T17:01:43+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nALMILA Fermuarlı Lastikli 1.699 TL",
+      "link": "https://www.instagram.com/reel/DgnV6ejA659/",
+      "icgoru": null
+     },
+     {
+      "id": "17921064975495068",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-06T11:46:08+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Crow Erkek Bot · 1.899 TL\n2) JY999",
+      "link": "https://www.instagram.com/p/Dgmx1U0DJD1/",
+      "icgoru": null
+     },
+     {
+      "id": "18355934965270058",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:09:49+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.899 TL\n\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgaYD_MkXnq/",
+      "icgoru": null
+     },
+     {
+      "id": "18509325571097646",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:05:57+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Fiora süet kışlık bot 🤎 Kalın topuklu, gün boyu rahat. 1.649 TL\nKapıda ödeme · Ü",
+      "link": "https://www.instagram.com/reel/DgaXfJNRbIC/",
+      "icgoru": null
+     },
+     {
+      "id": "18185628589430923",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:09:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Harmany erkek bot. Kotla da kumaş pantolonla da şık. 1.649 TL\nKapıda ödeme · Ücr",
+      "link": "https://www.instagram.com/reel/DgYHziNRgg2/",
+      "icgoru": null
+     },
+     {
+      "id": "17914751319589957",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:07:09+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY165 Elite Bağcıklı Cilt Erkek Günlük Sneaker Ayakkabı CBT - Beyaz\n\n💰 1.699 TL\n",
+      "link": "https://www.instagram.com/p/DgYHj-LkeVp/",
+      "icgoru": null
+     },
+     {
+      "id": "18025467251927056",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:58:41+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.399 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGl6fEYOk/",
+      "icgoru": null
+     },
+     {
+      "id": "18144805972722458",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:55:46+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.599 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGQmeEdu_/",
+      "icgoru": null
+     },
+     {
+      "id": "17917936431558508",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:37:42+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Katya kürk detaylı kadın bot. Ortopedik taban, fermuarlı, sıcacık. 1.849 TL\nKapı",
+      "link": "https://www.instagram.com/reel/DgXvjkWRXyp/",
+      "icgoru": null
+     },
+     {
+      "id": "17999530698107775",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:27:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CST - Siyah\n\n💰 1.899 TL\n\n👟 Num",
+      "link": "https://www.instagram.com/p/DgXuc_1EWVi/",
+      "icgoru": null
+     },
+     {
+      "id": "17918220546549731",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:24:57+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LARISSA Fermuarlı Ortopedik Taban Topuklu Kadın Bot CST - Siyah\n\n💰 1.799 TL\n\n👟 N",
+      "link": "https://www.instagram.com/p/DgXuIbgkbpk/",
+      "icgoru": null
+     },
+     {
+      "id": "17907110289672703",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T14:05:49+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "BLOOM Bağcıklı Fermuarlı Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.749 TL\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgVAR-XEZL5/",
+      "icgoru": null
+     },
+     {
+      "id": "17973172550964917",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T12:02:05+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Santoni CRT Spor Erkek Ayakkabı BEYAZ\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 44\n🚚 Üc",
+      "link": "https://www.instagram.com/p/DgUyHzuEfq0/",
+      "icgoru": null
+     },
+     {
+      "id": "18097154108690129",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:45:15+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Fusion Erkek Spor Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgUwMa7EZod/",
+      "icgoru": null
+     },
+     {
+      "id": "17975265204191894",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:40:46+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CST Estrella Erkek Ayakkabı SIYAH\n\n💰 1.549 TL\n👟 Numaralar: 36 · 37 · 39 · 40 · 4",
+      "link": "https://www.instagram.com/p/DgUvrsJEcH-/",
+      "icgoru": null
+     },
+     {
+      "id": "18092933246686965",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:37:30+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Santoni GBT Spor Erkek Ayakkabı BEYAZ/MAVI\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 43",
+      "link": "https://www.instagram.com/p/DgUvTvvkXii/",
+      "icgoru": null
+     },
+     {
+      "id": "17887244997526507",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T15:56:00+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Triko Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 39 · 40 · 41 · 42 · 43 · 44 ",
+      "link": "https://www.instagram.com/p/DgSoGHtkdaO/",
+      "icgoru": null
+     },
+     {
+      "id": "18067962188548460",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T14:18:45+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY206 Ottawa Bağcıklı Ortopedik Taban Cilt Erkek Spor Bot CBT - Siyah\n\n💰 1.749 T",
+      "link": "https://www.instagram.com/p/DgSc966kWiF/",
+      "icgoru": null
+     },
+     {
+      "id": "17994835203113487",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:18:38+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CBT Mirror Non Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 36 · 37 · 38 · 39 ·",
+      "link": "https://www.instagram.com/p/DgSIWtMEUxN/",
+      "icgoru": null
+     },
+     {
+      "id": "18038123855891384",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:13:09+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "İpekyol Garni KT SIYAH\n\n💰 1.399 TL\n👟 Numaralar: 36 · 37 · 38 · 39 · 40 · 41 · 42",
+      "link": "https://www.instagram.com/p/DgSHubhEfdB/",
+      "icgoru": null
+     },
+     {
+      "id": "18184359304440149",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:17:21+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Lüx Süet Erkek Ayakkabı SIYAH / HAKI\n\n💰 1.399 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgRYJDpkYeU/",
+      "icgoru": null
+     },
+     {
+      "id": "18140877670678380",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:12:20+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TOKYO Bağcıklı Ortopedik Taban Triko Detaylı Kadın Spor Ayakkabı TBT - Gri/Turun",
+      "link": "https://www.instagram.com/p/DgRXkTlETw-/",
+      "icgoru": null
+     },
+     {
+      "id": "18074494931772368",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:10:48+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "PRAG Bağcıklı Ortopedik Taban Desenli Kadın Sneaker Spor Ayakkabı CTT - Ten\n\n💰 1",
+      "link": "https://www.instagram.com/p/DgRXZF2kddZ/",
+      "icgoru": null
+     },
+     {
+      "id": "18257447824309503",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:45:09+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "LENA Bağcıklı Fermuarlı Ortopedik Taban Topuklu Süet Kadın Bot STT - Taba\n\n💰 1.8",
+      "link": "https://www.instagram.com/p/DgQrQhcEbta/",
+      "icgoru": null
+     },
+     {
+      "id": "18082518479771732",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:40:40+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "KATYA Fermuarlı Ortopedik Taban Topuklu Kürk Detaylı Süet Kadın Bot STT - Ten\n\n💰",
+      "link": "https://www.instagram.com/p/DgQqvuJEaGz/",
+      "icgoru": null
+     },
+     {
+      "id": "17958380919035778",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:22:12+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "FST Military Erkek Bot SIYAH\n\n💰 1.899 TL\n👟 Numaralar: 40 · 41 · 42\n🚚 Ücretsiz ka",
+      "link": "https://www.instagram.com/p/DgQooZ5ETJ_/",
+      "icgoru": null
+     },
+     {
+      "id": "18111620375525775",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:19:58+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "GTB Ghost Line Erkek Bot TABA\n\n💰 1.849 TL\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 ",
+      "link": "https://www.instagram.com/p/DgQoYB4kVKR/",
+      "icgoru": null
+     },
+     {
+      "id": "17963635689066899",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:16:53+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "RT Tricot Erkek Ayakkabı GRI\n\n💰 1.549 TL\n👟 Numaralar: 38 · 39 · 40 · 41 · 42 · 4",
+      "link": "https://www.instagram.com/p/DgQoBgdETRb/",
+      "icgoru": null
+     },
+     {
+      "id": "17984472534068740",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:14:07+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CST Flatline Erkek Ayakkabı SIYAH\n\n💰 1.599 TL\n👟 Numaralar: 39 · 40 · 41\n🚚 Ücrets",
+      "link": "https://www.instagram.com/p/DgQntOyETPT/",
+      "icgoru": null
+     }
+    ],
+    "hikayeler": [
+     {
+      "id": "18395144671239298",
+      "zaman": "2026-12-06T19:01:21+0000",
+      "bot_turu": "hikaye3",
+      "icgoru": null
+     },
+     {
+      "id": "18127374595961131",
+      "zaman": "2026-12-06T13:00:01+0000",
+      "bot_turu": "hikaye2",
+      "icgoru": null
+     }
+    ]
+   },
+   "2026-12-07": {
+    "zaman": "2026-12-07T23:01+03:00",
+    "takipci": 30,
+    "takip": 21,
+    "gonderi_sayisi": 31,
+    "medya": [
+     {
+      "id": "18140866894658815",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-07T17:01:38+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "3 renk, tek model ✨ Hangi rengi seçerdin? Yorumlara yaz 👇\n\nJY207 Oslo Bağcıklı S",
+      "link": "https://www.instagram.com/reel/Dgp6tQzqdGU/",
+      "icgoru": null
+     },
+     {
+      "id": "18120435194112966",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-07T09:31:26+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Kadın Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Fiora Süet Kalın Topuklu · 1.649 T",
+      "link": "https://www.instagram.com/p/DgpHOt8Hxir/",
+      "icgoru": null
+     },
+     {
+      "id": "18001606983101306",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-06T17:01:43+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nALMILA Fermuarlı Lastikli 1.699 TL",
+      "link": "https://www.instagram.com/reel/DgnV6ejA659/",
+      "icgoru": null
+     },
+     {
+      "id": "17921064975495068",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-06T11:46:08+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Crow Erkek Bot · 1.899 TL\n2) JY999",
+      "link": "https://www.instagram.com/p/Dgmx1U0DJD1/",
+      "icgoru": null
+     },
+     {
+      "id": "18355934965270058",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:09:49+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.899 TL\n\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgaYD_MkXnq/",
+      "icgoru": null
+     },
+     {
+      "id": "18509325571097646",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:05:57+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Fiora süet kışlık bot 🤎 Kalın topuklu, gün boyu rahat. 1.649 TL\nKapıda ödeme · Ü",
+      "link": "https://www.instagram.com/reel/DgaXfJNRbIC/",
+      "icgoru": null
+     },
+     {
+      "id": "18185628589430923",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:09:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Harmany erkek bot. Kotla da kumaş pantolonla da şık. 1.649 TL\nKapıda ödeme · Ücr",
+      "link": "https://www.instagram.com/reel/DgYHziNRgg2/",
+      "icgoru": null
+     },
+     {
+      "id": "17914751319589957",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:07:09+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY165 Elite Bağcıklı Cilt Erkek Günlük Sneaker Ayakkabı CBT - Beyaz\n\n💰 1.699 TL\n",
+      "link": "https://www.instagram.com/p/DgYHj-LkeVp/",
+      "icgoru": null
+     },
+     {
+      "id": "18025467251927056",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:58:41+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.399 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGl6fEYOk/",
+      "icgoru": null
+     },
+     {
+      "id": "18144805972722458",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:55:46+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.599 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGQmeEdu_/",
+      "icgoru": null
+     },
+     {
+      "id": "17917936431558508",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:37:42+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Katya kürk detaylı kadın bot. Ortopedik taban, fermuarlı, sıcacık. 1.849 TL\nKapı",
+      "link": "https://www.instagram.com/reel/DgXvjkWRXyp/",
+      "icgoru": null
+     },
+     {
+      "id": "17999530698107775",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:27:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CST - Siyah\n\n💰 1.899 TL\n\n👟 Num",
+      "link": "https://www.instagram.com/p/DgXuc_1EWVi/",
+      "icgoru": null
+     },
+     {
+      "id": "17918220546549731",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:24:57+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LARISSA Fermuarlı Ortopedik Taban Topuklu Kadın Bot CST - Siyah\n\n💰 1.799 TL\n\n👟 N",
+      "link": "https://www.instagram.com/p/DgXuIbgkbpk/",
+      "icgoru": null
+     },
+     {
+      "id": "17907110289672703",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T14:05:49+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "BLOOM Bağcıklı Fermuarlı Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.749 TL\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgVAR-XEZL5/",
+      "icgoru": null
+     },
+     {
+      "id": "17973172550964917",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T12:02:05+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Santoni CRT Spor Erkek Ayakkabı BEYAZ\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 44\n🚚 Üc",
+      "link": "https://www.instagram.com/p/DgUyHzuEfq0/",
+      "icgoru": null
+     },
+     {
+      "id": "18097154108690129",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:45:15+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Fusion Erkek Spor Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgUwMa7EZod/",
+      "icgoru": null
+     },
+     {
+      "id": "17975265204191894",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:40:46+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CST Estrella Erkek Ayakkabı SIYAH\n\n💰 1.549 TL\n👟 Numaralar: 36 · 37 · 39 · 40 · 4",
+      "link": "https://www.instagram.com/p/DgUvrsJEcH-/",
+      "icgoru": null
+     },
+     {
+      "id": "18092933246686965",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:37:30+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Santoni GBT Spor Erkek Ayakkabı BEYAZ/MAVI\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 43",
+      "link": "https://www.instagram.com/p/DgUvTvvkXii/",
+      "icgoru": null
+     },
+     {
+      "id": "17887244997526507",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T15:56:00+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Triko Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 39 · 40 · 41 · 42 · 43 · 44 ",
+      "link": "https://www.instagram.com/p/DgSoGHtkdaO/",
+      "icgoru": null
+     },
+     {
+      "id": "18067962188548460",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T14:18:45+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY206 Ottawa Bağcıklı Ortopedik Taban Cilt Erkek Spor Bot CBT - Siyah\n\n💰 1.749 T",
+      "link": "https://www.instagram.com/p/DgSc966kWiF/",
+      "icgoru": null
+     },
+     {
+      "id": "17994835203113487",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:18:38+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CBT Mirror Non Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 36 · 37 · 38 · 39 ·",
+      "link": "https://www.instagram.com/p/DgSIWtMEUxN/",
+      "icgoru": null
+     },
+     {
+      "id": "18038123855891384",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:13:09+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "İpekyol Garni KT SIYAH\n\n💰 1.399 TL\n👟 Numaralar: 36 · 37 · 38 · 39 · 40 · 41 · 42",
+      "link": "https://www.instagram.com/p/DgSHubhEfdB/",
+      "icgoru": null
+     },
+     {
+      "id": "18184359304440149",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:17:21+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Lüx Süet Erkek Ayakkabı SIYAH / HAKI\n\n💰 1.399 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgRYJDpkYeU/",
+      "icgoru": null
+     },
+     {
+      "id": "18140877670678380",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:12:20+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TOKYO Bağcıklı Ortopedik Taban Triko Detaylı Kadın Spor Ayakkabı TBT - Gri/Turun",
+      "link": "https://www.instagram.com/p/DgRXkTlETw-/",
+      "icgoru": null
+     },
+     {
+      "id": "18074494931772368",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:10:48+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "PRAG Bağcıklı Ortopedik Taban Desenli Kadın Sneaker Spor Ayakkabı CTT - Ten\n\n💰 1",
+      "link": "https://www.instagram.com/p/DgRXZF2kddZ/",
+      "icgoru": null
+     },
+     {
+      "id": "18257447824309503",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:45:09+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "LENA Bağcıklı Fermuarlı Ortopedik Taban Topuklu Süet Kadın Bot STT - Taba\n\n💰 1.8",
+      "link": "https://www.instagram.com/p/DgQrQhcEbta/",
+      "icgoru": null
+     },
+     {
+      "id": "18082518479771732",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:40:40+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "KATYA Fermuarlı Ortopedik Taban Topuklu Kürk Detaylı Süet Kadın Bot STT - Ten\n\n💰",
+      "link": "https://www.instagram.com/p/DgQqvuJEaGz/",
+      "icgoru": null
+     },
+     {
+      "id": "17958380919035778",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:22:12+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "FST Military Erkek Bot SIYAH\n\n💰 1.899 TL\n👟 Numaralar: 40 · 41 · 42\n🚚 Ücretsiz ka",
+      "link": "https://www.instagram.com/p/DgQooZ5ETJ_/",
+      "icgoru": null
+     },
+     {
+      "id": "18111620375525775",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:19:58+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "GTB Ghost Line Erkek Bot TABA\n\n💰 1.849 TL\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 ",
+      "link": "https://www.instagram.com/p/DgQoYB4kVKR/",
+      "icgoru": null
+     },
+     {
+      "id": "17963635689066899",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:16:53+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "RT Tricot Erkek Ayakkabı GRI\n\n💰 1.549 TL\n👟 Numaralar: 38 · 39 · 40 · 41 · 42 · 4",
+      "link": "https://www.instagram.com/p/DgQoBgdETRb/",
+      "icgoru": null
+     }
+    ],
+    "hikayeler": [
+     {
+      "id": "18081935891423937",
+      "zaman": "2026-12-07T18:31:10+0000",
+      "bot_turu": "hikaye3",
+      "icgoru": null
+     },
+     {
+      "id": "18178351903454921",
+      "zaman": "2026-12-07T12:31:12+0000",
+      "bot_turu": "hikaye2",
+      "icgoru": null
+     },
+     {
+      "id": "18135953551823428",
+      "zaman": "2026-12-07T07:01:14+0000",
+      "bot_turu": "hikaye1",
+      "icgoru": null
+     }
+    ]
+   },
+   "2026-12-08": {
+    "zaman": "2026-12-08T23:01+03:00",
+    "takipci": 30,
+    "takip": 21,
+    "gonderi_sayisi": 33,
+    "medya": [
+     {
+      "id": "17973276285198497",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-08T17:01:30+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nJOLIE Düz İçi Kürklü Kısa Süet 1.5",
+      "link": "https://www.instagram.com/reel/DgsfgFUhmVq/",
+      "icgoru": null
+     },
+     {
+      "id": "18084471236722841",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-08T09:31:23+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) JY799 Verton Bağcıklı Cilt · 1.899",
+      "link": "https://www.instagram.com/p/DgrsBaIF1Tq/",
+      "icgoru": null
+     },
+     {
+      "id": "18140866894658815",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-07T17:01:38+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "3 renk, tek model ✨ Hangi rengi seçerdin? Yorumlara yaz 👇\n\nJY207 Oslo Bağcıklı S",
+      "link": "https://www.instagram.com/reel/Dgp6tQzqdGU/",
+      "icgoru": null
+     },
+     {
+      "id": "18120435194112966",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-07T09:31:26+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Kadın Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Fiora Süet Kalın Topuklu · 1.649 T",
+      "link": "https://www.instagram.com/p/DgpHOt8Hxir/",
+      "icgoru": null
+     },
+     {
+      "id": "18001606983101306",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-06T17:01:43+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nALMILA Fermuarlı Lastikli 1.699 TL",
+      "link": "https://www.instagram.com/reel/DgnV6ejA659/",
+      "icgoru": null
+     },
+     {
+      "id": "17921064975495068",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-06T11:46:08+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Crow Erkek Bot · 1.899 TL\n2) JY999",
+      "link": "https://www.instagram.com/p/Dgmx1U0DJD1/",
+      "icgoru": null
+     },
+     {
+      "id": "18355934965270058",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:09:49+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.899 TL\n\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgaYD_MkXnq/",
+      "icgoru": null
+     },
+     {
+      "id": "18509325571097646",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:05:57+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Fiora süet kışlık bot 🤎 Kalın topuklu, gün boyu rahat. 1.649 TL\nKapıda ödeme · Ü",
+      "link": "https://www.instagram.com/reel/DgaXfJNRbIC/",
+      "icgoru": null
+     },
+     {
+      "id": "18185628589430923",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:09:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Harmany erkek bot. Kotla da kumaş pantolonla da şık. 1.649 TL\nKapıda ödeme · Ücr",
+      "link": "https://www.instagram.com/reel/DgYHziNRgg2/",
+      "icgoru": null
+     },
+     {
+      "id": "17914751319589957",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:07:09+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY165 Elite Bağcıklı Cilt Erkek Günlük Sneaker Ayakkabı CBT - Beyaz\n\n💰 1.699 TL\n",
+      "link": "https://www.instagram.com/p/DgYHj-LkeVp/",
+      "icgoru": null
+     },
+     {
+      "id": "18025467251927056",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:58:41+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.399 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGl6fEYOk/",
+      "icgoru": null
+     },
+     {
+      "id": "18144805972722458",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:55:46+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.599 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGQmeEdu_/",
+      "icgoru": null
+     },
+     {
+      "id": "17917936431558508",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:37:42+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Katya kürk detaylı kadın bot. Ortopedik taban, fermuarlı, sıcacık. 1.849 TL\nKapı",
+      "link": "https://www.instagram.com/reel/DgXvjkWRXyp/",
+      "icgoru": null
+     },
+     {
+      "id": "17999530698107775",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:27:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CST - Siyah\n\n💰 1.899 TL\n\n👟 Num",
+      "link": "https://www.instagram.com/p/DgXuc_1EWVi/",
+      "icgoru": null
+     },
+     {
+      "id": "17918220546549731",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:24:57+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LARISSA Fermuarlı Ortopedik Taban Topuklu Kadın Bot CST - Siyah\n\n💰 1.799 TL\n\n👟 N",
+      "link": "https://www.instagram.com/p/DgXuIbgkbpk/",
+      "icgoru": null
+     },
+     {
+      "id": "17907110289672703",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T14:05:49+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "BLOOM Bağcıklı Fermuarlı Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.749 TL\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgVAR-XEZL5/",
+      "icgoru": null
+     },
+     {
+      "id": "17973172550964917",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T12:02:05+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Santoni CRT Spor Erkek Ayakkabı BEYAZ\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 44\n🚚 Üc",
+      "link": "https://www.instagram.com/p/DgUyHzuEfq0/",
+      "icgoru": null
+     },
+     {
+      "id": "18097154108690129",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:45:15+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Fusion Erkek Spor Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgUwMa7EZod/",
+      "icgoru": null
+     },
+     {
+      "id": "17975265204191894",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:40:46+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CST Estrella Erkek Ayakkabı SIYAH\n\n💰 1.549 TL\n👟 Numaralar: 36 · 37 · 39 · 40 · 4",
+      "link": "https://www.instagram.com/p/DgUvrsJEcH-/",
+      "icgoru": null
+     },
+     {
+      "id": "18092933246686965",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:37:30+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Santoni GBT Spor Erkek Ayakkabı BEYAZ/MAVI\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 43",
+      "link": "https://www.instagram.com/p/DgUvTvvkXii/",
+      "icgoru": null
+     },
+     {
+      "id": "17887244997526507",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T15:56:00+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Triko Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 39 · 40 · 41 · 42 · 43 · 44 ",
+      "link": "https://www.instagram.com/p/DgSoGHtkdaO/",
+      "icgoru": null
+     },
+     {
+      "id": "18067962188548460",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T14:18:45+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY206 Ottawa Bağcıklı Ortopedik Taban Cilt Erkek Spor Bot CBT - Siyah\n\n💰 1.749 T",
+      "link": "https://www.instagram.com/p/DgSc966kWiF/",
+      "icgoru": null
+     },
+     {
+      "id": "17994835203113487",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:18:38+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CBT Mirror Non Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 36 · 37 · 38 · 39 ·",
+      "link": "https://www.instagram.com/p/DgSIWtMEUxN/",
+      "icgoru": null
+     },
+     {
+      "id": "18038123855891384",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:13:09+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "İpekyol Garni KT SIYAH\n\n💰 1.399 TL\n👟 Numaralar: 36 · 37 · 38 · 39 · 40 · 41 · 42",
+      "link": "https://www.instagram.com/p/DgSHubhEfdB/",
+      "icgoru": null
+     },
+     {
+      "id": "18184359304440149",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:17:21+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Lüx Süet Erkek Ayakkabı SIYAH / HAKI\n\n💰 1.399 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgRYJDpkYeU/",
+      "icgoru": null
+     },
+     {
+      "id": "18140877670678380",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:12:20+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TOKYO Bağcıklı Ortopedik Taban Triko Detaylı Kadın Spor Ayakkabı TBT - Gri/Turun",
+      "link": "https://www.instagram.com/p/DgRXkTlETw-/",
+      "icgoru": null
+     },
+     {
+      "id": "18074494931772368",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:10:48+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "PRAG Bağcıklı Ortopedik Taban Desenli Kadın Sneaker Spor Ayakkabı CTT - Ten\n\n💰 1",
+      "link": "https://www.instagram.com/p/DgRXZF2kddZ/",
+      "icgoru": null
+     },
+     {
+      "id": "18257447824309503",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:45:09+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "LENA Bağcıklı Fermuarlı Ortopedik Taban Topuklu Süet Kadın Bot STT - Taba\n\n💰 1.8",
+      "link": "https://www.instagram.com/p/DgQrQhcEbta/",
+      "icgoru": null
+     },
+     {
+      "id": "18082518479771732",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:40:40+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "KATYA Fermuarlı Ortopedik Taban Topuklu Kürk Detaylı Süet Kadın Bot STT - Ten\n\n💰",
+      "link": "https://www.instagram.com/p/DgQqvuJEaGz/",
+      "icgoru": null
+     },
+     {
+      "id": "17958380919035778",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:22:12+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "FST Military Erkek Bot SIYAH\n\n💰 1.899 TL\n👟 Numaralar: 40 · 41 · 42\n🚚 Ücretsiz ka",
+      "link": "https://www.instagram.com/p/DgQooZ5ETJ_/",
+      "icgoru": null
+     }
+    ],
+    "hikayeler": [
+     {
+      "id": "18146748757614703",
+      "zaman": "2026-12-08T18:31:11+0000",
+      "bot_turu": "hikaye3",
+      "icgoru": null
+     },
+     {
+      "id": "18108060137356686",
+      "zaman": "2026-12-08T12:31:12+0000",
+      "bot_turu": "hikaye2",
+      "icgoru": null
+     },
+     {
+      "id": "18414255289165816",
+      "zaman": "2026-12-08T07:01:23+0000",
+      "bot_turu": "hikaye1",
+      "icgoru": null
+     }
+    ]
+   },
+   "2026-12-09": {
+    "zaman": "2026-12-09T23:01+03:00",
+    "takipci": 29,
+    "takip": 22,
+    "gonderi_sayisi": 35,
+    "medya": [
+     {
+      "id": "17947671561390204",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-09T17:01:56+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Hangi rengi seçerdin? Yorumlara yaz 👇\n\nJY207 Oslo Bağcık",
+      "link": "https://www.instagram.com/reel/DgvEVX1Q46H/",
+      "icgoru": null
+     },
+     {
+      "id": "17915312211307964",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-09T09:31:42+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Kadın Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Fiora Acı Süet Kalın · 1.449 TL\n2)",
+      "link": "https://www.instagram.com/p/DguQ1P5jXf6/",
+      "icgoru": null
+     },
+     {
+      "id": "17973276285198497",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-08T17:01:30+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nJOLIE Düz İçi Kürklü Kısa Süet 1.5",
+      "link": "https://www.instagram.com/reel/DgsfgFUhmVq/",
+      "icgoru": null
+     },
+     {
+      "id": "18084471236722841",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-08T09:31:23+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) JY799 Verton Bağcıklı Cilt · 1.899",
+      "link": "https://www.instagram.com/p/DgrsBaIF1Tq/",
+      "icgoru": null
+     },
+     {
+      "id": "18140866894658815",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-07T17:01:38+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "3 renk, tek model ✨ Hangi rengi seçerdin? Yorumlara yaz 👇\n\nJY207 Oslo Bağcıklı S",
+      "link": "https://www.instagram.com/reel/Dgp6tQzqdGU/",
+      "icgoru": null
+     },
+     {
+      "id": "18120435194112966",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-07T09:31:26+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Kadın Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Fiora Süet Kalın Topuklu · 1.649 T",
+      "link": "https://www.instagram.com/p/DgpHOt8Hxir/",
+      "icgoru": null
+     },
+     {
+      "id": "18001606983101306",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-06T17:01:43+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nALMILA Fermuarlı Lastikli 1.699 TL",
+      "link": "https://www.instagram.com/reel/DgnV6ejA659/",
+      "icgoru": null
+     },
+     {
+      "id": "17921064975495068",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-06T11:46:08+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Crow Erkek Bot · 1.899 TL\n2) JY999",
+      "link": "https://www.instagram.com/p/Dgmx1U0DJD1/",
+      "icgoru": null
+     },
+     {
+      "id": "18355934965270058",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:09:49+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.899 TL\n\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgaYD_MkXnq/",
+      "icgoru": null
+     },
+     {
+      "id": "18509325571097646",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:05:57+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Fiora süet kışlık bot 🤎 Kalın topuklu, gün boyu rahat. 1.649 TL\nKapıda ödeme · Ü",
+      "link": "https://www.instagram.com/reel/DgaXfJNRbIC/",
+      "icgoru": null
+     },
+     {
+      "id": "18185628589430923",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:09:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Harmany erkek bot. Kotla da kumaş pantolonla da şık. 1.649 TL\nKapıda ödeme · Ücr",
+      "link": "https://www.instagram.com/reel/DgYHziNRgg2/",
+      "icgoru": null
+     },
+     {
+      "id": "17914751319589957",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:07:09+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY165 Elite Bağcıklı Cilt Erkek Günlük Sneaker Ayakkabı CBT - Beyaz\n\n💰 1.699 TL\n",
+      "link": "https://www.instagram.com/p/DgYHj-LkeVp/",
+      "icgoru": null
+     },
+     {
+      "id": "18025467251927056",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:58:41+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.399 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGl6fEYOk/",
+      "icgoru": null
+     },
+     {
+      "id": "18144805972722458",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:55:46+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.599 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGQmeEdu_/",
+      "icgoru": null
+     },
+     {
+      "id": "17917936431558508",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:37:42+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Katya kürk detaylı kadın bot. Ortopedik taban, fermuarlı, sıcacık. 1.849 TL\nKapı",
+      "link": "https://www.instagram.com/reel/DgXvjkWRXyp/",
+      "icgoru": null
+     },
+     {
+      "id": "17999530698107775",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:27:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CST - Siyah\n\n💰 1.899 TL\n\n👟 Num",
+      "link": "https://www.instagram.com/p/DgXuc_1EWVi/",
+      "icgoru": null
+     },
+     {
+      "id": "17918220546549731",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:24:57+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LARISSA Fermuarlı Ortopedik Taban Topuklu Kadın Bot CST - Siyah\n\n💰 1.799 TL\n\n👟 N",
+      "link": "https://www.instagram.com/p/DgXuIbgkbpk/",
+      "icgoru": null
+     },
+     {
+      "id": "17907110289672703",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T14:05:49+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "BLOOM Bağcıklı Fermuarlı Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.749 TL\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgVAR-XEZL5/",
+      "icgoru": null
+     },
+     {
+      "id": "17973172550964917",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T12:02:05+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Santoni CRT Spor Erkek Ayakkabı BEYAZ\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 44\n🚚 Üc",
+      "link": "https://www.instagram.com/p/DgUyHzuEfq0/",
+      "icgoru": null
+     },
+     {
+      "id": "18097154108690129",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:45:15+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Fusion Erkek Spor Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgUwMa7EZod/",
+      "icgoru": null
+     },
+     {
+      "id": "17975265204191894",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:40:46+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CST Estrella Erkek Ayakkabı SIYAH\n\n💰 1.549 TL\n👟 Numaralar: 36 · 37 · 39 · 40 · 4",
+      "link": "https://www.instagram.com/p/DgUvrsJEcH-/",
+      "icgoru": null
+     },
+     {
+      "id": "18092933246686965",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:37:30+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Santoni GBT Spor Erkek Ayakkabı BEYAZ/MAVI\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 43",
+      "link": "https://www.instagram.com/p/DgUvTvvkXii/",
+      "icgoru": null
+     },
+     {
+      "id": "17887244997526507",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T15:56:00+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Triko Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 39 · 40 · 41 · 42 · 43 · 44 ",
+      "link": "https://www.instagram.com/p/DgSoGHtkdaO/",
+      "icgoru": null
+     },
+     {
+      "id": "18067962188548460",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T14:18:45+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY206 Ottawa Bağcıklı Ortopedik Taban Cilt Erkek Spor Bot CBT - Siyah\n\n💰 1.749 T",
+      "link": "https://www.instagram.com/p/DgSc966kWiF/",
+      "icgoru": null
+     },
+     {
+      "id": "17994835203113487",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:18:38+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CBT Mirror Non Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 36 · 37 · 38 · 39 ·",
+      "link": "https://www.instagram.com/p/DgSIWtMEUxN/",
+      "icgoru": null
+     },
+     {
+      "id": "18038123855891384",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:13:09+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "İpekyol Garni KT SIYAH\n\n💰 1.399 TL\n👟 Numaralar: 36 · 37 · 38 · 39 · 40 · 41 · 42",
+      "link": "https://www.instagram.com/p/DgSHubhEfdB/",
+      "icgoru": null
+     },
+     {
+      "id": "18184359304440149",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:17:21+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Lüx Süet Erkek Ayakkabı SIYAH / HAKI\n\n💰 1.399 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgRYJDpkYeU/",
+      "icgoru": null
+     },
+     {
+      "id": "18140877670678380",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:12:20+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TOKYO Bağcıklı Ortopedik Taban Triko Detaylı Kadın Spor Ayakkabı TBT - Gri/Turun",
+      "link": "https://www.instagram.com/p/DgRXkTlETw-/",
+      "icgoru": null
+     },
+     {
+      "id": "18074494931772368",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:10:48+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "PRAG Bağcıklı Ortopedik Taban Desenli Kadın Sneaker Spor Ayakkabı CTT - Ten\n\n💰 1",
+      "link": "https://www.instagram.com/p/DgRXZF2kddZ/",
+      "icgoru": null
+     },
+     {
+      "id": "18257447824309503",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-27T21:45:09+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "LENA Bağcıklı Fermuarlı Ortopedik Taban Topuklu Süet Kadın Bot STT - Taba\n\n💰 1.8",
+      "link": "https://www.instagram.com/p/DgQrQhcEbta/",
+      "icgoru": null
+     }
+    ],
+    "hikayeler": [
+     {
+      "id": "18240630151317796",
+      "zaman": "2026-12-09T18:31:04+0000",
+      "bot_turu": "hikaye3",
+      "icgoru": null
+     },
+     {
+      "id": "18620045083064309",
+      "zaman": "2026-12-09T12:30:58+0000",
+      "bot_turu": "hikaye2",
+      "icgoru": null
+     },
+     {
+      "id": "18137280064870164",
+      "zaman": "2026-12-09T07:01:20+0000",
+      "bot_turu": "hikaye1",
+      "icgoru": null
+     }
+    ]
+   },
+   "2026-12-10": {
+    "zaman": "2026-12-10T23:01+03:00",
+    "takipci": 28,
+    "takip": 23,
+    "gonderi_sayisi": 37,
+    "medya": [
+     {
+      "id": "18126065770942957",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-10T17:01:43+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nLARISSA Fermuarlı Topuklu Bot İndi",
+      "link": "https://www.instagram.com/reel/DgxpGZcSvTG/",
+      "icgoru": null
+     },
+     {
+      "id": "18124846696962752",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-10T09:31:34+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Swat Erkek Bot · 1.599 TL\n2) Erkek",
+      "link": "https://www.instagram.com/p/Dgw1nbCFwXv/",
+      "icgoru": null
+     },
+     {
+      "id": "17947671561390204",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-09T17:01:56+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Hangi rengi seçerdin? Yorumlara yaz 👇\n\nJY207 Oslo Bağcık",
+      "link": "https://www.instagram.com/reel/DgvEVX1Q46H/",
+      "icgoru": null
+     },
+     {
+      "id": "17915312211307964",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-09T09:31:42+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Kadın Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Fiora Acı Süet Kalın · 1.449 TL\n2)",
+      "link": "https://www.instagram.com/p/DguQ1P5jXf6/",
+      "icgoru": null
+     },
+     {
+      "id": "17973276285198497",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-08T17:01:30+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nJOLIE Düz İçi Kürklü Kısa Süet 1.5",
+      "link": "https://www.instagram.com/reel/DgsfgFUhmVq/",
+      "icgoru": null
+     },
+     {
+      "id": "18084471236722841",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-08T09:31:23+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) JY799 Verton Bağcıklı Cilt · 1.899",
+      "link": "https://www.instagram.com/p/DgrsBaIF1Tq/",
+      "icgoru": null
+     },
+     {
+      "id": "18140866894658815",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-07T17:01:38+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "3 renk, tek model ✨ Hangi rengi seçerdin? Yorumlara yaz 👇\n\nJY207 Oslo Bağcıklı S",
+      "link": "https://www.instagram.com/reel/Dgp6tQzqdGU/",
+      "icgoru": null
+     },
+     {
+      "id": "18120435194112966",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-07T09:31:26+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Kadın Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Fiora Süet Kalın Topuklu · 1.649 T",
+      "link": "https://www.instagram.com/p/DgpHOt8Hxir/",
+      "icgoru": null
+     },
+     {
+      "id": "18001606983101306",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-06T17:01:43+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nALMILA Fermuarlı Lastikli 1.699 TL",
+      "link": "https://www.instagram.com/reel/DgnV6ejA659/",
+      "icgoru": null
+     },
+     {
+      "id": "17921064975495068",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-06T11:46:08+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Crow Erkek Bot · 1.899 TL\n2) JY999",
+      "link": "https://www.instagram.com/p/Dgmx1U0DJD1/",
+      "icgoru": null
+     },
+     {
+      "id": "18355934965270058",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:09:49+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.899 TL\n\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgaYD_MkXnq/",
+      "icgoru": null
+     },
+     {
+      "id": "18509325571097646",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:05:57+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Fiora süet kışlık bot 🤎 Kalın topuklu, gün boyu rahat. 1.649 TL\nKapıda ödeme · Ü",
+      "link": "https://www.instagram.com/reel/DgaXfJNRbIC/",
+      "icgoru": null
+     },
+     {
+      "id": "18185628589430923",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:09:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Harmany erkek bot. Kotla da kumaş pantolonla da şık. 1.649 TL\nKapıda ödeme · Ücr",
+      "link": "https://www.instagram.com/reel/DgYHziNRgg2/",
+      "icgoru": null
+     },
+     {
+      "id": "17914751319589957",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:07:09+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY165 Elite Bağcıklı Cilt Erkek Günlük Sneaker Ayakkabı CBT - Beyaz\n\n💰 1.699 TL\n",
+      "link": "https://www.instagram.com/p/DgYHj-LkeVp/",
+      "icgoru": null
+     },
+     {
+      "id": "18025467251927056",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:58:41+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.399 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGl6fEYOk/",
+      "icgoru": null
+     },
+     {
+      "id": "18144805972722458",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:55:46+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.599 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGQmeEdu_/",
+      "icgoru": null
+     },
+     {
+      "id": "17917936431558508",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:37:42+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Katya kürk detaylı kadın bot. Ortopedik taban, fermuarlı, sıcacık. 1.849 TL\nKapı",
+      "link": "https://www.instagram.com/reel/DgXvjkWRXyp/",
+      "icgoru": null
+     },
+     {
+      "id": "17999530698107775",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:27:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CST - Siyah\n\n💰 1.899 TL\n\n👟 Num",
+      "link": "https://www.instagram.com/p/DgXuc_1EWVi/",
+      "icgoru": null
+     },
+     {
+      "id": "17918220546549731",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:24:57+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LARISSA Fermuarlı Ortopedik Taban Topuklu Kadın Bot CST - Siyah\n\n💰 1.799 TL\n\n👟 N",
+      "link": "https://www.instagram.com/p/DgXuIbgkbpk/",
+      "icgoru": null
+     },
+     {
+      "id": "17907110289672703",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T14:05:49+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "BLOOM Bağcıklı Fermuarlı Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.749 TL\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgVAR-XEZL5/",
+      "icgoru": null
+     },
+     {
+      "id": "17973172550964917",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T12:02:05+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Santoni CRT Spor Erkek Ayakkabı BEYAZ\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 44\n🚚 Üc",
+      "link": "https://www.instagram.com/p/DgUyHzuEfq0/",
+      "icgoru": null
+     },
+     {
+      "id": "18097154108690129",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:45:15+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Fusion Erkek Spor Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgUwMa7EZod/",
+      "icgoru": null
+     },
+     {
+      "id": "17975265204191894",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:40:46+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CST Estrella Erkek Ayakkabı SIYAH\n\n💰 1.549 TL\n👟 Numaralar: 36 · 37 · 39 · 40 · 4",
+      "link": "https://www.instagram.com/p/DgUvrsJEcH-/",
+      "icgoru": null
+     },
+     {
+      "id": "18092933246686965",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:37:30+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Santoni GBT Spor Erkek Ayakkabı BEYAZ/MAVI\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 43",
+      "link": "https://www.instagram.com/p/DgUvTvvkXii/",
+      "icgoru": null
+     },
+     {
+      "id": "17887244997526507",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T15:56:00+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Triko Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 39 · 40 · 41 · 42 · 43 · 44 ",
+      "link": "https://www.instagram.com/p/DgSoGHtkdaO/",
+      "icgoru": null
+     },
+     {
+      "id": "18067962188548460",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T14:18:45+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY206 Ottawa Bağcıklı Ortopedik Taban Cilt Erkek Spor Bot CBT - Siyah\n\n💰 1.749 T",
+      "link": "https://www.instagram.com/p/DgSc966kWiF/",
+      "icgoru": null
+     },
+     {
+      "id": "17994835203113487",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:18:38+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CBT Mirror Non Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 36 · 37 · 38 · 39 ·",
+      "link": "https://www.instagram.com/p/DgSIWtMEUxN/",
+      "icgoru": null
+     },
+     {
+      "id": "18038123855891384",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:13:09+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "İpekyol Garni KT SIYAH\n\n💰 1.399 TL\n👟 Numaralar: 36 · 37 · 38 · 39 · 40 · 41 · 42",
+      "link": "https://www.instagram.com/p/DgSHubhEfdB/",
+      "icgoru": null
+     },
+     {
+      "id": "18184359304440149",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:17:21+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Lüx Süet Erkek Ayakkabı SIYAH / HAKI\n\n💰 1.399 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgRYJDpkYeU/",
+      "icgoru": null
+     },
+     {
+      "id": "18140877670678380",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T04:12:20+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TOKYO Bağcıklı Ortopedik Taban Triko Detaylı Kadın Spor Ayakkabı TBT - Gri/Turun",
+      "link": "https://www.instagram.com/p/DgRXkTlETw-/",
+      "icgoru": null
+     }
+    ],
+    "hikayeler": [
+     {
+      "id": "18102067733109435",
+      "zaman": "2026-12-10T18:31:11+0000",
+      "bot_turu": "hikaye3",
+      "icgoru": null
+     },
+     {
+      "id": "18155373250550991",
+      "zaman": "2026-12-10T12:31:10+0000",
+      "bot_turu": "hikaye2",
+      "icgoru": null
+     },
+     {
+      "id": "18156437635558465",
+      "zaman": "2026-12-10T07:01:16+0000",
+      "bot_turu": "hikaye1",
+      "icgoru": null
+     }
+    ]
+   },
+   "2026-12-11": {
+    "zaman": "2026-12-11T23:01+03:00",
+    "takipci": 28,
+    "takip": 23,
+    "gonderi_sayisi": 39,
+    "medya": [
+     {
+      "id": "18031859603704381",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-11T17:01:44+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Hangi rengi seçerdin? Yorumlara yaz 👇\n\nJY206 Ottawa Bağc",
+      "link": "https://www.instagram.com/reel/Dg0N4_6xy2a/",
+      "icgoru": null
+     },
+     {
+      "id": "18160196527460527",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-11T09:31:22+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Kadın Bot: 4 model, hepsi kapıda ödemeli 👇\n1) JOLIE Düz İçi Kürklü Kısa Süet · 1",
+      "link": "https://www.instagram.com/p/DgzaZ9LFzd5/",
+      "icgoru": null
+     },
+     {
+      "id": "18126065770942957",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-10T17:01:43+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nLARISSA Fermuarlı Topuklu Bot İndi",
+      "link": "https://www.instagram.com/reel/DgxpGZcSvTG/",
+      "icgoru": null
+     },
+     {
+      "id": "18124846696962752",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-10T09:31:34+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Swat Erkek Bot · 1.599 TL\n2) Erkek",
+      "link": "https://www.instagram.com/p/Dgw1nbCFwXv/",
+      "icgoru": null
+     },
+     {
+      "id": "17947671561390204",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-09T17:01:56+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Hangi rengi seçerdin? Yorumlara yaz 👇\n\nJY207 Oslo Bağcık",
+      "link": "https://www.instagram.com/reel/DgvEVX1Q46H/",
+      "icgoru": null
+     },
+     {
+      "id": "17915312211307964",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-09T09:31:42+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Kadın Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Fiora Acı Süet Kalın · 1.449 TL\n2)",
+      "link": "https://www.instagram.com/p/DguQ1P5jXf6/",
+      "icgoru": null
+     },
+     {
+      "id": "17973276285198497",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-08T17:01:30+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nJOLIE Düz İçi Kürklü Kısa Süet 1.5",
+      "link": "https://www.instagram.com/reel/DgsfgFUhmVq/",
+      "icgoru": null
+     },
+     {
+      "id": "18084471236722841",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-08T09:31:23+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) JY799 Verton Bağcıklı Cilt · 1.899",
+      "link": "https://www.instagram.com/p/DgrsBaIF1Tq/",
+      "icgoru": null
+     },
+     {
+      "id": "18140866894658815",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-07T17:01:38+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "3 renk, tek model ✨ Hangi rengi seçerdin? Yorumlara yaz 👇\n\nJY207 Oslo Bağcıklı S",
+      "link": "https://www.instagram.com/reel/Dgp6tQzqdGU/",
+      "icgoru": null
+     },
+     {
+      "id": "18120435194112966",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-07T09:31:26+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Kadın Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Fiora Süet Kalın Topuklu · 1.649 T",
+      "link": "https://www.instagram.com/p/DgpHOt8Hxir/",
+      "icgoru": null
+     },
+     {
+      "id": "18001606983101306",
+      "tur": "REELS",
+      "bot_turu": "reels",
+      "zaman": "2026-12-06T17:01:43+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Ortopedik tabanlı bot ✨ Beğendiysen kaydet 👇\n\nALMILA Fermuarlı Lastikli 1.699 TL",
+      "link": "https://www.instagram.com/reel/DgnV6ejA659/",
+      "icgoru": null
+     },
+     {
+      "id": "17921064975495068",
+      "tur": "FEED",
+      "bot_turu": "gonderi",
+      "zaman": "2026-12-06T11:46:08+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Erkek Bot: 4 model, hepsi kapıda ödemeli 👇\n1) Crow Erkek Bot · 1.899 TL\n2) JY999",
+      "link": "https://www.instagram.com/p/Dgmx1U0DJD1/",
+      "icgoru": null
+     },
+     {
+      "id": "18355934965270058",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:09:49+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.899 TL\n\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgaYD_MkXnq/",
+      "icgoru": null
+     },
+     {
+      "id": "18509325571097646",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-12-01T16:05:57+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Fiora süet kışlık bot 🤎 Kalın topuklu, gün boyu rahat. 1.649 TL\nKapıda ödeme · Ü",
+      "link": "https://www.instagram.com/reel/DgaXfJNRbIC/",
+      "icgoru": null
+     },
+     {
+      "id": "18185628589430923",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:09:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "Harmany erkek bot. Kotla da kumaş pantolonla da şık. 1.649 TL\nKapıda ödeme · Ücr",
+      "link": "https://www.instagram.com/reel/DgYHziNRgg2/",
+      "icgoru": null
+     },
+     {
+      "id": "17914751319589957",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T19:07:09+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY165 Elite Bağcıklı Cilt Erkek Günlük Sneaker Ayakkabı CBT - Beyaz\n\n💰 1.699 TL\n",
+      "link": "https://www.instagram.com/p/DgYHj-LkeVp/",
+      "icgoru": null
+     },
+     {
+      "id": "18025467251927056",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:58:41+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.399 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGl6fEYOk/",
+      "icgoru": null
+     },
+     {
+      "id": "18144805972722458",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T18:55:46+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "TBT Erkek Ayakkabı SIYAH\n\n💰 1.599 TL\n\n👟 Numaralar: 40 · 41 · 42 · 43 · 44\n🚚 Ücre",
+      "link": "https://www.instagram.com/p/DgYGQmeEdu_/",
+      "icgoru": null
+     },
+     {
+      "id": "17917936431558508",
+      "tur": "REELS",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:37:42+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Katya kürk detaylı kadın bot. Ortopedik taban, fermuarlı, sıcacık. 1.849 TL\nKapı",
+      "link": "https://www.instagram.com/reel/DgXvjkWRXyp/",
+      "icgoru": null
+     },
+     {
+      "id": "17999530698107775",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:27:45+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LORA Bağcıksız Lastikli Ortopedik Taban Kadın Bot CST - Siyah\n\n💰 1.899 TL\n\n👟 Num",
+      "link": "https://www.instagram.com/p/DgXuc_1EWVi/",
+      "icgoru": null
+     },
+     {
+      "id": "17918220546549731",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-30T15:24:57+0000",
+      "begeni": 0,
+      "yorum": 0,
+      "aciklama": "LARISSA Fermuarlı Ortopedik Taban Topuklu Kadın Bot CST - Siyah\n\n💰 1.799 TL\n\n👟 N",
+      "link": "https://www.instagram.com/p/DgXuIbgkbpk/",
+      "icgoru": null
+     },
+     {
+      "id": "17907110289672703",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T14:05:49+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "BLOOM Bağcıklı Fermuarlı Ortopedik Taban Kadın Bot CKT - Krem\n\n💰 1.749 TL\n👟 Numa",
+      "link": "https://www.instagram.com/p/DgVAR-XEZL5/",
+      "icgoru": null
+     },
+     {
+      "id": "17973172550964917",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T12:02:05+0000",
+      "begeni": 3,
+      "yorum": 0,
+      "aciklama": "Santoni CRT Spor Erkek Ayakkabı BEYAZ\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 44\n🚚 Üc",
+      "link": "https://www.instagram.com/p/DgUyHzuEfq0/",
+      "icgoru": null
+     },
+     {
+      "id": "18097154108690129",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:45:15+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "TBT Fusion Erkek Spor Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 40 · 41 · 42 · 43 ",
+      "link": "https://www.instagram.com/p/DgUwMa7EZod/",
+      "icgoru": null
+     },
+     {
+      "id": "17975265204191894",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:40:46+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CST Estrella Erkek Ayakkabı SIYAH\n\n💰 1.549 TL\n👟 Numaralar: 36 · 37 · 39 · 40 · 4",
+      "link": "https://www.instagram.com/p/DgUvrsJEcH-/",
+      "icgoru": null
+     },
+     {
+      "id": "18092933246686965",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-29T11:37:30+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "Santoni GBT Spor Erkek Ayakkabı BEYAZ/MAVI\n\n💰 1.549 TL\n👟 Numaralar: 40 · 41 · 43",
+      "link": "https://www.instagram.com/p/DgUvTvvkXii/",
+      "icgoru": null
+     },
+     {
+      "id": "17887244997526507",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T15:56:00+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "Triko Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 39 · 40 · 41 · 42 · 43 · 44 ",
+      "link": "https://www.instagram.com/p/DgSoGHtkdaO/",
+      "icgoru": null
+     },
+     {
+      "id": "18067962188548460",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T14:18:45+0000",
+      "begeni": 2,
+      "yorum": 0,
+      "aciklama": "JY206 Ottawa Bağcıklı Ortopedik Taban Cilt Erkek Spor Bot CBT - Siyah\n\n💰 1.749 T",
+      "link": "https://www.instagram.com/p/DgSc966kWiF/",
+      "icgoru": null
+     },
+     {
+      "id": "17994835203113487",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:18:38+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "CBT Mirror Non Erkek Ayakkabı SIYAH\n\n💰 1.649 TL\n👟 Numaralar: 36 · 37 · 38 · 39 ·",
+      "link": "https://www.instagram.com/p/DgSIWtMEUxN/",
+      "icgoru": null
+     },
+     {
+      "id": "18038123855891384",
+      "tur": "FEED",
+      "bot_turu": null,
+      "zaman": "2026-11-28T11:13:09+0000",
+      "begeni": 1,
+      "yorum": 0,
+      "aciklama": "İpekyol Garni KT SIYAH\n\n💰 1.399 TL\n👟 Numaralar: 36 · 37 · 38 · 39 · 40 · 41 · 42",
+      "link": "https://www.instagram.com/p/DgSHubhEfdB/",
+      "icgoru": null
+     }
+    ],
+    "hikayeler": [
+     {
+      "id": "18113997521218868",
+      "zaman": "2026-12-11T18:31:04+0000",
+      "bot_turu": "hikaye3",
+      "icgoru": null
+     },
+     {
+      "id": "17996005245118288",
+      "zaman": "2026-12-11T12:31:09+0000",
+      "bot_turu": "hikaye2",
+      "icgoru": null
+     },
+     {
+      "id": "18156532564506589",
+      "zaman": "2026-12-11T07:01:06+0000",
+      "bot_turu": "hikaye1",
+      "icgoru": null
+     }
+    ]
+   }
+  },
+  "son": "2026-12-11",
+  "icgoru_izni_yok": true
+ },
+ "yorum_baslangic": "2026-12-06T11:46:11+00:00"
+}
